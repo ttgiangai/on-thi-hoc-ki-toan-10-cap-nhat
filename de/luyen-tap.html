@@ -122,19 +122,41 @@ svg{max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* Bộ lọc chương/bài + thanh hiển thị + lý thuyết */
+.bo-loc h2{margin-top:0}
+.hang-chon{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--chu);
+  background:rgba(18,36,92,.45);border:1px solid var(--vien);border-radius:999px;
+  padding:6px 13px;margin:0;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.chip:has(input:checked){border-color:var(--vang);background:rgba(245,166,35,.14)}
+.chip .mo{color:var(--mo);font-weight:400}
+.nhom-bai{margin:8px 0}
+.nhom-bai-ten{color:var(--vang2);font-weight:700;font-size:.92rem}
+.thanh-hien-thi{margin:14px 0;justify-content:flex-start}
+.thanh-hien-thi .nut{margin:0}
+.thanh-hien-thi input[type=range]{accent-color:var(--vang);width:150px}
+.thanh-hien-thi-nhan{font-weight:700;color:var(--chu-nhat)}
+.vung-noi-dung{font-size:calc(16px * var(--co-chu,1))}
+.vung-noi-dung .cau h3{font-size:1.02em}
+.vung-noi-dung .to{font-size:1.35em}
+.vung-noi-dung .nhan{font-size:.82em}
+.vung-noi-dung:fullscreen{background:var(--nen);overflow:auto;padding:18px}
+.gia-toan-man{position:fixed;inset:0;z-index:50;background:var(--nen);overflow:auto;padding:18px}
+body.khoa-cuon{overflow:hidden}
+.tieu-de-chuong{margin:26px 0 4px;color:var(--vang2)}
+.ly-thuyet-bai h3{margin-top:0;color:#fff}
+.ly-thuyet-bai h4{margin:14px 0 6px;color:var(--chu-nhat)}
+.ly-thuyet-bai ul{margin:6px 0;padding-left:22px}
+.ly-thuyet-bai li{margin:5px 0}
+.ly-thuyet-bai ul.bay li{color:#fecaca}
+.chu-thich-hinh{color:#334155;font-size:.92em;margin:6px 0 0}
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script></head>
 <body data-mode="luyen-tap">
 <header class="dau"><div class="khung"><h1>Luyện tập</h1><p>Làm từng câu, kiểm tra ngay</p><div class="gach"></div></div></header>
 <main class="khung">
-<div class="the"><label>Dạng câu hỏi</label>
-<select id="loc-loai"><option value="all">Tất cả</option><option value="mc">Trắc nghiệm</option>
-<option value="tf">Đúng/Sai</option><option value="tl">Tự luận</option></select>
-<label>Chương</label>
-<select id="loc-chuong"><option value="all">Tất cả 5 chương</option><option value="1">Chương I · Mệnh đề và tập hợp</option>
-<option value="2">Chương II · Bất phương trình hai ẩn</option><option value="3">Chương III · Hệ thức lượng</option>
-<option value="4">Chương IV · Vectơ</option><option value="5">Chương V · Số đặc trưng</option></select>
-<p id="so-cau" style="font-weight:700"></p></div>
-<div id="danh-sach"></div>
+<div id="bo-loc"></div>
+<div id="thanh-hien-thi"></div>
+<div id="vung-noi-dung"><div id="danh-sach"></div></div>
 </main>
 <footer><a href="../index.html">← Trang chủ</a> · Ôn thi học kỳ môn Toán 10 · Ngân hàng 72 câu từ đề cương</footer>
 <script src="../ngan-hang.js"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
@@ -318,6 +340,202 @@ function payloadItems(de,traLois){
 }
 function typeset(el){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise(el?[el]:undefined).catch(function(){});}
 function fmtDiem(d){return String(Math.round(d*100)/100).replace('.',',');}
+</script><script>/* Bộ lọc chương/bài/dạng/số câu + phóng to/thu nhỏ + toàn màn hình
+   dùng cho Bài giảng, Luyện tập, Trình chiếu, Lý thuyết & công thức. */
+var BAI_HOC = {
+  1:{chuong:1,ten:'Mệnh đề'}, 2:{chuong:1,ten:'Tập hợp và các phép toán trên tập hợp'},
+  3:{chuong:2,ten:'Bất phương trình bậc nhất hai ẩn'}, 4:{chuong:2,ten:'Hệ bất phương trình bậc nhất hai ẩn'},
+  5:{chuong:3,ten:'Giá trị lượng giác của một góc từ 0° đến 180°'}, 6:{chuong:3,ten:'Hệ thức lượng trong tam giác'},
+  7:{chuong:4,ten:'Các khái niệm mở đầu về vectơ'}, 8:{chuong:4,ten:'Tổng và hiệu của hai vectơ'},
+  9:{chuong:4,ten:'Tích của một vectơ với một số'}, 10:{chuong:4,ten:'Vectơ trong mặt phẳng tọa độ'},
+  11:{chuong:4,ten:'Tích vô hướng của hai vectơ'},
+  12:{chuong:5,ten:'Số gần đúng và sai số'}, 13:{chuong:5,ten:'Các số đặc trưng đo xu thế trung tâm'},
+  14:{chuong:5,ten:'Các số đặc trưng đo độ phân tán'}
+};
+function baiCuaChuong(c){return Object.keys(BAI_HOC).map(Number).filter(function(b){return BAI_HOC[b].chuong===c;});}
+function locTheoBoLoc(bank, st){
+  var pool = bank.filter(function(q){
+    return st.bai.indexOf(q.bai) >= 0 && (st.loai === 'all' || q.loai === st.loai);
+  });
+  return st.so === 'all' ? pool : pool.slice(0, +st.so);
+}
+function demTheoBoLoc(bank, st){
+  return bank.filter(function(q){
+    return st.bai.indexOf(q.bai) >= 0 && (st.loai === 'all' || q.loai === st.loai);
+  }).length;
+}
+/* Dựng bộ lọc vào #bo-loc. opts: {bank, chiChuongBai, lienKetLyThuyet}
+   onChange(state) gọi mỗi khi đổi; lựa chọn nhớ ở localStorage theo mode. */
+function taoBoLoc(mode, opts, onChange){
+  opts = opts || {};
+  var box = document.getElementById('bo-loc'); if(!box) return null;
+  var khoa = 'bo-loc-' + mode;
+  var macDinh = {bai:Object.keys(BAI_HOC).map(Number), loai:'all', so:'all'};
+  var st = macDinh;
+  try{
+    var cu = JSON.parse(localStorage.getItem(khoa) || 'null');
+    if(cu && Array.isArray(cu.bai) && cu.bai.length)
+      st = {bai:cu.bai.map(Number).filter(function(b){return BAI_HOC[b];}),
+            loai:cu.loai || 'all', so:cu.so || 'all'};
+  }catch(e){}
+  if(!st.bai.length) st.bai = macDinh.bai.slice();
+
+  var h = '<div class="the bo-loc"><h2>🎛️ Lựa chọn nội dung</h2>';
+  h += '<label>Chương (chọn tất cả hoặc một số chương)</label><div class="hang-chon" id="loc-chuong-hang">';
+  [1,2,3,4,5].forEach(function(c){
+    h += '<label class="chip"><input type="checkbox" name="loc-chuong" value="' + c + '"> ' +
+         TEN_CHUONG[c] + '</label>';
+  });
+  h += '</div><button class="nut phu nho" type="button" id="loc-tat-ca">Chọn tất cả chương</button>' +
+       '<button class="nut phu nho" type="button" id="loc-bo-chon">Bỏ chọn tất cả</button>';
+  h += '<label>Bài học / nội dung</label><div id="loc-bai-hang">';
+  [1,2,3,4,5].forEach(function(c){
+    h += '<div class="nhom-bai"><span class="nhom-bai-ten">' + TEN_CHUONG[c] + '</span><div class="hang-chon">';
+    baiCuaChuong(c).forEach(function(b){
+      var soCau = opts.bank ? opts.bank.filter(function(q){return q.bai === b;}).length : null;
+      h += '<label class="chip"><input type="checkbox" name="loc-bai" value="' + b + '"> Bài ' + b +
+           '. ' + BAI_HOC[b].ten + (soCau !== null ? ' <span class="mo">(' + soCau + ' câu)</span>' : '') + '</label>';
+    });
+    h += '</div></div>';
+  });
+  h += '</div>';
+  if(!opts.chiChuongBai){
+    h += '<div class="hang-2"><div><label>Dạng câu hỏi</label>' +
+      '<select id="loc-loai"><option value="all">Tất cả dạng câu</option>' +
+      '<option value="mc">Trắc nghiệm nhiều lựa chọn</option><option value="tf">Đúng/Sai</option>' +
+      '<option value="tl">Tự luận</option></select></div>' +
+      '<div><label>Số câu hiển thị / luyện</label>' +
+      '<select id="loc-so"><option value="5">5 câu</option><option value="10">10 câu</option>' +
+      '<option value="15">15 câu</option><option value="20">20 câu</option><option value="30">30 câu</option>' +
+      '<option value="all">Tất cả câu phù hợp</option></select></div></div>';
+  }
+  h += '<p id="loc-tom-tat" style="font-weight:700"></p>';
+  if(opts.lienKetLyThuyet)
+    h += '<p><a href="' + opts.lienKetLyThuyet + '">📐 Ôn tập lý thuyết &amp; công thức theo chương/bài →</a></p>';
+  h += '</div>';
+  box.innerHTML = h;
+
+  function baiChon(){ return Array.prototype.map.call(
+    box.querySelectorAll('input[name=loc-bai]:checked'), function(e){return +e.value;}); }
+  function dongBoChuong(){
+    var chon = baiChon();
+    box.querySelectorAll('input[name=loc-chuong]').forEach(function(e){
+      var bai = baiCuaChuong(+e.value);
+      var n = bai.filter(function(b){return chon.indexOf(b) >= 0;}).length;
+      e.checked = n === bai.length;
+      e.indeterminate = n > 0 && n < bai.length;
+    });
+  }
+  function capNhat(thongBao){
+    st.bai = baiChon();
+    if(!opts.chiChuongBai){
+      st.loai = box.querySelector('#loc-loai').value;
+      st.so = box.querySelector('#loc-so').value;
+    }
+    dongBoChuong();
+    try{ localStorage.setItem(khoa, JSON.stringify(st)); }catch(e){}
+    var tomTat = box.querySelector('#loc-tom-tat');
+    if(opts.bank && !opts.chiChuongBai){
+      var co = demTheoBoLoc(opts.bank, st), hien = locTheoBoLoc(opts.bank, st).length;
+      tomTat.textContent = st.bai.length
+        ? 'Đang hiển thị ' + hien + '/' + co + ' câu phù hợp · ' + st.bai.length + ' bài đã chọn'
+        : 'Chưa chọn bài nào — hãy chọn ít nhất một chương/bài.';
+    }else{
+      tomTat.textContent = st.bai.length
+        ? 'Đang xem ' + st.bai.length + ' bài: ' + st.bai.map(function(b){return 'Bài ' + b;}).join(', ')
+        : 'Chưa chọn bài nào — hãy chọn ít nhất một chương/bài.';
+    }
+    if(thongBao !== false && onChange) onChange(st);
+  }
+  box.querySelectorAll('input[name=loc-bai]').forEach(function(e){
+    e.checked = st.bai.indexOf(+e.value) >= 0;
+    e.onchange = function(){ capNhat(); };
+  });
+  box.querySelectorAll('input[name=loc-chuong]').forEach(function(e){
+    e.onchange = function(){
+      var bai = baiCuaChuong(+e.value), bat = e.checked;
+      box.querySelectorAll('input[name=loc-bai]').forEach(function(x){
+        if(bai.indexOf(+x.value) >= 0) x.checked = bat;
+      });
+      capNhat();
+    };
+  });
+  box.querySelector('#loc-tat-ca').onclick = function(){
+    box.querySelectorAll('input[name=loc-bai]').forEach(function(x){ x.checked = true; });
+    capNhat();
+  };
+  box.querySelector('#loc-bo-chon').onclick = function(){
+    box.querySelectorAll('input[name=loc-bai]').forEach(function(x){ x.checked = false; });
+    capNhat();
+  };
+  if(!opts.chiChuongBai){
+    box.querySelector('#loc-loai').value = st.loai;
+    box.querySelector('#loc-so').value = st.so;
+    box.querySelector('#loc-loai').onchange = function(){ capNhat(); };
+    box.querySelector('#loc-so').onchange = function(){ capNhat(); };
+  }
+  capNhat(false);
+  return { state:function(){ return st; }, capNhat:capNhat };
+}
+/* Thanh hiển thị: phóng to/thu nhỏ cỡ chữ + toàn màn hình (có dự phòng).
+   Dựng vào #thanh-hien-thi, áp cỡ chữ lên phần tử đích. */
+function ganThanhHienThi(mode, dichId){
+  var box = document.getElementById('thanh-hien-thi');
+  var dich = document.getElementById(dichId);
+  if(!box || !dich) return null;
+  var khoa = 'co-chu-' + mode;
+  var pct = 100;
+  try{ pct = Math.min(220, Math.max(60, +localStorage.getItem(khoa) || 100)); }catch(e){}
+  box.innerHTML =
+    '<span class="thanh-hien-thi-nhan">Hiển thị:</span>' +
+    '<button class="nut phu nho" type="button" id="ht-thu" title="Thu nhỏ nội dung">−</button>' +
+    '<input type="range" id="ht-truot" min="60" max="220" step="10" aria-label="Cỡ chữ">' +
+    '<button class="nut phu nho" type="button" id="ht-phong" title="Phóng to nội dung">+</button>' +
+    '<span id="ht-phan-tram" style="font-weight:700;min-width:52px;text-align:center"></span>' +
+    '<button class="nut phu nho" type="button" id="ht-mac-dinh">Cỡ mặc định</button>' +
+    '<button class="nut xanh nho" type="button" id="ht-toan-man">⛶ Toàn màn hình</button>' +
+    '<span id="ht-ghi-chu" class="ghi-chu"></span>';
+  box.classList.add('thanh', 'thanh-hien-thi');
+  dich.classList.add('vung-noi-dung');
+  var truot = box.querySelector('#ht-truot');
+  function ap(){
+    dich.style.setProperty('--co-chu', pct / 100);
+    truot.value = pct;
+    box.querySelector('#ht-phan-tram').textContent = pct + '%';
+    try{ localStorage.setItem(khoa, String(pct)); }catch(e){}
+  }
+  function dat(v){ pct = Math.min(220, Math.max(60, Math.round(v / 10) * 10)); ap(); }
+  box.querySelector('#ht-thu').onclick = function(){ dat(pct - 10); };
+  box.querySelector('#ht-phong').onclick = function(){ dat(pct + 10); };
+  box.querySelector('#ht-mac-dinh').onclick = function(){ dat(100); };
+  truot.oninput = function(){ dat(+truot.value); };
+  var nutTM = box.querySelector('#ht-toan-man');
+  function dangToanMan(){ return !!(document.fullscreenElement || dich.classList.contains('gia-toan-man')); }
+  function veNutTM(){ nutTM.textContent = dangToanMan() ? '⛶ Thoát toàn màn hình' : '⛶ Toàn màn hình'; }
+  nutTM.onclick = function(){
+    var ghi = box.querySelector('#ht-ghi-chu');
+    if(dich.classList.contains('gia-toan-man')){
+      dich.classList.remove('gia-toan-man'); document.body.classList.remove('khoa-cuon'); veNutTM(); return;
+    }
+    if(document.fullscreenElement){
+      if(document.exitFullscreen) document.exitFullscreen();
+      return;
+    }
+    function duPhong(){
+      dich.classList.add('gia-toan-man'); document.body.classList.add('khoa-cuon');
+      ghi.textContent = 'Trình duyệt chặn toàn màn hình thật — đang mở rộng toàn cửa sổ, bấm Thoát để thu lại.';
+      veNutTM();
+    }
+    if(dich.requestFullscreen){
+      var p = dich.requestFullscreen();
+      if(p && p.catch) p.catch(duPhong);
+    }else duPhong();
+    setTimeout(veNutTM, 300);
+  };
+  document.addEventListener('fullscreenchange', veNutTM);
+  ap(); veNutTM();
+  return { pct:function(){ return pct; }, dat:dat };
+}
 </script><script>/* Ôn tập nhanh + Bài giảng + Luyện tập + Trình chiếu (dùng ngân hàng đầy đủ) */
 var bank = window.NGAN_HANG;
 var $ = function (id) { return document.getElementById(id); };
@@ -381,8 +599,9 @@ function otNop(hetGio) {
   otVe(true); window.scrollTo(0, 0);
 }
 /* ---- Bài giảng / Luyện tập ---- */
+var boLocHoc = null;
 function veDanhSach(mode) {
-  var pool = locCau($('loc-loai').value, $('loc-chuong').value);
+  var pool = boLocHoc ? locTheoBoLoc(bank, boLocHoc.state()) : bank.slice();
   var box = $('danh-sach'); box.innerHTML = '';
   pool.forEach(function (q, i) {
     var x = { q: q, paThuTu: [0,1,2,3], yThuTu: [0,1,2,3] };
@@ -403,13 +622,17 @@ function veDanhSach(mode) {
     };
     el.appendChild(nut); el.appendChild(vung); box.appendChild(el);
   });
-  $('so-cau').textContent = pool.length + ' câu';
+  if (!pool.length) box.innerHTML = '<div class="the"><p>Không có câu nào phù hợp — hãy chọn thêm chương/bài hoặc đổi dạng câu/số câu.</p></div>';
   typeset(box);
 }
 /* ---- Trình chiếu ---- */
 var tcPool = [], tcViTri = 0;
 function tcVe() {
-  var q = tcPool[tcViTri]; if (!q) return;
+  var q = tcPool[tcViTri];
+  if (!q) {
+    $('tc-cau').innerHTML = '<div class="the"><p>Không có câu nào phù hợp — hãy chọn thêm chương/bài hoặc đổi dạng câu/số câu.</p></div>';
+    $('tc-vi-tri').textContent = '0/0'; $('tc-loi-giai').hidden = true; return;
+  }
   var box = $('tc-cau'); box.innerHTML = '';
   var el = veCau({ q: q, paThuTu: [0,1,2,3], yThuTu: [0,1,2,3] }, tcViTri + 1, traLoiMoi(), {});
   el.classList.add('to'); box.appendChild(el);
@@ -429,11 +652,16 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   if ($('danh-sach')) {
     var mode = document.body.dataset.mode;
-    ['loc-loai', 'loc-chuong'].forEach(function (id) { $(id).onchange = function () { veDanhSach(mode); }; });
+    ganThanhHienThi(mode, 'vung-noi-dung');
+    boLocHoc = taoBoLoc(mode, { bank: bank, lienKetLyThuyet: '../ly-thuyet.html' },
+      function () { veDanhSach(mode); });
     veDanhSach(mode);
   }
   if ($('tc-cau')) {
-    tcPool = bank.slice(); tcVe();
+    ganThanhHienThi('trinh-chieu', 'vung-trinh-chieu');
+    boLocHoc = taoBoLoc('trinh-chieu', { bank: bank, lienKetLyThuyet: '../ly-thuyet.html' },
+      function (st) { tcPool = locTheoBoLoc(bank, st); tcViTri = 0; tcVe(); });
+    tcPool = boLocHoc ? locTheoBoLoc(bank, boLocHoc.state()) : bank.slice(); tcVe();
     $('tc-truoc').onclick = function () { if (tcViTri > 0) { tcViTri--; tcVe(); } };
     $('tc-sau').onclick = function () { if (tcViTri < tcPool.length - 1) { tcViTri++; tcVe(); } };
     $('tc-xem').onclick = function () { $('tc-loi-giai').hidden = !$('tc-loi-giai').hidden; typeset($('tc-loi-giai')); };

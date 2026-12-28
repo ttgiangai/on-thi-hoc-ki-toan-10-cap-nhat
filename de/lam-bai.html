@@ -122,6 +122,34 @@ svg{max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* Bộ lọc chương/bài + thanh hiển thị + lý thuyết */
+.bo-loc h2{margin-top:0}
+.hang-chon{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--chu);
+  background:rgba(18,36,92,.45);border:1px solid var(--vien);border-radius:999px;
+  padding:6px 13px;margin:0;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.chip:has(input:checked){border-color:var(--vang);background:rgba(245,166,35,.14)}
+.chip .mo{color:var(--mo);font-weight:400}
+.nhom-bai{margin:8px 0}
+.nhom-bai-ten{color:var(--vang2);font-weight:700;font-size:.92rem}
+.thanh-hien-thi{margin:14px 0;justify-content:flex-start}
+.thanh-hien-thi .nut{margin:0}
+.thanh-hien-thi input[type=range]{accent-color:var(--vang);width:150px}
+.thanh-hien-thi-nhan{font-weight:700;color:var(--chu-nhat)}
+.vung-noi-dung{font-size:calc(16px * var(--co-chu,1))}
+.vung-noi-dung .cau h3{font-size:1.02em}
+.vung-noi-dung .to{font-size:1.35em}
+.vung-noi-dung .nhan{font-size:.82em}
+.vung-noi-dung:fullscreen{background:var(--nen);overflow:auto;padding:18px}
+.gia-toan-man{position:fixed;inset:0;z-index:50;background:var(--nen);overflow:auto;padding:18px}
+body.khoa-cuon{overflow:hidden}
+.tieu-de-chuong{margin:26px 0 4px;color:var(--vang2)}
+.ly-thuyet-bai h3{margin-top:0;color:#fff}
+.ly-thuyet-bai h4{margin:14px 0 6px;color:var(--chu-nhat)}
+.ly-thuyet-bai ul{margin:6px 0;padding-left:22px}
+.ly-thuyet-bai li{margin:5px 0}
+.ly-thuyet-bai ul.bay li{color:#fecaca}
+.chu-thich-hinh{color:#334155;font-size:.92em;margin:6px 0 0}
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script></head>
 <body data-mode="">
 <header class="dau"><div class="khung"><h1>Làm bài</h1><p>Kiểm tra theo cấu trúc đề · đồng hồ đếm ngược</p><div class="gach"></div></div></header>
