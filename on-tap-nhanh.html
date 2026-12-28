@@ -122,6 +122,34 @@ svg{max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* Bộ lọc chương/bài + thanh hiển thị + lý thuyết */
+.bo-loc h2{margin-top:0}
+.hang-chon{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--chu);
+  background:rgba(18,36,92,.45);border:1px solid var(--vien);border-radius:999px;
+  padding:6px 13px;margin:0;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.chip:has(input:checked){border-color:var(--vang);background:rgba(245,166,35,.14)}
+.chip .mo{color:var(--mo);font-weight:400}
+.nhom-bai{margin:8px 0}
+.nhom-bai-ten{color:var(--vang2);font-weight:700;font-size:.92rem}
+.thanh-hien-thi{margin:14px 0;justify-content:flex-start}
+.thanh-hien-thi .nut{margin:0}
+.thanh-hien-thi input[type=range]{accent-color:var(--vang);width:150px}
+.thanh-hien-thi-nhan{font-weight:700;color:var(--chu-nhat)}
+.vung-noi-dung{font-size:calc(16px * var(--co-chu,1))}
+.vung-noi-dung .cau h3{font-size:1.02em}
+.vung-noi-dung .to{font-size:1.35em}
+.vung-noi-dung .nhan{font-size:.82em}
+.vung-noi-dung:fullscreen{background:var(--nen);overflow:auto;padding:18px}
+.gia-toan-man{position:fixed;inset:0;z-index:50;background:var(--nen);overflow:auto;padding:18px}
+body.khoa-cuon{overflow:hidden}
+.tieu-de-chuong{margin:26px 0 4px;color:var(--vang2)}
+.ly-thuyet-bai h3{margin-top:0;color:#fff}
+.ly-thuyet-bai h4{margin:14px 0 6px;color:var(--chu-nhat)}
+.ly-thuyet-bai ul{margin:6px 0;padding-left:22px}
+.ly-thuyet-bai li{margin:5px 0}
+.ly-thuyet-bai ul.bay li{color:#fecaca}
+.chu-thich-hinh{color:#334155;font-size:.92em;margin:6px 0 0}
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script></head>
 <body data-mode="">
 <header class="dau"><div class="khung"><h1>⚡ Ôn tập nhanh</h1><p>Chọn dạng câu, chủ đề, số câu và thời gian</p><div class="gach"></div></div></header>
@@ -401,8 +429,9 @@ function otNop(hetGio) {
   otVe(true); window.scrollTo(0, 0);
 }
 /* ---- Bài giảng / Luyện tập ---- */
+var boLocHoc = null;
 function veDanhSach(mode) {
-  var pool = locCau($('loc-loai').value, $('loc-chuong').value);
+  var pool = boLocHoc ? locTheoBoLoc(bank, boLocHoc.state()) : bank.slice();
   var box = $('danh-sach'); box.innerHTML = '';
   pool.forEach(function (q, i) {
     var x = { q: q, paThuTu: [0,1,2,3], yThuTu: [0,1,2,3] };
@@ -423,13 +452,17 @@ function veDanhSach(mode) {
     };
     el.appendChild(nut); el.appendChild(vung); box.appendChild(el);
   });
-  $('so-cau').textContent = pool.length + ' câu';
+  if (!pool.length) box.innerHTML = '<div class="the"><p>Không có câu nào phù hợp — hãy chọn thêm chương/bài hoặc đổi dạng câu/số câu.</p></div>';
   typeset(box);
 }
 /* ---- Trình chiếu ---- */
 var tcPool = [], tcViTri = 0;
 function tcVe() {
-  var q = tcPool[tcViTri]; if (!q) return;
+  var q = tcPool[tcViTri];
+  if (!q) {
+    $('tc-cau').innerHTML = '<div class="the"><p>Không có câu nào phù hợp — hãy chọn thêm chương/bài hoặc đổi dạng câu/số câu.</p></div>';
+    $('tc-vi-tri').textContent = '0/0'; $('tc-loi-giai').hidden = true; return;
+  }
   var box = $('tc-cau'); box.innerHTML = '';
   var el = veCau({ q: q, paThuTu: [0,1,2,3], yThuTu: [0,1,2,3] }, tcViTri + 1, traLoiMoi(), {});
   el.classList.add('to'); box.appendChild(el);
@@ -449,11 +482,16 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   if ($('danh-sach')) {
     var mode = document.body.dataset.mode;
-    ['loc-loai', 'loc-chuong'].forEach(function (id) { $(id).onchange = function () { veDanhSach(mode); }; });
+    ganThanhHienThi(mode, 'vung-noi-dung');
+    boLocHoc = taoBoLoc(mode, { bank: bank, lienKetLyThuyet: '../ly-thuyet.html' },
+      function () { veDanhSach(mode); });
     veDanhSach(mode);
   }
   if ($('tc-cau')) {
-    tcPool = bank.slice(); tcVe();
+    ganThanhHienThi('trinh-chieu', 'vung-trinh-chieu');
+    boLocHoc = taoBoLoc('trinh-chieu', { bank: bank, lienKetLyThuyet: '../ly-thuyet.html' },
+      function (st) { tcPool = locTheoBoLoc(bank, st); tcViTri = 0; tcVe(); });
+    tcPool = boLocHoc ? locTheoBoLoc(bank, boLocHoc.state()) : bank.slice(); tcVe();
     $('tc-truoc').onclick = function () { if (tcViTri > 0) { tcViTri--; tcVe(); } };
     $('tc-sau').onclick = function () { if (tcViTri < tcPool.length - 1) { tcViTri++; tcVe(); } };
     $('tc-xem').onclick = function () { $('tc-loi-giai').hidden = !$('tc-loi-giai').hidden; typeset($('tc-loi-giai')); };
