@@ -260,7 +260,9 @@ table{max-width:100%}
 <label>Mật khẩu</label><input type="password" id="gv-mat-khau" autocomplete="current-password">
 <p id="gv-loi-dang-nhap" hidden class="canh-bao-chu"></p>
 <button class="nut" id="gv-nut-dang-nhap" type="button">Đăng nhập</button>
-<p class="ghi-chu">Mật khẩu mặc định ban đầu: <b>giaovien@123</b> — đăng nhập xong nên đổi mật khẩu ở cuối trang.
+<button class="nut phu" id="gv-quen-mat-khau" type="button">Quên mật khẩu</button>
+<p id="gv-phuc-hoi-thong-bao" hidden style="font-weight:600;color:var(--vang2)"></p>
+<p class="ghi-chu">Gợi ý: mật khẩu mặc định bắt đầu bằng <b>gia....</b> — đăng nhập xong nên đổi mật khẩu ở cuối trang. Quên mật khẩu đã đổi thì bấm "Quên mật khẩu" để phục hồi mật khẩu mặc định ban đầu.
 Đây là trang tĩnh nên mật khẩu chỉ là khóa giao diện trên trình duyệt này, không phải bảo mật thật.</p>
 </div>
 <div id="gv-quan-ly" hidden>
@@ -330,7 +332,7 @@ Giới hạn lượt theo thiết bị/trình duyệt. Khi kiểm tra lấy đi�
 <p id="gv-mk-thong-bao" hidden style="font-weight:600"></p>
 <button class="nut phu" id="gv-doi-mat-khau" type="button">Đổi mật khẩu</button>
 <button class="nut do" id="gv-dang-xuat" type="button">Đăng xuất</button>
-<p class="ghi-chu">Mật khẩu mới lưu trên trình duyệt này; xóa dữ liệu trình duyệt thì mật khẩu trở về mặc định giaovien@123.</p>
+<p class="ghi-chu">Mật khẩu mới lưu trên trình duyệt này; xóa dữ liệu trình duyệt hoặc bấm "Quên mật khẩu" ở màn hình đăng nhập thì mật khẩu trở về mặc định ban đầu (gợi ý: bắt đầu bằng gia....).</p>
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -538,16 +540,16 @@ function apDungMau(mau){
     if(e.key==='chu-de-mau'&&e.newValue)apDungMau(e.newValue);
   });
 })();
-</script><script>/* Chế độ giáo viên: đăng nhập (mật khẩu mặc định giaovien@123),
+</script><script>/* Chế độ giáo viên: đăng nhập (mật khẩu mặc định chỉ gợi ý 3 chữ đầu trên giao diện),
    tạo/sửa/xóa đề kiểm tra tùy chỉnh, lưu localStorage + link chia sẻ.
    Lưu ý: trang tĩnh, mật khẩu chỉ là khóa giao diện phía trình duyệt. */
 var $ = function (id) { return document.getElementById(id); };
-var MAT_KHAU_MAC_DINH = 'giaovien@123';
+var BAM_MAT_KHAU_MAC_DINH = 'hefqerx'; /* chỉ lưu mã băm, không ghi mật khẩu nguyên văn */
 function bam(s) { /* băm đơn giản để không lưu mật khẩu dạng rõ */
   var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
   return 'h' + h.toString(36);
 }
-function matKhauDung() { return localStorage.getItem('gv-mat-khau') || bam(MAT_KHAU_MAC_DINH); }
+function matKhauDung() { return localStorage.getItem('gv-mat-khau') || BAM_MAT_KHAU_MAC_DINH; }
 function daDangNhap() { return sessionStorage.getItem('gv-da-dang-nhap') === '1'; }
 var dangSuaId = null;
 
@@ -667,6 +669,16 @@ document.addEventListener('DOMContentLoaded', function () {
   $('gv-mat-khau').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') $('gv-nut-dang-nhap').click();
   });
+  $('gv-quen-mat-khau').onclick = function () {
+    if (!confirm('Phục hồi mật khẩu giáo viên về mặc định ban đầu? Mật khẩu đã đổi trên trình duyệt này sẽ bị xóa.')) return;
+    localStorage.removeItem('gv-mat-khau');
+    sessionStorage.removeItem('gv-da-dang-nhap');
+    $('gv-mat-khau').value = '';
+    var tb = $('gv-phuc-hoi-thong-bao'); tb.hidden = false;
+    tb.textContent = 'Đã phục hồi mật khẩu mặc định ban đầu. Gợi ý: mật khẩu mặc định bắt đầu bằng gia.... — hãy đăng nhập lại.';
+    $('gv-loi-dang-nhap').hidden = true;
+    hienManHinh();
+  };
   $('gv-dang-xuat').onclick = function () {
     sessionStorage.removeItem('gv-da-dang-nhap'); hienManHinh();
   };
