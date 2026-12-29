@@ -1,0 +1,73 @@
+% File mẫu bổ sung câu hỏi vào ngân hàng (.tex)
+% Mỗi câu là một môi trường cauhoi với các trường:
+% chuong, bai, loai (trac-nghiem/dung-sai/tra-loi-ngan/tu-luan), mucdo,
+% de, phuong an A--D hoặc y a--d, dapan, loigiai.
+% Quy tắc: mc đủ 4 phương án, đáp án A/B/C/D; tf đủ 4 ý a--d,
+% đáp án 4 ký tự Đ/S; sa (trả lời ngắn) đáp án đúng 4 ký tự tính cả
+% dấu trừ và dấu phẩy thập phân, ví dụ -2,5; tl ghi đáp án + lời giải.
+% Câu không hợp lệ sẽ bị báo đỏ ở trang giáo viên và không được thêm.
+% Giới hạn: câu bổ sung chỉ lưu trên thiết bị của giáo viên
+% (localStorage), chưa tự lên Google Sheets/GitHub.
+\documentclass[12pt]{article}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath}
+\newenvironment{cauhoi}{\par\noindent\textbf{Câu.}\ }{\par\medskip}
+\begin{document}
+
+\begin{cauhoi}
+% chuong: 4 | bai: 8 | loai: trac-nghiem | mucdo: Thông hiểu
+Cho $\vec{u}=(3;4)$. Độ dài $|\vec{u}|$ bằng
+
+A. $7$ \quad B. $5$ \quad C. $12$ \quad D. $\sqrt{7}$
+
+\textbf{Đáp án:} B
+
+\textbf{Lời giải:} $|\vec{u}|=\sqrt{3^2+4^2}=\sqrt{25}=5$.
+\end{cauhoi}
+
+\begin{cauhoi}
+% chuong: 3 | bai: 6 | loai: dung-sai | mucdo: Vận dụng
+Cho tam giác $ABC$ có $a=13$, $b=14$, $c=15$. Xét tính đúng sai:
+
+a) Nửa chu vi $p=21$.
+
+b) $\cos A=0{,}6$.
+
+c) Diện tích $S=80$.
+
+d) Bán kính đường tròn ngoại tiếp $R=8{,}125$.
+
+\textbf{Đáp án:} ĐĐSĐ
+
+\textbf{Lời giải:} $p=21$; $\cos A=0{,}6$;
+$S=\sqrt{21\cdot8\cdot7\cdot6}=84$ nên ý c sai;
+$R=\dfrac{abc}{4S}=8{,}125$.
+\end{cauhoi}
+
+\begin{cauhoi}
+% chuong: 4 | bai: 7 | loai: tra-loi-ngan | mucdo: Thông hiểu
+Cho $A(-6;1)$ và $B(1;3)$. Hoành độ trung điểm $I$
+của đoạn thẳng $AB$ bằng bao nhiêu?
+
+\textbf{Đáp án:} -2,5
+
+\textbf{Lời giải:} Hoành độ trung điểm $I$ là
+$\dfrac{-6+1}{2}=-2{,}5$. Đáp án gồm đúng 4 ký tự:
+dấu trừ, chữ số 2, dấu phẩy và chữ số 5.
+\end{cauhoi}
+
+\begin{cauhoi}
+% chuong: 2 | bai: 4 | loai: tu-luan | mucdo: Vận dụng
+Tìm giá trị lớn nhất của $F=3{,}5x+2y$ với
+$x+y\le100$, $2x+y\le120$, $x\ge0$, $y\ge0$.
+
+\textbf{Đáp án:} $F_{\max}=230$ tại $(x;y)=(20;80)$.
+
+\textbf{Lời giải:} Miền nghiệm là tứ giác
+$O(0;0)$, $A(0;100)$, $B(20;80)$, $C(60;0)$;
+$F$ tại các đỉnh là $0$, $200$, $230$, $210$.
+
+\textbf{Thang điểm:} vẽ miền nghiệm 0,4; tính $F$ 0,4; kết luận 0,2.
+\end{cauhoi}
+
+\end{document}
