@@ -620,6 +620,11 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
   .hang-nut-bo-sung .nut{flex:1 1 100%}
   .hang-tai-mau .nut-tai-mau{flex:1;justify-content:center}
 }
+.kq-tieu-de{display:block;font-size:1.25rem;margin-bottom:.5rem}
+.bang-ket-qua{width:100%;border-collapse:collapse;font-size:1.05rem}
+.bang-ket-qua th,.bang-ket-qua td{padding:.45rem .7rem;border-bottom:1px solid var(--vien);text-align:left}
+.bang-ket-qua th{color:var(--chu2);font-weight:600;width:45%}
+.bang-ket-qua td{font-weight:800}
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script></head>
 <body data-mode="">
 <nav class="thanh-tren" aria-label="Điều hướng chính">
@@ -1376,6 +1381,36 @@ document.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('fullscreenchange',veNut);
   veNut();
 });
+
+/* Bảng kết quả sau khi nộp: điểm + thang 10 + %, vi phạm, thời gian,
+   số câu đúng/chưa đúng/chưa làm — KHÔNG hiện mã/tên câu hỏi. */
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function dinhDangThoiGianLam(giay){
+  giay=Math.max(0,Math.round(giay||0));
+  var p=Math.floor(giay/60),s=giay%60;
+  return p+' phút '+(s<10?'0':'')+s+' giây';
+}
+function bangKetQuaHTML(o){
+  var q=(o.diem!==null&&o.diem!==undefined)?quyDoiDiem(o.diem,o.tong):null;
+  var dong=[];
+  if(q){
+    dong.push(['Điểm phần tự chấm',fmtDiem(o.diem)+'/'+fmtDiem(o.tong)+' điểm']);
+    dong.push(['Quy thang 10',fmtDiem(q.thang10)+'/10']);
+    dong.push(['Tỉ lệ đạt',fmtDiem(q.phanTram)+'%']);
+  }
+  if(o.ghiChuDiem)dong.push(['Ghi chú',o.ghiChuDiem]);
+  if(o.soDung!==undefined)dong.push(['Số câu đúng',o.soDung+' câu']);
+  if(o.soChuaDung!==undefined)dong.push(['Số câu chưa đúng',o.soChuaDung+' câu']);
+  if(o.soChuaLam!==undefined)dong.push(['Số câu chưa làm (tính sai)',o.soChuaLam+' câu']);
+  if(o.soLanViPham!==undefined&&o.soLanViPham!==null)
+    dong.push(['Số lần vi phạm',o.soLanViPham+' lần'+(o.chiTietViPham?' ('+o.chiTietViPham+')':'')]);
+  dong.push(['Thời gian làm bài',dinhDangThoiGianLam(o.giay)]);
+  dong.push(['Trạng thái',o.hetGio?'Hết giờ, bài tự nộp và tính điểm.':'Đã nộp bài và tính điểm.']);
+  return '<span class="kq-tieu-de">📋 Bảng kết quả làm bài</span>'+
+    '<table class="bang-ket-qua"><tbody>'+dong.map(function(d){
+      return '<tr><th>'+escHtml(d[0])+'</th><td>'+escHtml(d[1])+'</td></tr>';
+    }).join('')+'</tbody></table>';
+}
 </script><script>/* Chế độ giáo viên: đăng nhập (mật khẩu mặc định chỉ gợi ý 3 chữ đầu trên giao diện),
    tạo/sửa/xóa đề kiểm tra tùy chỉnh, lưu localStorage + link chia sẻ.
    Lưu ý: trang tĩnh, mật khẩu chỉ là khóa giao diện phía trình duyệt. */
