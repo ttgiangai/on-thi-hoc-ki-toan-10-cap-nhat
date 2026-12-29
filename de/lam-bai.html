@@ -315,7 +315,6 @@ html[data-theme="tivi"] body[data-mode="trang-chu"] .khung{max-width:1240px}
   transition:background .15s ease,color .15s ease,padding-left .15s ease}
 .menu-doc a:first-child{border-top:0}
 .menu-doc a:hover{background:color-mix(in srgb,var(--vang) 13%,transparent);color:var(--vang2);padding-left:20px}
-.menu-doc .dem-cau{margin-left:auto;color:var(--mo);font-size:.85rem;font-weight:700;white-space:nowrap}
 .noi-bat-hang{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
 .noi-bat-trai .luoi-de{margin-top:0}
 .noi-bat-trai .the-de.mac-dinh{padding:24px;border-width:2px}
@@ -344,7 +343,6 @@ a.hang-ngan-hang:hover{background:color-mix(in srgb,var(--vang) 10%,transparent)
   .cot-trai{position:static}
   .menu-doc{flex-direction:row;flex-wrap:wrap}
   .menu-doc a{border-top:0;border:1px solid var(--vien);border-radius:999px;margin:6px;padding:9px 14px;min-height:44px}
-  .menu-doc .dem-cau{margin-left:4px}
   .noi-bat-hang{grid-template-columns:1fr}
 }
 @media(max-width:640px){
@@ -352,9 +350,7 @@ a.hang-ngan-hang:hover{background:color-mix(in srgb,var(--vang) 10%,transparent)
   .o-bieu-tuong{width:52px;height:44px;font-size:1.3rem}
 }
 
-/* ===== 29/12/2026 tối: thanh trên cố định, menu sổ, trang chính 3 cột =====
-   Cột 1 (272px) và cột 3 (~380px) giảm còn 2/3: 181px và 253px;
-   cột 2 ở giữa nhận toàn bộ phần rộng giảm xuống. */
+/* ===== 29/12/2026 tối: thanh trên cố định, menu sổ ===== */
 .thanh-tren{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
   padding:10px 16px;background:color-mix(in srgb,var(--nen) 88%,transparent);
   border-bottom:1px solid var(--vien);backdrop-filter:blur(10px)}
@@ -385,9 +381,15 @@ body[data-mode="trang-chu"] .khung{max-width:1320px}
 html[data-theme="tivi"] body[data-mode="trang-chu"] .khung{max-width:1400px}
 .bo-cuc-chu{grid-template-columns:181px minmax(0,1fr) 253px;gap:18px}
 .cot-trai{top:84px}
-.cot-phai{position:sticky;top:84px;display:flex;flex-direction:column;gap:18px;min-width:0}
-.cot-phai .danh-sach-nho{padding:8px}
-.cot-phai .o-bieu-tuong{width:48px;height:42px;font-size:1.25rem}
+.lo-trinh{list-style:none;counter-reset:buoc;margin:0;padding:10px 14px;display:flex;flex-direction:column;gap:12px}
+.lo-trinh li{counter-increment:buoc;position:relative;padding-left:42px}
+.lo-trinh li::before{content:counter(buoc);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--chu-nut-chinh);
+  background:linear-gradient(180deg,var(--vang2),var(--vang))}
+.lo-trinh b{color:var(--vang2)}
+.lo-trinh small{display:block;color:var(--mo);margin-top:2px;line-height:1.45}
+.luu-y{margin:0;padding:12px 14px 12px 32px;display:flex;flex-direction:column;gap:9px;line-height:1.5}
+.luu-y li::marker{color:var(--vang)}
 .muc-so{margin-bottom:18px}
 .muc-so>summary{cursor:pointer;list-style:none}
 .muc-so>summary::-webkit-details-marker{display:none}
@@ -406,15 +408,9 @@ html[data-theme="tivi"] body[data-mode="trang-chu"] .khung{max-width:1400px}
 details:not([open])>.muc-so-tieu-de::after{transform:rotate(-90deg)}
 .bang-cuon{overflow-x:auto}
 .bang-cuon .hang-ngan-hang{min-width:560px}
-@media(max-width:1100px){
-  .bo-cuc-chu{grid-template-columns:181px minmax(0,1fr)}
-  .cot-phai{grid-column:2;position:static}
-  .cot-phai .danh-sach-nho{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
-}
 @media(max-width:900px){
   .bo-cuc-chu{grid-template-columns:1fr}
-  .cot-trai,.cot-phai{position:static;grid-column:auto}
-  .cot-phai .danh-sach-nho{display:flex}
+  .cot-trai{position:static}
 }
 @media(max-width:640px){
   .thanh-tren{padding:8px 10px;gap:8px}
@@ -423,6 +419,200 @@ details:not([open])>.muc-so-tieu-de::after{transform:rotate(-90deg)}
   .menu-so-than{min-width:min(280px,calc(100vw - 24px))}
   .thanh,.thanh-hien-thi{top:118px}
   .dau{padding-top:14px}
+}
+
+/* ===== 29/12/2026: trang chính phương án B 2 cột + dải ngang lộ trình =====
+   Danh mục hẹp trái 212px, nội dung rộng phải; lộ trình/lưu ý/mẹo là dải ngang
+   ngay dưới danh sách đề trong cột phải. Thanh trên cố định, menu sổ, 6 chủ đề
+   màu và nút toàn màn hình giữ nguyên ở các mục trên. */
+.bo-cuc-chu{grid-template-columns:212px minmax(0,1fr);gap:20px}
+.cot-trai{top:84px;min-width:0}
+.vung-chinh{min-width:0}
+.dai-lo-trinh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));
+  gap:16px;align-items:start;margin:0 0 18px}
+.dai-lo-trinh .khoi-menu{min-width:0}
+.dai-lo-trinh .lo-trinh,.dai-lo-trinh .luu-y{font-size:.96rem}
+@media(max-width:900px){
+  .bo-cuc-chu{grid-template-columns:1fr}
+  .cot-trai{position:static}
+  .dai-lo-trinh{grid-template-columns:1fr}
+}
+
+/* ===== Hộp xác nhận nộp bài =====
+   Cấu trúc: .lop-xac-nhan > .hop-xac-nhan > .hop-xac-nhan-tieu-de,
+   .hop-xac-nhan-noi-dung, .hop-xac-nhan-thong-ke, .hang-nut-xac-nhan
+   (button.nut-xac-nhan-quay-lai + button.nut-xac-nhan-nop). */
+.lop-xac-nhan{position:fixed;inset:0;z-index:110;display:flex;align-items:center;
+  justify-content:center;padding:18px;background:rgba(0,0,0,.72)}
+.hop-xac-nhan{max-width:540px;width:100%;text-align:center;
+  background:linear-gradient(180deg,var(--the2),var(--the));border:2px solid var(--vang);
+  border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.55);
+  animation:ketQuaVao .35s cubic-bezier(.2,1.4,.4,1) both}
+.hop-xac-nhan-tieu-de{margin:0 0 10px;color:var(--chu-nhat);font-size:1.25rem}
+.hop-xac-nhan-noi-dung{margin:0 0 8px;font-size:1.05rem;line-height:1.6}
+.hop-xac-nhan-thong-ke{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
+.hop-xac-nhan-thong-ke .o-thong-ke{border:1px solid var(--vien);border-radius:999px;
+  padding:5px 14px;font-weight:700;color:var(--chu-nhat);
+  background:color-mix(in srgb,var(--navy-nut) 45%,transparent)}
+.hop-xac-nhan-thong-ke .o-thong-ke.co-cau-trong{color:var(--do);
+  border-color:color-mix(in srgb,var(--do) 60%,transparent);
+  background:color-mix(in srgb,var(--do) 13%,transparent)}
+.hop-xac-nhan .canh-bao-cau-trong{color:var(--do);font-weight:700;margin:10px 0 0}
+.hang-nut-xac-nhan{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.hang-nut-xac-nhan .nut{margin:0}
+.nut-xac-nhan-nop{font:inherit;font-weight:800;min-height:48px;cursor:pointer;border:0;
+  border-radius:999px;padding:12px 26px;color:var(--chu-nut-chinh);
+  background:linear-gradient(180deg,var(--vang2),var(--vang));
+  box-shadow:0 6px 18px color-mix(in srgb,var(--vang) 28%,transparent);
+  transition:filter .18s ease,transform .12s ease}
+.nut-xac-nhan-nop:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.nut-xac-nhan-quay-lai{font:inherit;font-weight:700;min-height:48px;cursor:pointer;
+  border-radius:999px;padding:12px 26px;color:var(--xanh2);background:var(--navy-nut);
+  border:1px solid var(--vien);transition:border-color .18s ease,color .18s ease}
+.nut-xac-nhan-quay-lai:hover{border-color:var(--vang);color:var(--vang2)}
+@media(max-width:640px){
+  .hop-xac-nhan{padding:18px}
+  .hang-nut-xac-nhan .nut,.nut-xac-nhan-nop,.nut-xac-nhan-quay-lai{flex:1 1 100%}
+}
+
+/* ===== Thẻ câu sổ xuống (Bài giảng / Luyện tập) =====
+   Dùng <details class="the-cau-so"><summary class="the-cau-so-dau">…
+   <div class="the-cau-so-than">…</div></details>, hoặc div.the-cau-so.mo
+   với button.the-cau-so-dau. Mũi tên tự hiện ở cuối thanh đầu. */
+.danh-sach-cau-so{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.the-cau-so{background:linear-gradient(180deg,var(--the2),var(--the));border:1px solid var(--vien);
+  border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.30)}
+.the-cau-so-dau{display:flex;width:100%;align-items:center;gap:10px;text-align:left;
+  font:inherit;cursor:pointer;border:0;color:var(--chu-nhat);background:transparent;
+  padding:14px 18px;min-height:52px;font-weight:700;list-style:none}
+.the-cau-so-dau::-webkit-details-marker{display:none}
+.the-cau-so-dau:hover{background:color-mix(in srgb,var(--vang) 9%,transparent)}
+.the-cau-so-dau::after{content:"▾";margin-left:auto;color:var(--vang2);font-size:1.15em;
+  transition:transform .25s ease}
+.the-cau-so:not([open]):not(.mo) .the-cau-so-dau::after{transform:rotate(-90deg)}
+.the-cau-so-tieu-de{flex:1;min-width:0}
+.the-cau-so-mui{margin-left:auto;color:var(--vang2);transition:transform .25s ease}
+.the-cau-so:not([open]):not(.mo) .the-cau-so-mui{transform:rotate(-90deg)}
+.the-cau-so-than{padding:2px 18px 16px;animation:cauVao .3s ease both}
+.the-cau-so-than .cau{margin:0;padding:0;background:none;border:0;box-shadow:none;animation:none}
+.the-cau-so.dang-mo,.the-cau-so[open]{border-color:color-mix(in srgb,var(--vang) 55%,transparent)}
+
+/* ===== Phương án A–D xếp 2 cột =====
+   <div class="luoi-phuong-an"><button class="pa">…</button>×4</div>;
+   chữ cái đặt trong span.nhan-phuong-an nếu cần huy hiệu tròn. */
+.luoi-phuong-an,.luoi-phuong-an-2-cot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.luoi-phuong-an .pa,.luoi-phuong-an-2-cot .pa{margin:0;height:100%}
+.luoi-phuong-an .pa:hover:not(:disabled),.luoi-phuong-an-2-cot .pa:hover:not(:disabled){transform:translateY(-2px)}
+.nhan-phuong-an,.chu-phuong-an{display:inline-flex;align-items:center;justify-content:center;
+  width:1.7em;height:1.7em;flex:0 0 auto;border-radius:50%;font-weight:800;margin-right:8px;
+  color:var(--vang2);border:1px solid color-mix(in srgb,var(--vang) 55%,transparent);
+  background:color-mix(in srgb,var(--vang) 13%,transparent);vertical-align:-.45em}
+.pa.chon .nhan-phuong-an,.pa.chon .chu-phuong-an{color:var(--chu-nut-chinh);
+  background:linear-gradient(180deg,var(--vang2),var(--vang));border-color:var(--vang)}
+.pa.dung .nhan-phuong-an,.pa.dung .chu-phuong-an{color:#04160a;background:var(--xanh-la);border-color:var(--xanh-la)}
+.pa.sai .nhan-phuong-an,.pa.sai .chu-phuong-an{color:#2a0606;background:var(--do);border-color:var(--do)}
+@media(max-width:640px){.luoi-phuong-an,.luoi-phuong-an-2-cot{grid-template-columns:1fr}}
+
+/* ===== Đúng/Sai ý a–d =====
+   <div class="danh-sach-y-dung-sai"><div class="y-dung-sai">
+   <span class="nhan-y">a</span><div class="noi-y">…</div>
+   <div class="nut-dung-sai"><button class="nut-dung">Đúng</button>
+   <button class="nut-sai">Sai</button></div></div>…</div>
+   Nút đã chọn thêm class .chon (tương thích .chonD/.chonS cũ). */
+.danh-sach-y-dung-sai{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.y-dung-sai{display:flex;gap:10px;align-items:flex-start;
+  background:color-mix(in srgb,var(--navy-nut) 45%,transparent);
+  border:1px solid var(--vien);border-radius:12px;padding:10px 14px;
+  transition:border-color .18s ease}
+.y-dung-sai .noi-y{flex:1;min-width:0;padding-top:6px}
+.nhan-y{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:1.8em;height:1.8em;border-radius:50%;font-weight:800;text-transform:lowercase;
+  color:var(--xanh2);border:1px solid color-mix(in srgb,var(--xanh) 50%,transparent);
+  background:color-mix(in srgb,var(--xanh) 14%,transparent)}
+.nut-dung-sai{display:flex;gap:8px;flex:0 0 auto}
+.nut-dung-sai button,.nut-dung,.nut-sai{font:inherit;font-weight:700;min-height:48px;min-width:68px;
+  border:1px solid var(--vien);background:var(--navy-nut);color:var(--xanh2);
+  border-radius:9px;padding:6px 16px;cursor:pointer;
+  transition:background .18s ease,color .18s ease,transform .12s ease}
+.nut-dung-sai button:hover:not(:disabled),.nut-dung:hover:not(:disabled),.nut-sai:hover:not(:disabled){transform:translateY(-1px)}
+.nut-dung.chon,.nut-dung.chonD,.nut-dung-sai .nut-dung.chon{background:var(--xanh-la);color:#04160a;border-color:var(--xanh-la)}
+.nut-sai.chon,.nut-sai.chonS,.nut-dung-sai .nut-sai.chon{background:var(--do);color:#2a0606;border-color:var(--do)}
+.y-dung-sai.dung{border-color:var(--xanh-la);background:color-mix(in srgb,var(--xanh-la) 13%,transparent)}
+.y-dung-sai.sai{border-color:var(--do);background:color-mix(in srgb,var(--do) 12%,transparent)}
+@media(max-width:640px){
+  .y-dung-sai{flex-wrap:wrap}
+  .y-dung-sai .noi-y{flex:1 1 calc(100% - 3em)}
+  .nut-dung-sai{flex:1 1 100%}
+  .nut-dung-sai button{flex:1}
+}
+
+/* ===== Tự luận: khung dòng kẻ =====
+   <div class="khung-tu-luan"><label class="khung-tu-luan-nhan">Bài làm</label>
+   <textarea class="o-tu-luan"></textarea></div> (hoặc textarea.dong-ke). */
+.khung-tu-luan{margin:10px 0}
+.khung-tu-luan-nhan{display:block;font-weight:700;color:var(--chu-nhat);margin:0 0 6px}
+textarea.o-tu-luan,textarea.dong-ke,.khung-tu-luan textarea{min-height:190px;resize:vertical;
+  line-height:1.9rem;padding:10px 14px;
+  background-color:color-mix(in srgb,var(--nen) 65%,transparent);
+  background-image:repeating-linear-gradient(transparent,transparent calc(1.9rem - 1px),
+    color-mix(in srgb,var(--xanh) 38%,transparent) calc(1.9rem - 1px),
+    color-mix(in srgb,var(--xanh) 38%,transparent) 1.9rem);
+  background-origin:content-box;background-attachment:local}
+textarea.o-tu-luan:focus,textarea.dong-ke:focus{border-color:var(--vang)}
+
+/* ===== Trả lời ngắn: 4 ô ký tự =====
+   <div class="hang-tra-loi-ngan"><input class="o-ky-tu" maxlength="1">×4</div> */
+.nhan-tra-loi-ngan{display:block;font-weight:700;color:var(--chu-nhat);margin:10px 0 6px}
+.hang-tra-loi-ngan{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+input.o-ky-tu,.o-ky-tu{width:56px;height:64px;flex:0 0 auto;text-align:center;
+  font:inherit;font-size:1.5rem;font-weight:800;text-transform:uppercase;color:var(--chu);
+  background:color-mix(in srgb,var(--nen) 65%,transparent);
+  border:2px solid var(--vien);border-radius:12px;padding:6px 0;
+  transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--vang) 28%,transparent)}
+.o-ky-tu.da-dien{border-color:color-mix(in srgb,var(--vang) 65%,transparent);
+  background:color-mix(in srgb,var(--vang) 12%,transparent)}
+.o-ky-tu.dung{border-color:var(--xanh-la);background:color-mix(in srgb,var(--xanh-la) 18%,transparent)}
+.o-ky-tu.sai{border-color:var(--do);background:color-mix(in srgb,var(--do) 16%,transparent)}
+.ghi-chu-tra-loi-ngan{color:var(--mo);font-size:.93rem;margin:4px 0 0}
+@media(max-width:640px){input.o-ky-tu,.o-ky-tu{width:50px;height:58px;font-size:1.35rem}}
+
+/* ===== Khối bổ sung câu hỏi của giáo viên (#gv-bo-sung) ===== */
+.khoi-bo-sung h2{margin-top:0}
+.khoi-bo-sung h3{color:var(--chu-nhat);margin:18px 0 6px}
+.canh-bao-luu-thiet-bi{border:1px solid color-mix(in srgb,var(--vang) 55%,transparent);
+  background:color-mix(in srgb,var(--vang) 11%,transparent);border-radius:12px;
+  padding:12px 14px;line-height:1.6}
+.luoi-bo-sung{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:start;margin-top:14px}
+.the-bo-sung{border:1px solid var(--vien);border-radius:14px;padding:14px 16px;min-width:0;
+  background:color-mix(in srgb,var(--nen) 35%,transparent)}
+.the-bo-sung h3{margin-top:0}
+.the-bo-sung textarea{min-height:0}
+.form-nhap-truc-tiep .hang-3{gap:10px}
+.o-chon-file,input[type=file].o-chon-file{display:block;width:100%;font:inherit;color:var(--chu);
+  padding:10px 12px;border:1px dashed color-mix(in srgb,var(--xanh) 55%,transparent);
+  border-radius:10px;background:color-mix(in srgb,var(--nen) 65%,transparent);cursor:pointer}
+.o-chon-file:hover{border-color:var(--vang)}
+.hang-tai-mau{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.hang-tai-mau .nut{margin:0}
+.nut-tai-mau{text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.xem-truoc-cau{border:1px dashed color-mix(in srgb,var(--xanh) 50%,transparent);
+  border-radius:14px;padding:12px 16px;margin:10px 0;
+  background:color-mix(in srgb,var(--nen) 40%,transparent)}
+.xem-truoc-cau:empty::after{content:"Chưa có câu nào để xem trước.";color:var(--mo)}
+.cau-xem-truoc{border:1px solid var(--vien);border-radius:12px;padding:12px 14px;margin:10px 0;
+  background:linear-gradient(180deg,var(--the2),var(--the))}
+.cau-xem-truoc h4{margin:0 0 6px;color:var(--chu-nhat)}
+.cau-xem-truoc .nut{margin-top:8px}
+.hang-nut-bo-sung{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.hang-nut-bo-sung .nut{margin:0}
+.thong-bao-bo-sung{font-weight:700;color:var(--vang2);margin:12px 0 0}
+.thong-bao-bo-sung.loi{color:var(--do)}
+@media(max-width:900px){.luoi-bo-sung{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .hang-nut-bo-sung .nut{flex:1 1 100%}
+  .hang-tai-mau .nut-tai-mau{flex:1;justify-content:center}
 }
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script></head>
 <body data-mode="">
@@ -496,28 +686,31 @@ details:not([open])>.muc-so-tieu-de::after{transform:rotate(-90deg)}
 </div>
 </main>
 <footer><img class="logo-chan" src="../logo-ttg.png" alt="Logo TTG"><a href="../index.html">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
-<script>window.GAS_URL="https://script.google.com/macros/s/AKfycbwNWIqfZOTa2IUAXVwbb6g7i2-YDSIkefACzr88bBBzAtnAG3rCuetelNjAT4QH_iWz/exec";</script><script src="../ngan-hang-de.js"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
+<script>window.GAS_URL="";</script><script src="../ngan-hang.js"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
 function xao(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chon(a,n){return xao(a).slice(0,n);}
 var TEN_CHUONG={1:'Chương I · Mệnh đề và tập hợp',2:'Chương II · Bất phương trình hai ẩn',3:'Chương III · Hệ thức lượng',4:'Chương IV · Vectơ',5:'Chương V · Số đặc trưng'};
-var TEN_LOAI={mc:'Trắc nghiệm',tf:'Đúng/Sai',tl:'Tự luận'};
+var TEN_LOAI={mc:'Trắc nghiệm',tf:'Đúng/Sai',sa:'Trả lời ngắn',tl:'Tự luận'};
 var TEN_LOAI_BAI={'kiem-tra':'Kiểm tra lấy điểm','luyen-tap':'Luyện tập','on-nhanh':'Ôn tập nhanh'};
 /* Đề mặc định luôn có sẵn ở màn hình chung, không xóa được */
 var DE_MAC_DINH={id:'mac-dinh',ten:'Đề kiểm tra học kỳ (mặc định)',macDinh:true,
-  chuong:[1,2,3,4,5],chiaChuong:true,soMC:10,soTF:2,soTL:1,
-  diemMC:5,diemTF:4,diemTL:1,thoiGian:30,loai:'kiem-tra',cheDo:'tu-chon',luot:0,hienDiem:true,lop:''};
+  chuong:[1,2,3,4,5],chiaChuong:true,soMC:10,soTF:2,soSA:0,soTL:1,
+  diemMC:5,diemTF:4,diemSA:0,diemTL:1,thoiGian:30,loai:'kiem-tra',cheDo:'tu-chon',luot:0,hienDiem:true,lop:''};
 function chuanHoaDe(c){
   c=c||{};var d=DE_MAC_DINH;
   function so(v,mc,min,max){v=parseFloat(v);if(isNaN(v))v=mc;return Math.min(max,Math.max(min,v));}
   var chuong=Array.isArray(c.chuong)?c.chuong.map(Number).filter(function(x){return x>=1&&x<=5;}):d.chuong.slice();
   if(!chuong.length)chuong=d.chuong.slice();
+  var soSA=Math.round(so(c.soSA,0,0,40));
   return {
     id:String(c.id||('de-'+Date.now().toString(36))),
     ten:String(c.ten||'Bài kiểm tra').slice(0,120),
     macDinh:!!c.macDinh,chuong:chuong,chiaChuong:!!c.chiaChuong,
     soMC:Math.round(so(c.soMC,d.soMC,0,60)),soTF:Math.round(so(c.soTF,d.soTF,0,20)),
-    soTL:Math.round(so(c.soTL,d.soTL,0,20)),
+    soSA:soSA,soTL:Math.round(so(c.soTL,d.soTL,0,20)),
     diemMC:so(c.diemMC,d.diemMC,0,100),diemTF:so(c.diemTF,d.diemTF,0,100),
+    /* Trả lời ngắn: cấu hình không ghi điểm phần thì mặc định 0,5 điểm/câu */
+    diemSA:(c.diemSA===undefined||c.diemSA===null||c.diemSA==='')?soSA*0.5:so(c.diemSA,0,0,100),
     diemTL:so(c.diemTL,d.diemTL,0,100),
     thoiGian:Math.round(so(c.thoiGian,d.thoiGian,1,600)),
     loai:TEN_LOAI_BAI[c.loai]?c.loai:'kiem-tra',
@@ -531,9 +724,10 @@ function moTaDe(c){
   c=chuanHoaDe(c);var phan=[];
   if(c.soMC)phan.push(c.soMC+' trắc nghiệm ('+fmtDiem(c.diemMC)+' điểm'+(c.chiaChuong?', mỗi chương 2 câu':'')+')');
   if(c.soTF)phan.push(c.soTF+' đúng/sai ('+fmtDiem(c.diemTF)+' điểm)');
+  if(c.soSA)phan.push(c.soSA+' trả lời ngắn ('+fmtDiem(c.diemSA)+' điểm)');
   if(c.soTL)phan.push(c.soTL+' tự luận ('+fmtDiem(c.diemTL)+' điểm)');
   var chuong=c.chuong.length===5?'Cả 5 chương':'Chương '+c.chuong.map(function(x){return ['','I','II','III','IV','V'][x];}).join(', ');
-  var tong=(c.soMC?c.diemMC:0)+(c.soTF?c.diemTF:0)+(c.soTL?c.diemTL:0);
+  var tong=(c.soMC?c.diemMC:0)+(c.soTF?c.diemTF:0)+(c.soSA?c.diemSA:0)+(c.soTL?c.diemTL:0);
   return chuong+' · '+phan.join(' + ')+' · Tổng '+fmtDiem(tong)+' điểm · '+c.thoiGian+' phút · '+TEN_LOAI_BAI[c.loai];
 }
 /* Sinh đề theo cấu hình. Mỗi câu kèm diem = điểm tối đa của câu
@@ -552,20 +746,22 @@ function sinhDeTheoCauHinh(bank,cfg){
       mc=mc.concat(chon(conLai,cfg.soMC-mc.length));
     }
   }else mc=chon(pool('mc'),cfg.soMC);
-  var tf=chon(pool('tf'),cfg.soTF),tl=chon(pool('tl'),cfg.soTL);
+  var tf=chon(pool('tf'),cfg.soTF),sa=chon(pool('sa'),cfg.soSA),tl=chon(pool('tl'),cfg.soTL);
   function gan(ds,diemPhan){
     var moi=ds.length?diemPhan/ds.length:0;
     return ds.map(function(q){return {q:q,paThuTu:[0,1,2,3],yThuTu:[0,1,2,3],diem:moi};});
   }
-  return gan(mc,cfg.diemMC).concat(gan(tf,cfg.diemTF)).concat(gan(tl,cfg.diemTL));
+  /* Thứ tự phần như đề cương: trắc nghiệm → đúng/sai → trả lời ngắn → tự luận */
+  return gan(mc,cfg.diemMC).concat(gan(tf,cfg.diemTF)).concat(gan(sa,cfg.diemSA)).concat(gan(tl,cfg.diemTL));
 }
 /* Sinh đề mặc định: 10 TN (2/chương) + 2 ĐS + 1 TL */
 function sinhDe(bank){return sinhDeTheoCauHinh(bank,DE_MAC_DINH);}
 function daoDe(de){
   var mc=de.filter(function(x){return x.q.loai==='mc';});
   var tf=de.filter(function(x){return x.q.loai==='tf';});
+  var sa=de.filter(function(x){return x.q.loai==='sa';});
   var tl=de.filter(function(x){return x.q.loai==='tl';});
-  return xao(mc).concat(xao(tf)).concat(tl).map(function(x){
+  return xao(mc).concat(xao(tf)).concat(xao(sa)).concat(tl).map(function(x){
     return {q:x.q,paThuTu:xao([0,1,2,3]),yThuTu:xao([0,1,2,3]),diem:x.diem};
   });
 }
@@ -596,20 +792,96 @@ function layDeGiaoVien(){
   }catch(e){return [];}
 }
 function luuDeGiaoVien(ds){localStorage.setItem(KHOA_DE_GV,JSON.stringify(ds.map(chuanHoaDe)));}
-/* Vẽ một câu; traLoi: {mc:chỉ số phương án gốc|null, tf:[D/S theo ý gốc], tl:text}
-   opts: {khoa:bool, hienDapAn:bool, onChange:fn} */
+/* ---- Trả lời ngắn (loai 'sa') ----
+   Đáp án q.dapAn là chuỗi ĐÚNG 4 ký tự, chỉ gồm chữ số, dấu trừ '-' ở đầu
+   (nếu âm) và dấu phẩy thập phân ',' (nếu có phần thập phân), ví dụ:
+   '1234', '-123', '12,5', '-1,5', '0,25'. Chấm khớp chính xác từng ký tự
+   sau khi chuẩn hóa dấu trừ (—, –, − → -), dấu chấm thập phân (. → ,)
+   và bỏ khoảng trắng. Điểm mặc định 0,5/câu khi đề không ghi điểm riêng. */
+function chuanHoaSA(s){
+  return String(s===undefined||s===null?'':s)
+    .replace(/[−–—]/g,'-').replace(/\./g,',').replace(/\s+/g,'');
+}
+function dinhDangSA(s){
+  s=chuanHoaSA(s);
+  if(s.length!==4)return false;
+  /* '-' chỉ ở vị trí đầu và phải có chữ số ngay sau; ',' chỉ một lần,
+     không ở đầu/cuối và phải có chữ số hai bên; còn lại là chữ số. */
+  return /^-?\d+(,\d+)?$/.test(s);
+}
+/* ---- Câu bổ sung của giáo viên (localStorage 'cau-bo-sung') ----
+   Mảng câu cùng schema ngân hàng (id, chuong, bai, loai, de, phuongAn/y,
+   dapAn, loiGiai; loại 'sa' có dapAn 4 ký tự). Khi chung.js tải, các câu
+   này được gộp vào window.NGAN_HANG (tránh trùng id) để tạo đề, luyện tập,
+   ôn tập nhanh dùng được ngay trên thiết bị đó.
+   LƯU Ý trang Làm bài kiểm tra: ngân hàng công khai (ngan-hang-de.js)
+   không chứa đáp án, nhưng câu bổ sung lưu trên THIẾT BỊ GIÁO VIÊN vẫn mang
+   dapAn/loiGiai cục bộ trong localStorage của thiết bị ấy. Logic cũ giữ
+   nguyên: điểm kiểm tra vẫn gửi Sheets chấm theo đáp án phía máy chủ;
+   đáp án cục bộ chỉ hiện khi trang vốn đã hiện đáp án (luyện tập/ôn nhanh,
+   hoặc sau nộp khi được hiện điểm). Học sinh dùng thiết bị khác không có
+   các câu này trong ngân hàng nên đề cấu hình soSA chỉ sinh được câu trên
+   thiết bị đã lưu câu bổ sung. */
+var KHOA_CAU_BO_SUNG='cau-bo-sung';
+function layCauBoSung(){
+  try{
+    var ds=JSON.parse(localStorage.getItem(KHOA_CAU_BO_SUNG)||'[]');
+    if(!Array.isArray(ds))return [];
+    var baiDauChuong={1:1,2:3,3:5,4:7,5:12};
+    return ds.filter(function(q){
+      if(!q||!q.id||!q.de||!TEN_LOAI[q.loai])return false;
+      if(q.loai==='mc'&&(!Array.isArray(q.phuongAn)||q.phuongAn.length!==4))return false;
+      if(q.loai==='tf'&&(!Array.isArray(q.y)||q.y.length!==4))return false;
+      if(q.loai==='sa'&&!dinhDangSA(q.dapAn))return false;
+      return true;
+    }).map(function(q){
+      q=Object.assign({},q);
+      q.id=String(q.id);q.chuong=+q.chuong||0;q.bai=+q.bai||0;
+      if(q.chuong<1||q.chuong>5)q.chuong=q.bai>=12?5:q.bai>=7?4:q.bai>=5?3:q.bai>=3?2:1;
+      if(!q.bai)q.bai=baiDauChuong[q.chuong];
+      if(q.loai==='sa')q.dapAn=chuanHoaSA(q.dapAn);
+      q.boSung=true; /* đánh dấu trong bộ nhớ: câu từ thiết bị giáo viên */
+      return q;
+    });
+  }catch(e){return [];}
+}
+function gopCauBoSung(bank){
+  if(!Array.isArray(bank))return bank;
+  var daCo={};
+  bank.forEach(function(q){if(q&&q.id)daCo[q.id]=1;});
+  layCauBoSung().forEach(function(q){
+    if(!daCo[q.id]){bank.push(q);daCo[q.id]=1;}
+  });
+  return bank;
+}
+/* Ngân hàng nạp trước chung.js ở mọi trang có câu hỏi: gộp ngay khi tải.
+   Trang nạp ngân hàng sau (làm bài luyện tập) gọi lại gopCauBoSung —
+   hàm tránh trùng id nên gọi nhiều lần vẫn an toàn. */
+if(typeof window!=='undefined'&&Array.isArray(window.NGAN_HANG))gopCauBoSung(window.NGAN_HANG);
+/* Vẽ một câu theo mẫu đề cương;
+   traLoi: {mc:chỉ số phương án gốc|null, tf:[D/S theo ý gốc],
+            sa:chuỗi tối đa 4 ký tự (ô trống là khoảng trắng), tl:text}
+   opts: {khoa:bool, hienDapAn:bool, onChange:fn, anTieuDe:bool}
+   - mc: phương án A-D trong lưới 2 cột (.pa-luoi)
+   - tf: từng ý a-d kèm nút Đúng/Sai
+   - sa: 4 ô nhập từng ký tự (.o-ky-tu), kiểm định dạng ngay khi nhập
+   - tl: khung bài làm dòng kẻ (.khung-bai-lam) chứa textarea */
 function veCau(x,so,traLoi,opts){
   opts=opts||{};var q=x.q;
+  traLoi.tf=traLoi.tf||[null,null,null,null];
+  if(traLoi.sa===undefined||traLoi.sa===null)traLoi.sa='';
   var div=document.createElement('div');div.className='cau';div.dataset.id=q.id;div.dataset.so=so;
   div.style.animationDelay=Math.min(so-1,10)*0.05+'s';
   var diem=(x.diem!==undefined&&x.diem!==null)?'<span class="nhan vang">'+fmtDiem(Math.round(x.diem*100)/100)+' điểm</span>':'';
-  var h='<h3>Câu '+so+'<span class="nhan">'+TEN_CHUONG[q.chuong]+'</span><span class="nhan">'+TEN_LOAI[q.loai]+'</span>'+diem+'</h3><div>'+q.de+'</div>';
+  var h=(opts.anTieuDe?'':'<h3>Câu '+so+'<span class="nhan">'+TEN_CHUONG[q.chuong]+'</span><span class="nhan">'+TEN_LOAI[q.loai]+'</span>'+diem+'</h3>')+'<div>'+q.de+'</div>';
   if(q.hinh)h+='<div class="hinh">'+q.hinh+'</div>';
   div.innerHTML=h;
   if(q.loai==='mc'){
+    var luoi=document.createElement('div');luoi.className='pa-luoi luoi-phuong-an';
     x.paThuTu.forEach(function(goc,vt){
       var b=document.createElement('button');b.type='button';b.className='pa';
       b.innerHTML='<b>'+'ABCD'[vt]+'.</b> '+q.phuongAn[goc];
+      b.setAttribute('aria-pressed',traLoi.mc===goc?'true':'false');
       if(traLoi.mc===goc)b.classList.add('chon');
       if(opts.hienDapAn&&q.dapAn){
         if('ABCD'[goc]===q.dapAn)b.classList.add('dung');
@@ -617,52 +889,167 @@ function veCau(x,so,traLoi,opts){
       }
       b.disabled=!!opts.khoa;
       b.onclick=function(){traLoi.mc=goc;
-        div.querySelectorAll('.pa').forEach(function(e){e.classList.remove('chon');});
-        b.classList.add('chon');if(opts.onChange)opts.onChange();};
-      div.appendChild(b);
+        luoi.querySelectorAll('.pa').forEach(function(e){
+          e.classList.remove('chon');e.setAttribute('aria-pressed','false');});
+        b.classList.add('chon');b.setAttribute('aria-pressed','true');
+        if(opts.onChange)opts.onChange();};
+      luoi.appendChild(b);
     });
+    div.appendChild(luoi);
   }else if(q.loai==='tf'){
     x.yThuTu.forEach(function(goc,vt){
-      var row=document.createElement('div');row.className='y';
-      var noi=document.createElement('div');noi.className='noi';
+      var row=document.createElement('div');row.className='y y-dung-sai';
+      var noi=document.createElement('div');noi.className='noi noi-y';
       noi.innerHTML='<b>'+'abcd'[vt]+')</b> '+q.y[goc];
       if(opts.hienDapAn&&q.dapAn)noi.innerHTML+=' <b style="color:'+(q.dapAn[goc]==='D'?'var(--xanh-la)':'var(--do)')+'">('+(q.dapAn[goc]==='D'?'Đúng':'Sai')+')</b>';
       row.appendChild(noi);
+      var cumNut=document.createElement('div');cumNut.className='nut-dung-sai';
+      row.appendChild(cumNut);
+      if(opts.hienDapAn&&q.dapAn&&traLoi.tf[goc])
+        row.classList.add(traLoi.tf[goc]===q.dapAn[goc]?'dung':'sai');
       ['D','S'].forEach(function(v){
         var b=document.createElement('button');b.type='button';b.textContent=v==='D'?'Đúng':'Sai';
-        if(traLoi.tf[goc]===v)b.classList.add(v==='D'?'chonD':'chonS');
+        b.className=v==='D'?'nut-dung':'nut-sai';
+        b.setAttribute('aria-pressed',traLoi.tf[goc]===v?'true':'false');
+        b.setAttribute('aria-label','Ý '+'abcd'[vt]+' '+(v==='D'?'Đúng':'Sai'));
+        if(traLoi.tf[goc]===v)b.classList.add(v==='D'?'chonD':'chonS','chon');
         b.disabled=!!opts.khoa;
         b.onclick=function(){traLoi.tf[goc]=v;
-          row.querySelectorAll('button').forEach(function(e){e.classList.remove('chonD','chonS');});
-          b.classList.add(v==='D'?'chonD':'chonS');if(opts.onChange)opts.onChange();};
-        row.appendChild(b);
+          row.querySelectorAll('button').forEach(function(e){
+            e.classList.remove('chonD','chonS','chon');e.setAttribute('aria-pressed','false');});
+          b.classList.add(v==='D'?'chonD':'chonS','chon');b.setAttribute('aria-pressed','true');
+          if(opts.onChange)opts.onChange();};
+        cumNut.appendChild(b);
       });
       div.appendChild(row);
     });
+  }else if(q.loai==='sa'){
+    var nhan=document.createElement('p');nhan.className='ghi-chu ghi-chu-tra-loi-ngan';
+    nhan.textContent='Điền đáp án gồm đúng 4 ký tự (chữ số, dấu trừ ở đầu nếu âm, dấu phẩy thập phân nếu có), mỗi ô một ký tự:';
+    div.appendChild(nhan);
+    var hang=document.createElement('div');hang.className='hang-chon hang-tra-loi-ngan';
+    var oNhap=[];
+    var loi=document.createElement('p');loi.className='canh-bao-chu';loi.hidden=true;
+    loi.setAttribute('aria-live','polite');
+    function capNhatSA(){
+      /* Giữ vị trí từng ô: ô trống là khoảng trắng, cắt khoảng trắng cuối */
+      oNhap.forEach(function(o){o.classList.toggle('da-dien',!!o.value);});
+      traLoi.sa=oNhap.map(function(o){return o.value||' ';}).join('').replace(/ +$/,'');
+      var sach=chuanHoaSA(traLoi.sa);
+      if(sach.length===4&&!dinhDangSA(sach)){
+        loi.textContent='Đáp án chưa đúng định dạng: cần đúng 4 ký tự gồm chữ số, dấu trừ chỉ ở ô đầu, dấu phẩy thập phân không ở ô đầu/cuối.';
+        loi.hidden=false;
+      }else loi.hidden=true;
+      if(opts.onChange)opts.onChange();
+    }
+    function datKyTu(vt,kyTu){
+      kyTu=chuanHoaSA(kyTu).charAt(0);
+      if(!kyTu)return false;
+      if(!/[0-9,\-]/.test(kyTu)){
+        loi.textContent='Chỉ nhập chữ số, dấu trừ (-) hoặc dấu phẩy thập phân (,).';
+        loi.hidden=false;return false;
+      }
+      if(kyTu==='-'&&vt!==0){
+        loi.textContent='Dấu trừ chỉ nhập ở ô đầu tiên.';
+        loi.hidden=false;return false;
+      }
+      if(kyTu===','&&(vt===0||vt===3)){
+        loi.textContent='Dấu phẩy thập phân không ở ô đầu hoặc ô cuối.';
+        loi.hidden=false;return false;
+      }
+      if(kyTu===','&&oNhap.some(function(o,i){return i!==vt&&o.value===',';})){
+        loi.textContent='Đáp án chỉ có một dấu phẩy thập phân.';
+        loi.hidden=false;return false;
+      }
+      oNhap[vt].value=kyTu;
+      return true;
+    }
+    for(var vt=0;vt<4;vt++)(function(vt){
+      var o=document.createElement('input');
+      o.type='text';o.className='o-ky-tu';o.maxLength=1;
+      o.setAttribute('inputmode','text');o.setAttribute('autocomplete','off');
+      o.setAttribute('autocapitalize','off');o.setAttribute('spellcheck','false');
+      o.setAttribute('aria-label','Ký tự '+(vt+1)+' của đáp án câu '+so);
+      var cu=traLoi.sa.charAt(vt);
+      o.value=(cu&&cu!==' ')?chuanHoaSA(cu):'';
+      if(o.value)o.classList.add('da-dien');
+      if(opts.hienDapAn&&q.dapAn){
+        var dungSA=chuanHoaSA(traLoi.sa)===chuanHoaSA(q.dapAn);
+        o.classList.add(dungSA?'dung':'sai');
+      }
+      o.disabled=!!opts.khoa;
+      o.onfocus=function(){o.select();};
+      o.oninput=function(){
+        var v=o.value;
+        if(!v){capNhatSA();return;}
+        /* Dán nhiều ký tự vào một ô: rải sang các ô kế tiếp */
+        var sach=chuanHoaSA(v);
+        if(sach.length>1){
+          o.value='';
+          for(var k=0;k<sach.length&&vt+k<4;k++)datKyTu(vt+k,sach.charAt(k));
+          capNhatSA();
+          var tiep=oNhap[Math.min(3,vt+sach.length)];
+          if(tiep)tiep.focus();
+          return;
+        }
+        if(datKyTu(vt,v)){
+          capNhatSA();
+          if(vt<3)oNhap[vt+1].focus();
+        }else{
+          o.value=traLoi.sa.charAt(vt)===' '?'':(traLoi.sa.charAt(vt)||'');
+          o.select();
+        }
+      };
+      o.onkeydown=function(e){
+        if(e.key==='Backspace'&&!o.value&&vt>0){e.preventDefault();oNhap[vt-1].focus();oNhap[vt-1].select();}
+        else if(e.key==='ArrowLeft'&&vt>0){e.preventDefault();oNhap[vt-1].focus();}
+        else if(e.key==='ArrowRight'&&vt<3){e.preventDefault();oNhap[vt+1].focus();}
+      };
+      oNhap.push(o);hang.appendChild(o);
+    })(vt);
+    div.appendChild(hang);div.appendChild(loi);
+    if(opts.hienDapAn&&q.dapAn){
+      var da=document.createElement('p');
+      da.innerHTML='<b>Đáp án đúng:</b> '+chuanHoaSA(q.dapAn);
+      div.appendChild(da);
+    }
   }else{
-    var ta=document.createElement('textarea');
+    var khung=document.createElement('div');khung.className='khung-bai-lam khung-tu-luan';
+    var nhanBL=document.createElement('label');nhanBL.className='khung-tu-luan-nhan';nhanBL.textContent='Bài làm';khung.appendChild(nhanBL);
+    var ta=document.createElement('textarea');ta.className='o-tu-luan dong-ke';
     ta.placeholder='Trình bày lời giải tại đây…';ta.value=traLoi.tl||'';
+    ta.setAttribute('aria-label','Bài làm tự luận câu '+so);
     ta.disabled=!!opts.khoa;
     ta.oninput=function(){traLoi.tl=ta.value;if(opts.onChange)opts.onChange();};
-    div.appendChild(ta);
+    khung.appendChild(ta);
+    div.appendChild(khung);
   }
-  if(opts.hienDapAn&&q.loiGiai){
+  /* Câu tự luận bổ sung có thể để lời giải ở dapAn thay vì loiGiai */
+  var loiGiaiHien=q.loiGiai||(q.loai==='tl'?q.dapAn:'');
+  if(opts.hienDapAn&&loiGiaiHien){
     var lg=document.createElement('div');lg.className='loi-giai';
-    lg.innerHTML='<b>Lời giải.</b> '+q.loiGiai;div.appendChild(lg);
+    lg.innerHTML='<b>Lời giải.</b> '+loiGiaiHien;div.appendChild(lg);
   }
   return div;
 }
-function traLoiMoi(){return {mc:null,tf:[null,null,null,null],tl:''};}
-/* Chấm tại máy theo điểm từng câu (x.diem); thiếu diem thì dùng mặc định cũ:
-   TN 0,5/câu, ĐS 2 điểm/câu (0,5/ý), TL giáo viên chấm riêng */
-/* Trạng thái một câu: 'xong' đã chọn đủ · 'do' làm dở (đúng/sai chọn một phần ý)
-   · 'trong' chưa chọn gì. Câu/ý không chọn chấm 0, tính là sai. */
+function traLoiMoi(){return {mc:null,tf:[null,null,null,null],sa:'',tl:''};}
+/* Chấm tại máy theo điểm từng câu (x.diem); thiếu diem thì dùng mặc định:
+   TN 0,5/câu, ĐS 2 điểm/câu (0,5/ý), trả lời ngắn 0,5/câu,
+   TL giáo viên chấm riêng */
+/* Trạng thái một câu: 'xong' đã làm đủ · 'do' làm dở (đúng/sai chọn một
+   phần ý; trả lời ngắn chưa đủ 4 ký tự hoặc sai định dạng)
+   · 'trong' chưa làm gì. Câu trống/ý không chọn chấm 0, tính là sai. */
 function trangThaiCau(x,t){
   var q=x.q;
-  if(q.loai==='mc')return t.mc!==null?'xong':'trong';
+  if(q.loai==='mc')return t.mc!==null&&t.mc!==undefined?'xong':'trong';
   if(q.loai==='tf'){
-    var n=t.tf.filter(Boolean).length;
+    var n=(t.tf||[]).filter(Boolean).length;
     return n===4?'xong':n>0?'do':'trong';
+  }
+  if(q.loai==='sa'){
+    var sach=chuanHoaSA(t.sa||'');
+    if(!sach)return 'trong';
+    return dinhDangSA(sach)?'xong':'do';
   }
   return t.tl&&t.tl.trim()?'xong':'trong';
 }
@@ -682,10 +1069,84 @@ function loiNhanXacNhanNop(de,traLois){
   if(!tk.dsChuaXong.length)
     return 'Chưa hết giờ. Đã làm đủ '+de.length+'/'+de.length+' câu. Xác nhận nộp bài và kết thúc làm bài?';
   var chiTiet=[];
-  if(tk.dsTrong.length)chiTiet.push(tk.dsTrong.length+' câu chưa chọn (câu '+tk.dsTrong.join(', ')+')');
+  if(tk.dsTrong.length)chiTiet.push(tk.dsTrong.length+' câu chưa làm (câu '+tk.dsTrong.join(', ')+')');
   if(tk.dsDo.length)chiTiet.push(tk.dsDo.length+' câu làm dở (câu '+tk.dsDo.join(', ')+')');
   return 'Chưa hết giờ. Còn '+tk.dsChuaXong.length+' câu chưa hoàn thành: '+chiTiet.join('; ')+
-    '.\nCâu không chọn và ý đúng/sai không chọn sẽ tính là sai, 0 điểm cho phần đó.\nXác nhận nộp bài và kết thúc làm bài?';
+    '.\nCâu trống, ý đúng/sai không chọn và đáp án trả lời ngắn chưa đủ 4 ký tự sẽ tính là sai, 0 điểm cho phần đó.\nXác nhận nộp bài và kết thúc làm bài?';
+}
+function dinhDangGiay(giay){
+  giay=Math.max(0,Math.round(giay||0));
+  var p=function(n){return (n<10?'0':'')+n;};
+  return p(Math.floor(giay/3600))+':'+p(Math.floor(giay%3600/60))+':'+p(giay%60);
+}
+/* Hộp xác nhận nộp bài tùy chỉnh (không dùng confirm()):
+   .hop-xac-nhan-nen phủ toàn màn hình, .hop-xac-nhan là hộp thoại.
+   Báo số câu chưa làm/làm dở + thời gian còn lại; nút Nộp bài / Làm tiếp.
+   Esc, bấm nền hoặc Làm tiếp = quay lại làm; đồng hồ vẫn chạy trong lúc
+   hộp mở, hết giờ trang gọi dongHopXacNhanNop() rồi tự nộp không hỏi.
+   opts: {de, traLois, giayCon (null = không giới hạn), onNop, onLamTiep} */
+var hopXacNhanDangMo=null;
+function dongHopXacNhanNop(){
+  if(hopXacNhanDangMo&&hopXacNhanDangMo.parentNode)
+    hopXacNhanDangMo.parentNode.removeChild(hopXacNhanDangMo);
+  hopXacNhanDangMo=null;
+}
+function hienHopXacNhanNop(opts){
+  opts=opts||{};
+  dongHopXacNhanNop();
+  var de=opts.de||[],traLois=opts.traLois||[];
+  var tk=thongKeLam(de,traLois);
+  var nen=document.createElement('div');nen.className='hop-xac-nhan-nen lop-xac-nhan';
+  var hop=document.createElement('div');hop.className='hop-xac-nhan';
+  hop.setAttribute('role','alertdialog');hop.setAttribute('aria-modal','true');
+  hop.setAttribute('aria-labelledby','hop-xac-nhan-tieu-de');
+  var dong=[];
+  dong.push('Đã làm '+tk.xong+'/'+de.length+' câu.');
+  if(tk.dsTrong.length)dong.push('Chưa làm '+tk.dsTrong.length+' câu: câu '+tk.dsTrong.join(', ')+'.');
+  if(tk.dsDo.length)dong.push('Làm dở '+tk.dsDo.length+' câu: câu '+tk.dsDo.join(', ')+
+    ' (ý đúng/sai chưa chọn đủ hoặc đáp án trả lời ngắn chưa đủ 4 ký tự).');
+  if(!tk.dsChuaXong.length)dong.push('Đã hoàn thành tất cả các câu.');
+  dong.push(opts.giayCon===null||opts.giayCon===undefined
+    ?'Thời gian: không giới hạn.'
+    :'Thời gian còn lại: '+dinhDangGiay(opts.giayCon)+'. Chưa hết giờ.');
+  dong.push('Câu trống và phần chưa làm sẽ tính là sai, 0 điểm cho phần đó. '+
+    'Nộp bài sẽ kết thúc làm bài và tính điểm (quy thang 10 và phần trăm đạt).');
+  var chip=['<span class="o-thong-ke">Đã làm '+tk.xong+'/'+de.length+' câu</span>'];
+  if(tk.dsChuaXong.length)chip.push('<span class="o-thong-ke co-cau-trong">Chưa hoàn thành '+tk.dsChuaXong.length+' câu</span>');
+  chip.push('<span class="o-thong-ke">'+(opts.giayCon===null||opts.giayCon===undefined
+    ?'Không giới hạn thời gian':'Còn '+dinhDangGiay(opts.giayCon))+'</span>');
+  hop.innerHTML='<h2 id="hop-xac-nhan-tieu-de" class="hop-xac-nhan-tieu-de">Xác nhận nộp bài?</h2>'+
+    '<div class="hop-xac-nhan-thong-ke">'+chip.join('')+'</div>'+
+    dong.map(function(s){return '<p class="hop-xac-nhan-noi-dung">'+s+'</p>';}).join('');
+  var hang=document.createElement('div');hang.className='hang-nut hang-nut-xac-nhan';
+  var nutTiep=document.createElement('button');
+  nutTiep.type='button';nutTiep.className='nut phu nut-xac-nhan-quay-lai';nutTiep.textContent='Làm tiếp';
+  var nutNop=document.createElement('button');
+  nutNop.type='button';nutNop.className='nut nut-xac-nhan-nop';nutNop.textContent='Nộp bài';
+  hang.appendChild(nutTiep);hang.appendChild(nutNop);hop.appendChild(hang);
+  nen.appendChild(hop);document.body.appendChild(nen);
+  hopXacNhanDangMo=nen;
+  var truocDo=document.activeElement;
+  function lamTiep(){
+    dongHopXacNhanNop();
+    if(truocDo&&truocDo.focus)truocDo.focus();
+    if(opts.onLamTiep)opts.onLamTiep();
+  }
+  nutTiep.onclick=lamTiep;
+  nutNop.onclick=function(){
+    dongHopXacNhanNop();
+    if(opts.onNop)opts.onNop();
+  };
+  nen.addEventListener('click',function(e){if(e.target===nen)lamTiep();});
+  nen.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){e.preventDefault();lamTiep();}
+    else if(e.key==='Tab'){ /* giữ tiêu điểm trong hộp thoại */
+      e.preventDefault();
+      (document.activeElement===nutNop?nutTiep:nutNop).focus();
+    }
+  });
+  nutTiep.focus();
+  return nen;
 }
 /* Bảng lưới số câu: đã làm / làm dở / chưa làm / đang xem; sau nộp có thể tô đúng/sai.
    ketQua (tùy chọn): {số câu: 'dung'|'sai'} */
@@ -717,10 +1178,15 @@ function chamTaiMay(de,traLois){
   var diem=0,tong=0,sai=[],cau={},tk=thongKeLam(de,traLois);
   de.forEach(function(x,i){
     var q=x.q,t=traLois[i];
-    var toiDa=(x.diem!==undefined&&x.diem!==null)?x.diem:(q.loai==='mc'?0.5:q.loai==='tf'?2:0);
-    if(q.loai==='mc'){tong+=toiDa;if(t.mc!==null&&'ABCD'[t.mc]===q.dapAn){diem+=toiDa;cau[i+1]='dung';}else{sai.push(q.id);cau[i+1]='sai';}}
-    else if(q.loai==='tf'){tong+=toiDa;var d=0;for(var j=0;j<4;j++)if(t.tf[j]===q.dapAn[j])d+=toiDa/4;diem+=d;
+    var toiDa=(x.diem!==undefined&&x.diem!==null)?x.diem:(q.loai==='mc'?0.5:q.loai==='tf'?2:q.loai==='sa'?0.5:0);
+    if(q.loai==='mc'){tong+=toiDa;if(t.mc!==null&&t.mc!==undefined&&'ABCD'[t.mc]===q.dapAn){diem+=toiDa;cau[i+1]='dung';}else{sai.push(q.id);cau[i+1]='sai';}}
+    else if(q.loai==='tf'){tong+=toiDa;var d=0;for(var j=0;j<4;j++)if((t.tf||[])[j]===q.dapAn[j])d+=toiDa/4;diem+=d;
       if(d>=toiDa-1e-9)cau[i+1]='dung';else{sai.push(q.id);cau[i+1]='sai';}}
+    /* Trả lời ngắn: khớp chính xác 4 ký tự sau chuẩn hóa dấu trừ/dấu phẩy;
+       trống, thiếu ký tự hoặc sai định dạng đều 0 điểm, tính là sai. */
+    else if(q.loai==='sa'){tong+=toiDa;
+      if(dinhDangSA(t.sa||'')&&chuanHoaSA(t.sa)===chuanHoaSA(q.dapAn)){diem+=toiDa;cau[i+1]='dung';}
+      else{sai.push(q.id);cau[i+1]='sai';}}
   });
   return {diem:Math.round(diem*100)/100,tong:Math.round(tong*100)/100,sai:sai,cau:cau,
     chuaLam:tk.dsChuaXong,chuaChon:tk.dsTrong,lamDo:tk.dsDo};
@@ -728,8 +1194,10 @@ function chamTaiMay(de,traLois){
 function payloadItems(de,traLois){
   return de.map(function(x,i){
     var q=x.q,t=traLois[i],v='';
-    if(q.loai==='mc')v=t.mc===null?'':'ABCD'[t.mc];
-    else if(q.loai==='tf')v=t.tf.map(function(s){return s||'-';}).join('');
+    if(q.loai==='mc')v=(t.mc===null||t.mc===undefined)?'':'ABCD'[t.mc];
+    else if(q.loai==='tf')v=(t.tf||[null,null,null,null]).map(function(s){return s||'-';}).join('');
+    /* Sheets chấm trả lời ngắn theo v = đáp án 4 ký tự đã chuẩn hóa */
+    else if(q.loai==='sa')v=chuanHoaSA(t.sa||'');
     else v=t.tl||'';
     var item={n:i+1,id:q.id,loai:q.loai,v:v};
     if(x.diem!==undefined&&x.diem!==null)item.diem=Math.round(x.diem*10000)/10000;
@@ -815,7 +1283,11 @@ if (!cfgDe) { /* tham số cũ của cài đặt giáo viên */
   if (P.get('lop')) cfg.lop = P.get('lop');
   cfg = chuanHoaDe(cfg);
 }
-var bank = window.NGAN_HANG;
+/* Câu bổ sung giáo viên (localStorage 'cau-bo-sung') đã được chung.js gộp
+   vào ngân hàng khi tải; gọi lại cho chắc (tránh trùng id). Trên thiết bị
+   giáo viên các câu này mang đáp án cục bộ dù ngân hàng kiểm tra công khai
+   không có đáp án — xem ghi chú ở gopCauBoSung trong chung.js. */
+var bank = gopCauBoSung(window.NGAN_HANG);
 var de = null, traLois = [], cheDoHienTai = 'goc', luotLam = 0, maDe = '';
 var dangLam = false, daNop = false, giayCon = 0, hen = null, batDauLuc = 0;
 /* Hiển thị từng câu một / toàn bộ đề (nhớ lựa chọn), câu đang xem, kết quả từng câu */
@@ -925,9 +1397,15 @@ function chuanBiDe(cheDo) {
   traLois = de.map(traLoiMoi);
 }
 function tieuDePhan(loai, ds) {
-  var ten = { mc: 'PHẦN I. Trắc nghiệm nhiều lựa chọn', tf: 'PHẦN II. Trắc nghiệm đúng/sai', tl: 'PHẦN III. Tự luận' };
+  /* Đánh số phần theo các dạng thực có trong đề, thứ tự như đề cương:
+     trắc nghiệm → đúng/sai → trả lời ngắn → tự luận */
+  var thuTu = ['mc', 'tf', 'sa', 'tl'].filter(function (l) {
+    return de.some(function (x) { return x.q.loai === l; });
+  });
+  var ten = { mc: 'Trắc nghiệm nhiều lựa chọn', tf: 'Trắc nghiệm đúng/sai', sa: 'Trắc nghiệm trả lời ngắn', tl: 'Tự luận' };
   var diem = ds.reduce(function (s, x) { return s + (x.diem || 0); }, 0);
-  return ten[loai] + ' (' + ds.length + ' câu · ' + fmtDiem(diem) + ' điểm' +
+  return 'PHẦN ' + ['I', 'II', 'III', 'IV'][thuTu.indexOf(loai)] + '. ' + ten[loai] +
+    ' (' + ds.length + ' câu · ' + fmtDiem(diem) + ' điểm' +
     (loai === 'mc' && cfg.chiaChuong ? ' · mỗi chương 2 câu' : '') + ')';
 }
 function veDe(khoa, hienDapAn) {
@@ -1008,13 +1486,19 @@ function batDau(cheDo) {
   veDe(false, false);
   window.scrollTo(0, 0);
 }
-/* Nộp bài khi chưa hết giờ: xác nhận kèm số câu chưa làm; câu không chọn tính sai */
+/* Nộp bài khi chưa hết giờ: hộp xác nhận tùy chỉnh (không confirm()) báo
+   câu chưa làm + thời gian còn lại, nút Nộp bài/Làm tiếp; hết giờ tự nộp
+   không hỏi; câu trống tính sai; giám sát vi phạm giữ nguyên. */
 function xacNhanNop() {
   if (!dangLam || daNop) return;
-  if (confirm(loiNhanXacNhanNop(de, traLois))) nopBai(false);
+  hienHopXacNhanNop({
+    de: de, traLois: traLois, giayCon: giayCon,
+    onNop: function () { nopBai(false); }
+  });
 }
 function nopBai(hetGio) {
   if (!dangLam || daNop) return;
+  dongHopXacNhanNop(); /* hết giờ khi hộp đang mở: đóng hộp, tự nộp */
   dsChuaLamKhiNop = thongKeLam(de, traLois).dsChuaXong;
   daNop = true; dangLam = false; clearInterval(hen);
   $('canh-bao-vi-pham').hidden = true;
@@ -1025,7 +1509,7 @@ function nopBai(hetGio) {
     ten: ten, lop: lop, cheDo: cheDoHienTai, ma: maDe,
     nhan: cfg.ten + ' · ' + maDe, buoiKiemTra: cfg.ten,
     loaiBai: cfg.loai, deId: cfg.id,
-    luotLam: luotLam, giay: giay, tongDiemToanBai: (cfg.soMC?cfg.diemMC:0)+(cfg.soTF?cfg.diemTF:0)+(cfg.soTL?cfg.diemTL:0),
+    luotLam: luotLam, giay: giay, tongDiemToanBai: (cfg.soMC?cfg.diemMC:0)+(cfg.soTF?cfg.diemTF:0)+(cfg.soSA?cfg.diemSA:0)+(cfg.soTL?cfg.diemTL:0),
     soLanViPham: viPhams.length, chiTietViPham: chiTietViPham(), viPhams: viPhams,
     luot: maDe + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
     items: payloadItems(de, traLois)
@@ -1069,11 +1553,15 @@ function nopBai(hetGio) {
 /* Luyện tập / ôn tập nhanh cần đáp án + lời giải: nạp ngân hàng đầy đủ.
    Kiểm tra lấy điểm giữ ngân hàng không đáp án. */
 function chuanBiNganHang(xong) {
-  var coDapAn = bank && bank.some(function (q) { return q.dapAn; });
+  /* Câu bổ sung trên thiết bị giáo viên có dapAn cục bộ (q.boSung) nên
+     không tính vào dấu hiệu "ngân hàng đã có đáp án": luyện tập/ôn nhanh
+     vẫn nạp ngân hàng đầy đủ cho các câu thường, rồi gộp lại câu bổ sung.
+     Kiểm tra lấy điểm không nạp đáp án như cũ. */
+  var coDapAn = bank && bank.some(function (q) { return q.dapAn && !q.boSung; });
   if (cfg.loai === 'kiem-tra' || coDapAn) { xong(); return; }
   var s = document.createElement('script');
   s.src = '../ngan-hang.js';
-  s.onload = function () { bank = window.NGAN_HANG; xong(); };
+  s.onload = function () { bank = gopCauBoSung(window.NGAN_HANG); xong(); };
   s.onerror = function () { xong(); };
   document.head.appendChild(s);
 }
