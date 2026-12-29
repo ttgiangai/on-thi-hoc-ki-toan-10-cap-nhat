@@ -351,9 +351,98 @@ a.hang-ngan-hang:hover{background:color-mix(in srgb,var(--vang) 10%,transparent)
   .hang-ngan-hang{grid-template-columns:minmax(0,2fr) repeat(4,minmax(40px,.7fr));gap:6px;padding:10px 4px;font-size:.92rem}
   .o-bieu-tuong{width:52px;height:44px;font-size:1.3rem}
 }
+
+/* ===== 29/12/2026 tối: thanh trên cố định, menu sổ, trang chính 3 cột =====
+   Cột 1 (272px) và cột 3 (~380px) giảm còn 2/3: 181px và 253px;
+   cột 2 ở giữa nhận toàn bộ phần rộng giảm xuống. */
+.thanh-tren{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  padding:10px 16px;background:color-mix(in srgb,var(--nen) 88%,transparent);
+  border-bottom:1px solid var(--vien);backdrop-filter:blur(10px)}
+.nut-trang-chinh{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;
+  font-weight:800;text-decoration:none;color:var(--chu-nut-chinh);
+  background:linear-gradient(180deg,var(--vang2),var(--vang));
+  box-shadow:0 6px 18px color-mix(in srgb,var(--vang) 28%,transparent)}
+.nut-trang-chinh:hover{filter:brightness(1.08)}
+.menu-so{position:relative}
+.menu-so>summary,.nut-toan-man-trang{display:inline-flex;align-items:center;min-height:48px;cursor:pointer;
+  font:inherit;font-weight:700;color:var(--xanh2);background:var(--navy-nut);
+  border:1px solid var(--vien);border-radius:999px;padding:10px 18px;list-style:none}
+.menu-so>summary::-webkit-details-marker{display:none}
+.menu-so>summary:hover,.nut-toan-man-trang:hover{border-color:var(--vang);color:var(--vang2)}
+.menu-so-than{position:absolute;left:0;top:calc(100% + 8px);z-index:61;min-width:264px;
+  display:flex;flex-direction:column;padding:8px;border-radius:14px;
+  background:linear-gradient(180deg,var(--the2),var(--the));border:1px solid var(--vien);
+  box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.menu-so-than a{display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:10px;
+  color:var(--chu);text-decoration:none;font-weight:600}
+.menu-so-than a:hover{background:color-mix(in srgb,var(--vang) 13%,transparent);color:var(--vang2)}
+.thanh-tren .chon-mau{margin-left:auto}
+.dau{padding-top:22px}
+/* thanh làm bài dính dưới thanh trên cố định */
+.thanh{top:76px}
+.thanh-hien-thi{top:76px}
+body[data-mode="trang-chu"] .khung{max-width:1320px}
+html[data-theme="tivi"] body[data-mode="trang-chu"] .khung{max-width:1400px}
+.bo-cuc-chu{grid-template-columns:181px minmax(0,1fr) 253px;gap:18px}
+.cot-trai{top:84px}
+.cot-phai{position:sticky;top:84px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.cot-phai .danh-sach-nho{padding:8px}
+.cot-phai .o-bieu-tuong{width:48px;height:42px;font-size:1.25rem}
+.muc-so{margin-bottom:18px}
+.muc-so>summary{cursor:pointer;list-style:none}
+.muc-so>summary::-webkit-details-marker{display:none}
+.muc-so>summary::after{content:"▾";float:right;transition:transform .25s ease}
+.muc-so:not([open])>summary::after{transform:rotate(-90deg)}
+.muc-so .thanh-ngang{margin-bottom:0}
+.muc-so[open] .thanh-ngang{margin-bottom:14px}
+.khoi-menu>summary{cursor:pointer;list-style:none}
+.khoi-menu>summary::-webkit-details-marker{display:none}
+.khoi-menu>summary::after{content:"▾";float:right;transition:transform .25s ease}
+.khoi-menu:not([open])>summary::after{transform:rotate(-90deg)}
+.muc-so-tieu-de{cursor:pointer;font-weight:800;font-size:1.08rem;color:var(--chu-nhat);
+  list-style:none;display:flex;align-items:center;gap:8px;min-height:48px}
+.muc-so-tieu-de::-webkit-details-marker{display:none}
+.muc-so-tieu-de::after{content:"▾";margin-left:auto;color:var(--vang2);transition:transform .25s ease}
+details:not([open])>.muc-so-tieu-de::after{transform:rotate(-90deg)}
+.bang-cuon{overflow-x:auto}
+.bang-cuon .hang-ngan-hang{min-width:560px}
+@media(max-width:1100px){
+  .bo-cuc-chu{grid-template-columns:181px minmax(0,1fr)}
+  .cot-phai{grid-column:2;position:static}
+  .cot-phai .danh-sach-nho{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+}
+@media(max-width:900px){
+  .bo-cuc-chu{grid-template-columns:1fr}
+  .cot-trai,.cot-phai{position:static;grid-column:auto}
+  .cot-phai .danh-sach-nho{display:flex}
+}
+@media(max-width:640px){
+  .thanh-tren{padding:8px 10px;gap:8px}
+  .nut-trang-chinh,.menu-so>summary,.nut-toan-man-trang{padding:9px 14px;min-height:48px}
+  .thanh-tren .chon-mau{margin-left:0;width:100%}
+  .menu-so-than{min-width:min(280px,calc(100vw - 24px))}
+  .thanh,.thanh-hien-thi{top:118px}
+  .dau{padding-top:14px}
+}
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script></head>
 <body data-mode="">
-<header class="dau"><div class="khung"><div class="dau-hang"><img class="logo-ttg" src="logo-ttg.png" alt="Logo TTG"><div><h1>Chế độ giáo viên</h1><p>Đăng nhập để tạo đề kiểm tra tùy chỉnh cho học sinh</p></div><div class="chon-mau"><label for="chon-chu-de-mau">🎨 Màu giao diện</label><select id="chon-chu-de-mau" aria-label="Chọn màu giao diện"><option value="navy">🌌 Navy vàng-cam</option><option value="sang">☀️ Sáng trắng-xanh</option><option value="tivi">📺 Trình chiếu TIVI</option><option value="bang-phan">🟩 Bảng phấn</option><option value="giay-am">📜 Giấy ấm</option><option value="tim-dem">🟪 Tím đêm</option></select></div></div><div class="gach"></div></div></header>
+<nav class="thanh-tren" aria-label="Điều hướng chính">
+<a class="nut-trang-chinh" href="index.html">🏠 Trang chính</a>
+<details class="menu-so"><summary>☰ Danh mục</summary>
+<div class="menu-so-than">
+<a href="index.html">🏠 Trang chính</a>
+<a href="ly-thuyet.html">📐 Lý thuyết &amp; công thức</a>
+<a href="de/bai-giang.html">📖 Bài giảng</a>
+<a href="de/luyen-tap.html">✍️ Luyện tập</a>
+<a href="de/lam-bai.html">📝 Làm bài kiểm tra</a>
+<a href="de/trinh-chieu.html">🖥️ Trình chiếu</a>
+<a href="on-tap-nhanh.html">⚡ Ôn tập nhanh</a>
+<a href="giao-vien.html">👩‍🏫 Giáo viên</a>
+</div></details>
+<button class="nut-toan-man-trang" id="nut-toan-man-trang" type="button" title="Mở toàn màn hình">⛶ Toàn màn hình</button>
+<div class="chon-mau"><label for="chon-chu-de-mau">🎨 Màu giao diện</label><select id="chon-chu-de-mau" aria-label="Chọn màu giao diện"><option value="navy">🌌 Navy vàng-cam</option><option value="sang">☀️ Sáng trắng-xanh</option><option value="tivi">📺 Trình chiếu TIVI</option><option value="bang-phan">🟩 Bảng phấn</option><option value="giay-am">📜 Giấy ấm</option><option value="tim-dem">🟪 Tím đêm</option></select></div>
+</nav>
+<header class="dau"><div class="khung"><div class="dau-hang"><img class="logo-ttg" src="logo-ttg.png" alt="Logo TTG"><div><h1>Chế độ giáo viên</h1><p>Đăng nhập để tạo đề kiểm tra tùy chỉnh cho học sinh</p></div></div><div class="gach"></div></div></header>
 <main class="khung">
 <div class="the" id="gv-dang-nhap">
 <h2>Đăng nhập giáo viên</h2>
@@ -366,6 +455,10 @@ a.hang-ngan-hang:hover{background:color-mix(in srgb,var(--vang) 10%,transparent)
 Đây là trang tĩnh nên mật khẩu chỉ là khóa giao diện trên trình duyệt này, không phải bảo mật thật.</p>
 </div>
 <div id="gv-quan-ly" hidden>
+<details class="the muc-so-gv" open>
+<summary class="muc-so-tieu-de">🗂️ Thông tin ngân hàng câu hỏi (chỉ giáo viên xem)</summary>
+<div id="gv-thong-tin-ngan-hang"></div>
+</details>
 <div class="the">
 <h2>Tạo đề kiểm tra tùy chỉnh</h2>
 <label>Tên đề / buổi kiểm tra</label><input type="text" id="gv-ten" placeholder="Ví dụ: Kiểm tra chương IV — lớp 10A1">
@@ -387,7 +480,8 @@ a.hang-ngan-hang:hover{background:color-mix(in srgb,var(--vang) 10%,transparent)
 <div><label>Điểm phần đúng/sai</label><input type="number" id="gv-diem-tf" value="4" min="0" step="0.25"></div>
 <div><label>Điểm phần tự luận</label><input type="number" id="gv-diem-tl" value="1" min="0" step="0.25"></div>
 </div>
-<p class="ghi-chu">Điểm mỗi phần tự chia đều cho từng câu (đúng/sai chia đều 4 ý).</p>
+<p class="ghi-chu">Điểm mỗi phần tự chia đều cho từng câu (đúng/sai chia đều 4 ý). Nếu không ghi chú thêm, tổng điểm toàn bài là tổng điểm các phần; kết quả hiển thị cả thang điểm 10 và tỉ lệ phần trăm đạt.</p>
+<p id="gv-tong-diem" style="font-weight:800;color:var(--vang2)"></p>
 <div class="hang-2">
 <div><label>Thời gian làm bài (phút)</label><input type="number" id="gv-thoi-gian" value="30" min="1" max="600"></div>
 <div><label>Loại bài kiểm tra</label>
@@ -437,7 +531,7 @@ Giới hạn lượt theo thiết bị/trình duyệt. Khi kiểm tra lấy đi�
 </div>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 </main>
-<footer><img class="logo-chan" src="logo-ttg.png" alt="Logo TTG"><a href="index.html">← Trang chủ</a> · Ôn thi học kỳ môn Toán 10 · Ngân hàng 100 câu (72 câu đề cương + 28 câu bổ sung)</footer>
+<footer><img class="logo-chan" src="logo-ttg.png" alt="Logo TTG"><a href="index.html">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
 <script src="ngan-hang-de.js"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
 function xao(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chon(a,n){return xao(a).slice(0,n);}
@@ -457,8 +551,8 @@ function chuanHoaDe(c){
     id:String(c.id||('de-'+Date.now().toString(36))),
     ten:String(c.ten||'Bài kiểm tra').slice(0,120),
     macDinh:!!c.macDinh,chuong:chuong,chiaChuong:!!c.chiaChuong,
-    soMC:Math.round(so(c.soMC,d.soMC,0,50)),soTF:Math.round(so(c.soTF,d.soTF,0,10)),
-    soTL:Math.round(so(c.soTL,d.soTL,0,12)),
+    soMC:Math.round(so(c.soMC,d.soMC,0,60)),soTF:Math.round(so(c.soTF,d.soTF,0,20)),
+    soTL:Math.round(so(c.soTL,d.soTL,0,20)),
     diemMC:so(c.diemMC,d.diemMC,0,100),diemTF:so(c.diemTF,d.diemTF,0,100),
     diemTL:so(c.diemTL,d.diemTL,0,100),
     thoiGian:Math.round(so(c.thoiGian,d.thoiGian,1,600)),
@@ -475,7 +569,8 @@ function moTaDe(c){
   if(c.soTF)phan.push(c.soTF+' đúng/sai ('+fmtDiem(c.diemTF)+' điểm)');
   if(c.soTL)phan.push(c.soTL+' tự luận ('+fmtDiem(c.diemTL)+' điểm)');
   var chuong=c.chuong.length===5?'Cả 5 chương':'Chương '+c.chuong.map(function(x){return ['','I','II','III','IV','V'][x];}).join(', ');
-  return chuong+' · '+phan.join(' + ')+' · '+c.thoiGian+' phút · '+TEN_LOAI_BAI[c.loai];
+  var tong=(c.soMC?c.diemMC:0)+(c.soTF?c.diemTF:0)+(c.soTL?c.diemTL:0);
+  return chuong+' · '+phan.join(' + ')+' · Tổng '+fmtDiem(tong)+' điểm · '+c.thoiGian+' phút · '+TEN_LOAI_BAI[c.loai];
 }
 /* Sinh đề theo cấu hình. Mỗi câu kèm diem = điểm tối đa của câu
    (điểm phần chia đều cho số câu thực tế lấy được). */
@@ -621,12 +716,12 @@ function thongKeLam(de,traLois){
 function loiNhanXacNhanNop(de,traLois){
   var tk=thongKeLam(de,traLois);
   if(!tk.dsChuaXong.length)
-    return 'Đã làm đủ '+de.length+'/'+de.length+' câu. Nộp bài ngay?';
+    return 'Chưa hết giờ. Đã làm đủ '+de.length+'/'+de.length+' câu. Xác nhận nộp bài và kết thúc làm bài?';
   var chiTiet=[];
   if(tk.dsTrong.length)chiTiet.push(tk.dsTrong.length+' câu chưa chọn (câu '+tk.dsTrong.join(', ')+')');
   if(tk.dsDo.length)chiTiet.push(tk.dsDo.length+' câu làm dở (câu '+tk.dsDo.join(', ')+')');
-  return 'Còn '+tk.dsChuaXong.length+' câu chưa hoàn thành: '+chiTiet.join('; ')+
-    '.\nCâu không chọn và ý đúng/sai không chọn sẽ tính là sai, 0 điểm cho phần đó.\nNộp bài sớm ngay?';
+  return 'Chưa hết giờ. Còn '+tk.dsChuaXong.length+' câu chưa hoàn thành: '+chiTiet.join('; ')+
+    '.\nCâu không chọn và ý đúng/sai không chọn sẽ tính là sai, 0 điểm cho phần đó.\nXác nhận nộp bài và kết thúc làm bài?';
 }
 /* Bảng lưới số câu: đã làm / làm dở / chưa làm / đang xem; sau nộp có thể tô đúng/sai.
    ketQua (tùy chọn): {số câu: 'dung'|'sai'} */
@@ -679,6 +774,15 @@ function payloadItems(de,traLois){
 }
 function typeset(el){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise(el?[el]:undefined).catch(function(){});}
 function fmtDiem(d){return String(Math.round(d*100)/100).replace('.',',');}
+/* Kết quả luôn hiển thị cả thang 10 và tỉ lệ phần trăm đạt (theo tổng điểm phần tự chấm) */
+function quyDoiDiem(diem,tong){
+  if(!tong||tong<=0)return {thang10:0,phanTram:0};
+  return {thang10:Math.round(diem/tong*1000)/100,phanTram:Math.round(diem/tong*10000)/100};
+}
+function chuKetQuaDiem(diem,tong){
+  var q=quyDoiDiem(diem,tong);
+  return fmtDiem(diem)+'/'+fmtDiem(tong)+' điểm · Quy thang 10: '+fmtDiem(q.thang10)+'/10 · Đạt '+fmtDiem(q.phanTram)+'%';
+}
 
 /* Chủ đề màu giao diện: nhớ lựa chọn, áp dụng ngay, đồng bộ mọi trang */
 var CAC_CHU_DE_MAU=['navy','sang','tivi','bang-phan','giay-am','tim-dem'];
@@ -700,6 +804,35 @@ function apDungMau(mau){
     if(e.key==='chu-de-mau'&&e.newValue)apDungMau(e.newValue);
   });
 })();
+
+/* Thanh trên cố định: menu sổ danh mục + nút toàn màn hình cho mọi nội dung */
+document.addEventListener('DOMContentLoaded',function(){
+  var menu=document.querySelector('.menu-so');
+  if(menu){
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){menu.removeAttribute('open');});
+    });
+    document.addEventListener('click',function(e){
+      if(menu.hasAttribute('open')&&!menu.contains(e.target))menu.removeAttribute('open');
+    });
+  }
+  var nut=document.getElementById('nut-toan-man-trang');
+  if(!nut)return;
+  function veNut(){
+    nut.textContent=document.fullscreenElement?'⛶ Thoát toàn màn hình':'⛶ Toàn màn hình';
+  }
+  nut.addEventListener('click',function(){
+    if(document.fullscreenElement){
+      if(document.exitFullscreen)document.exitFullscreen();
+    }else if(document.documentElement.requestFullscreen){
+      var p=document.documentElement.requestFullscreen();
+      if(p&&p.catch)p.catch(function(){});
+    }
+    setTimeout(veNut,300);
+  });
+  document.addEventListener('fullscreenchange',veNut);
+  veNut();
+});
 </script><script>/* Chế độ giáo viên: đăng nhập (mật khẩu mặc định chỉ gợi ý 3 chữ đầu trên giao diện),
    tạo/sửa/xóa đề kiểm tra tùy chỉnh, lưu localStorage + link chia sẻ.
    Lưu ý: trang tĩnh, mật khẩu chỉ là khóa giao diện phía trình duyệt. */
@@ -723,6 +856,35 @@ function chuongDaChon() {
   var ds = [];
   document.querySelectorAll('input[name=gv-chuong]:checked').forEach(function (e) { ds.push(+e.value); });
   return ds.length ? ds : [1, 2, 3, 4, 5];
+}
+/* Thông tin ngân hàng chỉ hiện ở giao diện giáo viên (sau đăng nhập) */
+function veThongTinNganHang() {
+  var box = $('gv-thong-tin-ngan-hang'); if (!box) return;
+  var bank = window.NGAN_HANG || [];
+  var dem = {};
+  [1,2,3,4,5].forEach(function (c) { dem[c] = { mc: 0, tf: 0, tl: 0 }; });
+  bank.forEach(function (q) { if (dem[q.chuong]) dem[q.chuong][q.loai]++; });
+  var tong = { mc: 0, tf: 0, tl: 0 };
+  var h = '<p class="ghi-chu" style="margin-top:8px">72 câu từ đề cương cập nhật + 28 câu bổ sung. Thông tin này chỉ hiển thị tại giao diện giáo viên.</p>' +
+    '<div class="bang-cuon"><div class="hang-ngan-hang hang-dau"><span>Chương</span><span>Trắc nghiệm</span><span>Đúng/Sai</span><span>Tự luận</span><span>Tổng</span></div>';
+  [1,2,3,4,5].forEach(function (c) {
+    var d = dem[c], t = d.mc + d.tf + d.tl;
+    tong.mc += d.mc; tong.tf += d.tf; tong.tl += d.tl;
+    h += '<div class="hang-ngan-hang"><span>' + TEN_CHUONG[c] + '</span><span>' + d.mc + '</span><span>' + d.tf + '</span><span>' + d.tl + '</span><span><b>' + t + '</b></span></div>';
+  });
+  h += '<div class="hang-ngan-hang hang-tong"><span>Tổng ngân hàng</span><span><b>' + tong.mc + '</b></span><span><b>' + tong.tf + '</b></span><span><b>' + tong.tl + '</b></span><span><b>' + (tong.mc + tong.tf + tong.tl) + '</b></span></div></div>';
+  box.innerHTML = h;
+}
+function capNhatTongDiem() {
+  var el = $('gv-tong-diem'); if (!el) return;
+  var soMC = +$('gv-so-mc').value || 0, soTF = +$('gv-so-tf').value || 0, soTL = +$('gv-so-tl').value || 0;
+  var dMC = +$('gv-diem-mc').value || 0, dTF = +$('gv-diem-tf').value || 0, dTL = +$('gv-diem-tl').value || 0;
+  var tong = (soMC ? dMC : 0) + (soTF ? dTF : 0) + (soTL ? dTL : 0);
+  el.textContent = 'Tổng điểm toàn bài: ' + fmtDiem(tong) + ' điểm' +
+    (soMC ? ' · trắc nghiệm ' + fmtDiem(dMC / soMC) + ' điểm/câu' : '') +
+    (soTF ? ' · đúng/sai ' + fmtDiem(dTF / soTF) + ' điểm/câu (' + fmtDiem(dTF / soTF / 4) + ' điểm/ý)' : '') +
+    (soTL ? ' · tự luận ' + fmtDiem(dTL / soTL) + ' điểm/câu' : '') +
+    ' · Kết quả hiển thị cả thang 10 và tỉ lệ phần trăm đạt.';
 }
 function capNhatSoSan() {
   var dem = demSan(chuongDaChon());
@@ -753,7 +915,7 @@ function dienForm(c) {
   $('gv-che-do').value = c.cheDo; $('gv-luot').value = String(c.luot);
   $('gv-diem').value = c.hienDiem ? '1' : '0';
   $('gv-luu').textContent = 'Lưu thay đổi đề';
-  capNhatSoSan();
+  capNhatSoSan(); capNhatTongDiem();
   window.scrollTo(0, 0);
 }
 function lamMoiForm() {
@@ -765,7 +927,7 @@ function lamMoiForm() {
   $('gv-thoi-gian').value = 30; $('gv-loai').value = 'kiem-tra';
   $('gv-che-do').value = 'dao'; $('gv-luot').value = '1'; $('gv-diem').value = '0';
   $('gv-luu').textContent = 'Tạo đề kiểm tra';
-  capNhatSoSan();
+  capNhatSoSan(); capNhatTongDiem();
 }
 function linkCuaDe(c) { return linkDe(c, new URL('de/lam-bai.html', location.href).href); }
 function hienLink(c) {
@@ -812,7 +974,7 @@ function hienManHinh() {
   var ok = daDangNhap();
   $('gv-dang-nhap').hidden = ok;
   $('gv-quan-ly').hidden = !ok;
-  if (ok) { veDanhSachDe(); capNhatSoSan(); }
+  if (ok) { veDanhSachDe(); capNhatSoSan(); veThongTinNganHang(); capNhatTongDiem(); }
 }
 document.addEventListener('DOMContentLoaded', function () {
   hienManHinh();
@@ -845,6 +1007,11 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('input[name=gv-chuong]').forEach(function (e) {
     e.onchange = capNhatSoSan;
   });
+  ['gv-so-mc','gv-so-tf','gv-so-tl','gv-diem-mc','gv-diem-tf','gv-diem-tl'].forEach(function (id) {
+    $(id).addEventListener('input', capNhatTongDiem);
+    $(id).addEventListener('change', capNhatTongDiem);
+  });
+  capNhatTongDiem();
   $('gv-luu').onclick = function () {
     var c = docForm();
     if (c.soMC + c.soTF + c.soTL === 0) { alert('Đề cần ít nhất 1 câu hỏi.'); return; }
