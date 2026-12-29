@@ -159,7 +159,13 @@ label.thuong{font-weight:400;color:var(--chu)}
 .ghi-chu{color:var(--mo);font-size:.93rem}
 footer{text-align:center;color:var(--mo);padding:20px 0;font-size:.93rem}
 footer a{color:var(--xanh2)}
-svg{max-width:100%;height:auto}
+.hinh svg,figure svg{max-width:100%;height:auto}
+/* MathJax: khong ap quy tac svg hinh ve (gay ky tu khong lo tran man hinh) */
+mjx-container{font-size:1em!important;line-height:1.2;vertical-align:middle}
+mjx-container svg{max-width:none!important;width:auto;height:auto}
+body{overflow-x:hidden}
+.hang-loc-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hang-loc-so select{width:100%}
 .to{font-size:1.35rem;line-height:1.7}
 [hidden]{display:none!important}
 @keyframes cauVao{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -227,7 +233,7 @@ svg text{font-family:"Noto Sans","Segoe UI",Roboto,Arial,sans-serif}
 .chon-mau label{margin:0;font-size:.92rem;color:var(--mo);white-space:nowrap}
 .chon-mau select{width:auto;min-height:48px;padding:8px 12px;font-weight:700;cursor:pointer}
 .logo-ttg,.logo-chan{background:var(--logo-nen);border-radius:50%}
-mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0;scrollbar-width:thin}
 .cau,.the,.the-de,.lt-bai-than{overflow-wrap:break-word}
 table{max-width:100%}
 .nut,.pa,.y button,.chip,.lt-chuong-dau,.lt-bai-dau{min-height:48px}
@@ -686,7 +692,7 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
 </div>
 </main>
 <footer><img class="logo-chan" src="../logo-ttg.png" alt="Logo TTG"><a href="../index.html">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
-<script>window.GAS_URL="";</script><script src="../ngan-hang.js"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
+<script>window.GAS_URL="https://script.google.com/macros/s/AKfycbwNWIqfZOTa2IUAXVwbb6g7i2-YDSIkefACzr88bBBzAtnAG3rCuetelNjAT4QH_iWz/exec";</script><script src="../ngan-hang-de.js"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
 function xao(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chon(a,n){return xao(a).slice(0,n);}
 var TEN_CHUONG={1:'Chương I · Mệnh đề và tập hợp',2:'Chương II · Bất phương trình hai ẩn',3:'Chương III · Hệ thức lượng',4:'Chương IV · Vectơ',5:'Chương V · Số đặc trưng'};

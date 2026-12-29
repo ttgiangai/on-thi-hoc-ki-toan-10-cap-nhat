@@ -159,7 +159,13 @@ label.thuong{font-weight:400;color:var(--chu)}
 .ghi-chu{color:var(--mo);font-size:.93rem}
 footer{text-align:center;color:var(--mo);padding:20px 0;font-size:.93rem}
 footer a{color:var(--xanh2)}
-svg{max-width:100%;height:auto}
+.hinh svg,figure svg{max-width:100%;height:auto}
+/* MathJax: khong ap quy tac svg hinh ve (gay ky tu khong lo tran man hinh) */
+mjx-container{font-size:1em!important;line-height:1.2;vertical-align:middle}
+mjx-container svg{max-width:none!important;width:auto;height:auto}
+body{overflow-x:hidden}
+.hang-loc-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hang-loc-so select{width:100%}
 .to{font-size:1.35rem;line-height:1.7}
 [hidden]{display:none!important}
 @keyframes cauVao{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -227,7 +233,7 @@ svg text{font-family:"Noto Sans","Segoe UI",Roboto,Arial,sans-serif}
 .chon-mau label{margin:0;font-size:.92rem;color:var(--mo);white-space:nowrap}
 .chon-mau select{width:auto;min-height:48px;padding:8px 12px;font-weight:700;cursor:pointer}
 .logo-ttg,.logo-chan{background:var(--logo-nen);border-radius:50%}
-mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0;scrollbar-width:thin}
 .cau,.the,.the-de,.lt-bai-than{overflow-wrap:break-word}
 table{max-width:100%}
 .nut,.pa,.y button,.chip,.lt-chuong-dau,.lt-bai-dau{min-height:48px}
@@ -1258,93 +1264,65 @@ function taoBoLoc(mode, opts, onChange){
   }catch(e){}
   if(!st.bai.length) st.bai = macDinh.bai.slice();
 
-  var h = '<details class="the bo-loc" open><summary class="muc-so-tieu-de">🎛️ Lựa chọn nội dung</summary>';
-  h += '<label>Chương (chọn tất cả hoặc một số chương)</label><div class="hang-chon" id="loc-chuong-hang">';
+  /* Menu sổ xuống gọn (29/12 22:47): chọn chương -> chọn bài/nội dung muốn học,
+     thay hàng nút dài. st.bai vẫn là mảng bài để logic lọc cũ giữ nguyên. */
+  function chuongTuBai(bai){
+    for(var c=1;c<=5;c++){var bs=baiCuaChuong(c);
+      if(bs.length===bai.length && bs.every(function(b){return bai.indexOf(b)>=0;})) return String(c);}
+    return bai.length===14?'all':(bai.length?String(BAI_HOC[bai[0]].chuong):'all');
+  }
+  var chuongChon=chuongTuBai(st.bai);
+  var baiChonSo=st.bai.length===1?String(st.bai[0]):'all';
+  var h = '<details class="the bo-loc" open><summary class="muc-so-tieu-de">🎛️ Chọn nội dung muốn học</summary>';
+  h += '<div class="hang-loc-so"><div><label for="loc-chuong-so">Chương</label>' +
+    '<select id="loc-chuong-so"><option value="all">Tất cả chương</option>';
   [1,2,3,4,5].forEach(function(c){
-    h += '<label class="chip"><input type="checkbox" name="loc-chuong" value="' + c + '"> ' +
-         TEN_CHUONG[c] + '</label>';
-  });
-  h += '</div><button class="nut phu nho" type="button" id="loc-tat-ca">Chọn tất cả chương</button>' +
-       '<button class="nut phu nho" type="button" id="loc-bo-chon">Bỏ chọn tất cả</button>';
-  h += '<label>Bài học / nội dung</label><div id="loc-bai-hang">';
-  [1,2,3,4,5].forEach(function(c){
-    h += '<div class="nhom-bai"><span class="nhom-bai-ten">' + TEN_CHUONG[c] + '</span><div class="hang-chon">';
-    baiCuaChuong(c).forEach(function(b){
-      h += '<label class="chip"><input type="checkbox" name="loc-bai" value="' + b + '"> Bài ' + b +
-           '. ' + BAI_HOC[b].ten + '</label>';
-    });
-    h += '</div></div>';
-  });
-  h += '</div>';
+    h += '<option value="' + c + '">' + TEN_CHUONG[c] + '</option>'; });
+  h += '</select></div><div><label for="loc-bai-so">Bài / nội dung</label>' +
+    '<select id="loc-bai-so"></select></div>';
   if(!opts.chiChuongBai){
-    h += '<div class="hang-2"><div><label>Dạng câu hỏi</label>' +
+    h += '<div><label for="loc-loai">Dạng câu hỏi</label>' +
       '<select id="loc-loai"><option value="all">Tất cả dạng câu</option>' +
       '<option value="mc">Trắc nghiệm nhiều lựa chọn</option><option value="tf">Đúng/Sai</option>' +
       '<option value="sa">Trả lời ngắn</option><option value="tl">Tự luận</option></select></div>' +
-      '<div><label>Số câu hiển thị / luyện</label>' +
+      '<div><label for="loc-so">Số câu hiển thị / luyện</label>' +
       '<select id="loc-so"><option value="5">5 câu</option><option value="10">10 câu</option>' +
       '<option value="15">15 câu</option><option value="20">20 câu</option><option value="30">30 câu</option>' +
-      '<option value="all">Tất cả câu phù hợp</option></select></div></div>';
+      '<option value="all">Tất cả câu phù hợp</option></select></div>';
   }
-  h += '<p id="loc-tom-tat" style="font-weight:700"></p>';
+  h += '</div><p id="loc-tom-tat" style="font-weight:700"></p>';
   if(opts.lienKetLyThuyet)
     h += '<p><a href="' + opts.lienKetLyThuyet + '">📐 Ôn tập lý thuyết &amp; công thức theo chương/bài →</a></p>';
   h += '</details>';
   box.innerHTML = h;
-
-  function baiChon(){ return Array.prototype.map.call(
-    box.querySelectorAll('input[name=loc-bai]:checked'), function(e){return +e.value;}); }
-  function dongBoChuong(){
-    var chon = baiChon();
-    box.querySelectorAll('input[name=loc-chuong]').forEach(function(e){
-      var bai = baiCuaChuong(+e.value);
-      var n = bai.filter(function(b){return chon.indexOf(b) >= 0;}).length;
-      e.checked = n === bai.length;
-      e.indeterminate = n > 0 && n < bai.length;
-    });
+  var selChuong=box.querySelector('#loc-chuong-so'), selBai=box.querySelector('#loc-bai-so');
+  function napBai(){
+    var ds=chuongChon==='all'?Object.keys(BAI_HOC).map(Number):baiCuaChuong(+chuongChon);
+    selBai.innerHTML='<option value="all">' +
+      (chuongChon==='all'?'Tất cả bài':'Tất cả bài của chương') + '</option>' +
+      ds.map(function(b){return '<option value="'+b+'">Bài '+b+'. '+BAI_HOC[b].ten+'</option>';}).join('');
+    if(baiChonSo!=='all' && ds.indexOf(+baiChonSo)<0) baiChonSo='all';
+    selBai.value=baiChonSo;
   }
   function capNhat(thongBao){
-    st.bai = baiChon();
+    st.bai = baiChonSo!=='all' ? [+baiChonSo]
+      : (chuongChon==='all' ? Object.keys(BAI_HOC).map(Number) : baiCuaChuong(+chuongChon));
     if(!opts.chiChuongBai){
       st.loai = box.querySelector('#loc-loai').value;
       st.so = box.querySelector('#loc-so').value;
     }
-    dongBoChuong();
     try{ localStorage.setItem(khoa, JSON.stringify(st)); }catch(e){}
     var tomTat = box.querySelector('#loc-tom-tat');
-    if(opts.bank && !opts.chiChuongBai){
-      var co = demTheoBoLoc(opts.bank, st), hien = locTheoBoLoc(opts.bank, st).length;
-      tomTat.textContent = st.bai.length
-        ? 'Đang hiển thị nội dung theo ' + st.bai.length + ' bài đã chọn.'
-        : 'Chưa chọn bài nào — hãy chọn ít nhất một chương/bài.';
-    }else{
-      tomTat.textContent = st.bai.length
-        ? 'Đang xem ' + st.bai.length + ' bài: ' + st.bai.map(function(b){return 'Bài ' + b;}).join(', ')
-        : 'Chưa chọn bài nào — hãy chọn ít nhất một chương/bài.';
-    }
+    tomTat.textContent = 'Đang học: ' +
+      (baiChonSo!=='all' ? 'Bài ' + baiChonSo + '. ' + BAI_HOC[+baiChonSo].ten
+        : (chuongChon==='all' ? 'tất cả chương, tất cả bài' : TEN_CHUONG[+chuongChon] + ' — tất cả bài của chương')) + '.';
     if(thongBao !== false && onChange) onChange(st);
   }
-  box.querySelectorAll('input[name=loc-bai]').forEach(function(e){
-    e.checked = st.bai.indexOf(+e.value) >= 0;
-    e.onchange = function(){ capNhat(); };
-  });
-  box.querySelectorAll('input[name=loc-chuong]').forEach(function(e){
-    e.onchange = function(){
-      var bai = baiCuaChuong(+e.value), bat = e.checked;
-      box.querySelectorAll('input[name=loc-bai]').forEach(function(x){
-        if(bai.indexOf(+x.value) >= 0) x.checked = bat;
-      });
-      capNhat();
-    };
-  });
-  box.querySelector('#loc-tat-ca').onclick = function(){
-    box.querySelectorAll('input[name=loc-bai]').forEach(function(x){ x.checked = true; });
-    capNhat();
-  };
-  box.querySelector('#loc-bo-chon').onclick = function(){
-    box.querySelectorAll('input[name=loc-bai]').forEach(function(x){ x.checked = false; });
-    capNhat();
-  };
+  selChuong.value=chuongChon; napBai();
+  selChuong.onchange=function(){ chuongChon=selChuong.value; baiChonSo='all'; napBai(); capNhat(); };
+  selBai.onchange=function(){ baiChonSo=selBai.value;
+    if(baiChonSo!=='all'){ chuongChon=String(BAI_HOC[+baiChonSo].chuong); selChuong.value=chuongChon; napBai(); }
+    capNhat(); };
   if(!opts.chiChuongBai){
     box.querySelector('#loc-loai').value = st.loai;
     box.querySelector('#loc-so').value = st.so;
