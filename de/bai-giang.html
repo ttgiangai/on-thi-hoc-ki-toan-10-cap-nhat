@@ -296,15 +296,70 @@ table{max-width:100%}
   animation:ketQuaVao .35s cubic-bezier(.2,1.4,.4,1) both}
 .hop-canh-bao-vi-pham h2{margin:0 0 10px;color:var(--do)}
 .hop-canh-bao-vi-pham p{margin:0 0 6px;font-size:1.05rem}
+
+/* ===== Trang chủ: bố cục theo hình gợi ý (cột trái menu + vùng chính khối) =====
+   Giữ nguyên bảng màu/chủ đề: thanh tiêu đề dùng gradient vàng-cam của nút chính. */
+body[data-mode="trang-chu"] .khung{max-width:1180px}
+html[data-theme="tivi"] body[data-mode="trang-chu"] .khung{max-width:1240px}
+.bo-cuc-chu{display:grid;grid-template-columns:272px minmax(0,1fr);gap:22px;align-items:start;margin-top:8px}
+.cot-trai{display:flex;flex-direction:column;gap:18px;position:sticky;top:12px}
+.khoi-menu{background:linear-gradient(180deg,var(--the2),var(--the));border:1px solid var(--vien);
+  border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.thanh-khoi,.thanh-ngang{margin:0;padding:12px 16px;font-size:1rem;font-weight:800;letter-spacing:.04em;
+  color:var(--chu-nut-chinh);background:linear-gradient(90deg,var(--vang),var(--vang2))}
+.thanh-ngang{border-radius:10px;margin:4px 0 14px;font-size:1.08rem}
+.vung-chinh .thanh-ngang:not(:first-child){margin-top:26px}
+.menu-doc{display:flex;flex-direction:column}
+.menu-doc a{display:flex;align-items:center;gap:8px;padding:12px 16px;min-height:48px;
+  color:var(--chu);text-decoration:none;font-weight:600;border-top:1px solid var(--vien);
+  transition:background .15s ease,color .15s ease,padding-left .15s ease}
+.menu-doc a:first-child{border-top:0}
+.menu-doc a:hover{background:color-mix(in srgb,var(--vang) 13%,transparent);color:var(--vang2);padding-left:20px}
+.menu-doc .dem-cau{margin-left:auto;color:var(--mo);font-size:.85rem;font-weight:700;white-space:nowrap}
+.noi-bat-hang{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.noi-bat-trai .luoi-de{margin-top:0}
+.noi-bat-trai .the-de.mac-dinh{padding:24px;border-width:2px}
+.noi-bat-trai .the-de.mac-dinh h3{font-size:1.35rem}
+.cau-truc-de{margin-bottom:0}
+.danh-sach-nho{display:flex;flex-direction:column;gap:6px}
+.danh-sach-nho a{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:12px;
+  text-decoration:none;color:var(--chu);transition:background .15s ease,transform .15s ease}
+.danh-sach-nho a:hover{background:color-mix(in srgb,var(--vang) 10%,transparent);transform:translateX(3px)}
+.danh-sach-nho b{color:var(--vang2);font-size:1.02rem}
+.danh-sach-nho small{display:block;color:var(--mo);margin-top:2px}
+.o-bieu-tuong{flex:0 0 auto;width:64px;height:52px;display:flex;align-items:center;justify-content:center;
+  font-size:1.55rem;background:linear-gradient(180deg,var(--the2),var(--the));
+  border:1px solid var(--vien);border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.30)}
+.bang-ngan-hang{margin-top:0}
+.hang-ngan-hang{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(4,minmax(64px,.8fr));
+  gap:10px;align-items:center;padding:11px 10px;border-top:1px solid var(--vien);
+  color:var(--chu);text-decoration:none;text-align:center}
+.hang-ngan-hang span:first-child{text-align:left;font-weight:600}
+a.hang-ngan-hang:hover{background:color-mix(in srgb,var(--vang) 10%,transparent);color:var(--vang2)}
+.hang-ngan-hang.hang-dau{border-top:0;color:var(--mo);font-weight:800;font-size:.88rem;
+  text-transform:uppercase;letter-spacing:.05em}
+.hang-ngan-hang.hang-tong{color:var(--vang2)}
+@media(max-width:900px){
+  .bo-cuc-chu{grid-template-columns:1fr}
+  .cot-trai{position:static}
+  .menu-doc{flex-direction:row;flex-wrap:wrap}
+  .menu-doc a{border-top:0;border:1px solid var(--vien);border-radius:999px;margin:6px;padding:9px 14px;min-height:44px}
+  .menu-doc .dem-cau{margin-left:4px}
+  .noi-bat-hang{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .hang-ngan-hang{grid-template-columns:minmax(0,2fr) repeat(4,minmax(40px,.7fr));gap:6px;padding:10px 4px;font-size:.92rem}
+  .o-bieu-tuong{width:52px;height:44px;font-size:1.3rem}
+}
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script></head>
 <body data-mode="bai-giang">
-<header class="dau"><div class="khung"><div class="dau-hang"><img class="logo-ttg" src="../logo-ttg.png" alt="Logo TTG"><div><h1>Bài giảng</h1><p>Ngân hàng 72 câu kèm lời giải</p></div><div class="chon-mau"><label for="chon-chu-de-mau">🎨 Màu giao diện</label><select id="chon-chu-de-mau" aria-label="Chọn màu giao diện"><option value="navy">🌌 Navy vàng-cam</option><option value="sang">☀️ Sáng trắng-xanh</option><option value="tivi">📺 Trình chiếu TIVI</option><option value="bang-phan">🟩 Bảng phấn</option><option value="giay-am">📜 Giấy ấm</option><option value="tim-dem">🟪 Tím đêm</option></select></div></div><div class="gach"></div></div></header>
+<header class="dau"><div class="khung"><div class="dau-hang"><img class="logo-ttg" src="../logo-ttg.png" alt="Logo TTG"><div><h1>Bài giảng</h1><p>Ngân hàng 100 câu kèm lời giải</p></div><div class="chon-mau"><label for="chon-chu-de-mau">🎨 Màu giao diện</label><select id="chon-chu-de-mau" aria-label="Chọn màu giao diện"><option value="navy">🌌 Navy vàng-cam</option><option value="sang">☀️ Sáng trắng-xanh</option><option value="tivi">📺 Trình chiếu TIVI</option><option value="bang-phan">🟩 Bảng phấn</option><option value="giay-am">📜 Giấy ấm</option><option value="tim-dem">🟪 Tím đêm</option></select></div></div><div class="gach"></div></div></header>
 <main class="khung">
 <div id="bo-loc"></div>
 <div id="thanh-hien-thi"></div>
 <div id="vung-noi-dung"><div id="danh-sach"></div></div>
 </main>
-<footer><img class="logo-chan" src="../logo-ttg.png" alt="Logo TTG"><a href="../index.html">← Trang chủ</a> · Ôn thi học kỳ môn Toán 10 · Ngân hàng 72 câu từ đề cương</footer>
+<footer><img class="logo-chan" src="../logo-ttg.png" alt="Logo TTG"><a href="../index.html">← Trang chủ</a> · Ôn thi học kỳ môn Toán 10 · Ngân hàng 100 câu (72 câu đề cương + 28 câu bổ sung)</footer>
 <script src="../ngan-hang.js"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
 function xao(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chon(a,n){return xao(a).slice(0,n);}
