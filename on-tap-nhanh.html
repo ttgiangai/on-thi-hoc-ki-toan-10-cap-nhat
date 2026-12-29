@@ -159,7 +159,13 @@ label.thuong{font-weight:400;color:var(--chu)}
 .ghi-chu{color:var(--mo);font-size:.93rem}
 footer{text-align:center;color:var(--mo);padding:20px 0;font-size:.93rem}
 footer a{color:var(--xanh2)}
-svg{max-width:100%;height:auto}
+.hinh svg,figure svg{max-width:100%;height:auto}
+/* MathJax: khong ap quy tac svg hinh ve (gay ky tu khong lo tran man hinh) */
+mjx-container{font-size:1em!important;line-height:1.2;vertical-align:middle}
+mjx-container svg{max-width:none!important;width:auto;height:auto}
+body{overflow-x:hidden}
+.hang-loc-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hang-loc-so select{width:100%}
 .to{font-size:1.35rem;line-height:1.7}
 [hidden]{display:none!important}
 @keyframes cauVao{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -227,7 +233,7 @@ svg text{font-family:"Noto Sans","Segoe UI",Roboto,Arial,sans-serif}
 .chon-mau label{margin:0;font-size:.92rem;color:var(--mo);white-space:nowrap}
 .chon-mau select{width:auto;min-height:48px;padding:8px 12px;font-weight:700;cursor:pointer}
 .logo-ttg,.logo-chan{background:var(--logo-nen);border-radius:50%}
-mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0;scrollbar-width:thin}
 .cau,.the,.the-de,.lt-bai-than{overflow-wrap:break-word}
 table{max-width:100%}
 .nut,.pa,.y button,.chip,.lt-chuong-dau,.lt-bai-dau{min-height:48px}

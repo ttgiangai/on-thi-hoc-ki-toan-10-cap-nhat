@@ -159,7 +159,13 @@ label.thuong{font-weight:400;color:var(--chu)}
 .ghi-chu{color:var(--mo);font-size:.93rem}
 footer{text-align:center;color:var(--mo);padding:20px 0;font-size:.93rem}
 footer a{color:var(--xanh2)}
-svg{max-width:100%;height:auto}
+.hinh svg,figure svg{max-width:100%;height:auto}
+/* MathJax: khong ap quy tac svg hinh ve (gay ky tu khong lo tran man hinh) */
+mjx-container{font-size:1em!important;line-height:1.2;vertical-align:middle}
+mjx-container svg{max-width:none!important;width:auto;height:auto}
+body{overflow-x:hidden}
+.hang-loc-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hang-loc-so select{width:100%}
 .to{font-size:1.35rem;line-height:1.7}
 [hidden]{display:none!important}
 @keyframes cauVao{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -227,7 +233,7 @@ svg text{font-family:"Noto Sans","Segoe UI",Roboto,Arial,sans-serif}
 .chon-mau label{margin:0;font-size:.92rem;color:var(--mo);white-space:nowrap}
 .chon-mau select{width:auto;min-height:48px;padding:8px 12px;font-weight:700;cursor:pointer}
 .logo-ttg,.logo-chan{background:var(--logo-nen);border-radius:50%}
-mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0;scrollbar-width:thin}
 .cau,.the,.the-de,.lt-bai-than{overflow-wrap:break-word}
 table{max-width:100%}
 .nut,.pa,.y button,.chip,.lt-chuong-dau,.lt-bai-dau{min-height:48px}
@@ -671,49 +677,6 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
 <details class="muc-so" open>
 <summary class="thanh-ngang">📝 BÀI KIỂM TRA</summary>
 <div class="luoi-de" id="danh-sach-de"></div>
-</details>
-<div class="dai-lo-trinh" aria-label="Lộ trình và lưu ý ôn tập">
-<details class="khoi-menu" open>
-<summary class="thanh-khoi">🧭 LỘ TRÌNH ÔN 3 BƯỚC</summary>
-<ol class="lo-trinh">
-<li><b>Nắm chắc lý thuyết</b><small>Đọc công thức và bẫy thường gặp của từng chương trước khi làm câu hỏi.</small></li>
-<li><b>Luyện theo chương</b><small>Làm bài giảng rồi luyện tập từng chương, xem lời giải ở câu còn sai.</small></li>
-<li><b>Làm đề tính giờ</b><small>Cuối cùng làm bài kiểm tra đúng thời gian để quen áp lực phòng thi.</small></li>
-</ol>
-</details>
-<details class="khoi-menu" open>
-<summary class="thanh-khoi">⚠️ LƯU Ý KHI LÀM BÀI</summary>
-<ul class="luu-y">
-<li>Đọc kĩ yêu cầu từng câu, chú ý các từ <b>không</b>, <b>sai</b>, <b>đúng nhất</b>.</li>
-<li>Câu khó để lại sau, làm câu chắc chắn trước rồi quay lại.</li>
-<li>Câu đúng/sai xét từng ý độc lập, đừng suy ý này từ ý kia.</li>
-<li>Trước khi nộp, rà bảng trạng thái để không bỏ sót câu nào — câu trống tính là sai.</li>
-<li>Khi kiểm tra lấy điểm: không chuyển tab, không thu nhỏ cửa sổ để tránh bị ghi vi phạm.</li>
-</ul>
-</details>
-<details class="khoi-menu">
-<summary class="thanh-khoi">💡 MẸO ÔN HIỆU QUẢ</summary>
-<ul class="luu-y">
-<li>Ôn ngắn mỗi ngày theo một chương, tốt hơn dồn hết vào đêm trước thi.</li>
-<li>Ghi lại dạng câu hay sai và làm lại sau một ngày để nhớ lâu.</li>
-<li>Tự giảng lại công thức bằng lời của mình trước khi xem lời giải.</li>
-</ul>
-</details>
-</div>
-<details class="muc-so" open>
-<summary class="thanh-ngang">📌 CẤU TRÚC ĐỀ MẶC ĐỊNH</summary>
-<div class="the cau-truc-de">
-<p><b>Phần I:</b> 10 câu trắc nghiệm nhiều lựa chọn — mỗi chương 2 câu — 5 điểm (0,5 điểm/câu).<br>
-<b>Phần II:</b> 2 câu đúng/sai — 4 điểm (mỗi ý đúng 0,5 điểm).<br>
-<b>Phần III:</b> 1 câu tự luận — 1 điểm. <b>Thời gian: 30 phút.</b></p>
-<p>Mỗi lần làm bài có thể <b>làm lại đề vừa làm</b>, <b>đảo thứ tự</b> câu/phương án/ý, hoặc sinh <b>đề mới ngẫu nhiên</b> đúng cấu trúc trên. Đề do giáo viên tạo thêm sẽ hiện cùng danh sách này trên thiết bị của giáo viên; học sinh máy khác mở bằng link/QR giáo viên gửi.</p>
-<p><b>Cách tính điểm:</b> điểm mỗi phần chia đều cho từng câu (đúng/sai chia đều 4 ý); kết quả hiển thị cả <b>thang điểm 10</b> và <b>tỉ lệ phần trăm đạt</b>.</p></div>
-</details>
-<details class="muc-so">
-<summary class="thanh-ngang">ℹ️ HƯỚNG DẪN NHANH</summary>
-<div class="the cau-truc-de">
-<p>Chọn mục ở cột trái hoặc menu <b>☰ Danh mục</b> phía trên để vào nội dung chi tiết; dải lộ trình và lưu ý ôn tập nằm ngay dưới danh sách đề. Nút <b>🏠 Trang chính</b> luôn cố định phía trên; nút <b>⛶ Toàn màn hình</b> mở rộng mọi nội dung khi cần xem rõ.</p>
-<p>Khi làm bài, hết giờ bài tự nộp và tính điểm. Bấm <b>Nộp bài</b> khi chưa hết giờ sẽ hiện xác nhận kèm số câu chưa làm; câu không chọn tính là sai.</p></div>
 </details>
 </div>
 </div>
