@@ -620,6 +620,11 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
   .hang-nut-bo-sung .nut{flex:1 1 100%}
   .hang-tai-mau .nut-tai-mau{flex:1;justify-content:center}
 }
+.kq-tieu-de{display:block;font-size:1.25rem;margin-bottom:.5rem}
+.bang-ket-qua{width:100%;border-collapse:collapse;font-size:1.05rem}
+.bang-ket-qua th,.bang-ket-qua td{padding:.45rem .7rem;border-bottom:1px solid var(--vien);text-align:left}
+.bang-ket-qua th{color:var(--chu2);font-weight:600;width:45%}
+.bang-ket-qua td{font-weight:800}
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script></head>
 <body data-mode="">
 <nav class="thanh-tren" aria-label="Điều hướng chính">
@@ -692,7 +697,7 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
 </div>
 </main>
 <footer><img class="logo-chan" src="../logo-ttg.png" alt="Logo TTG"><a href="../index.html">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
-<script>window.GAS_URL="https://script.google.com/macros/s/AKfycbwNWIqfZOTa2IUAXVwbb6g7i2-YDSIkefACzr88bBBzAtnAG3rCuetelNjAT4QH_iWz/exec";</script><script src="../ngan-hang-de.js"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
+<script>window.GAS_URL="";</script><script src="../ngan-hang.js"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
 function xao(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chon(a,n){return xao(a).slice(0,n);}
 var TEN_CHUONG={1:'Chương I · Mệnh đề và tập hợp',2:'Chương II · Bất phương trình hai ẩn',3:'Chương III · Hệ thức lượng',4:'Chương IV · Vectơ',5:'Chương V · Số đặc trưng'};
@@ -1271,6 +1276,36 @@ document.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('fullscreenchange',veNut);
   veNut();
 });
+
+/* Bảng kết quả sau khi nộp: điểm + thang 10 + %, vi phạm, thời gian,
+   số câu đúng/chưa đúng/chưa làm — KHÔNG hiện mã/tên câu hỏi. */
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function dinhDangThoiGianLam(giay){
+  giay=Math.max(0,Math.round(giay||0));
+  var p=Math.floor(giay/60),s=giay%60;
+  return p+' phút '+(s<10?'0':'')+s+' giây';
+}
+function bangKetQuaHTML(o){
+  var q=(o.diem!==null&&o.diem!==undefined)?quyDoiDiem(o.diem,o.tong):null;
+  var dong=[];
+  if(q){
+    dong.push(['Điểm phần tự chấm',fmtDiem(o.diem)+'/'+fmtDiem(o.tong)+' điểm']);
+    dong.push(['Quy thang 10',fmtDiem(q.thang10)+'/10']);
+    dong.push(['Tỉ lệ đạt',fmtDiem(q.phanTram)+'%']);
+  }
+  if(o.ghiChuDiem)dong.push(['Ghi chú',o.ghiChuDiem]);
+  if(o.soDung!==undefined)dong.push(['Số câu đúng',o.soDung+' câu']);
+  if(o.soChuaDung!==undefined)dong.push(['Số câu chưa đúng',o.soChuaDung+' câu']);
+  if(o.soChuaLam!==undefined)dong.push(['Số câu chưa làm (tính sai)',o.soChuaLam+' câu']);
+  if(o.soLanViPham!==undefined&&o.soLanViPham!==null)
+    dong.push(['Số lần vi phạm',o.soLanViPham+' lần'+(o.chiTietViPham?' ('+o.chiTietViPham+')':'')]);
+  dong.push(['Thời gian làm bài',dinhDangThoiGianLam(o.giay)]);
+  dong.push(['Trạng thái',o.hetGio?'Hết giờ, bài tự nộp và tính điểm.':'Đã nộp bài và tính điểm.']);
+  return '<span class="kq-tieu-de">📋 Bảng kết quả làm bài</span>'+
+    '<table class="bang-ket-qua"><tbody>'+dong.map(function(d){
+      return '<tr><th>'+escHtml(d[0])+'</th><td>'+escHtml(d[1])+'</td></tr>';
+    }).join('')+'</tbody></table>';
+}
 </script><script>/* Trang Làm bài: đề mặc định 10 TN (2/chương, 5đ) + 2 ĐS (4đ) + 1 TL (1đ), 30 phút;
    hoặc đề giáo viên tùy chỉnh qua tham số de=<cấu hình mã hóa>.
    Tham số cũ vẫn dùng được: cheDo, thoiGian, luot, hienDiem, buoi, lop.
@@ -1523,22 +1558,32 @@ function nopBai(hetGio) {
   function hienKetQua(kq) {
     $('ket-qua').hidden = false;
     kqCau = kq && kq.cau ? kq.cau : null;
-    var ghiChuaLam = dsChuaLamKhiNop.length
-      ? ' · Câu chưa làm (tính sai): ' + dsChuaLamKhiNop.join(', ') + '.' : '';
-    if (cfg.loai === 'kiem-tra') {
-      ghiChuaLam += ' · Số lần vi phạm: ' + viPhams.length +
-        (viPhams.length ? ' (' + chiTietViPham() + ')' : '') + '.';
+    var soDung, soChuaDung;
+    if (kqCau) {
+      var dsKq = Object.keys(kqCau).map(function (k) { return kqCau[k]; });
+      soDung = dsKq.filter(function (v) { return v === 'dung'; }).length;
+      soChuaDung = dsKq.length - soDung;
     }
+    var chung = {
+      soDung: soDung, soChuaDung: soChuaDung,
+      soChuaLam: dsChuaLamKhiNop.length,
+      soLanViPham: cfg.loai === 'kiem-tra' ? viPhams.length : null,
+      chiTietViPham: viPhams.length ? chiTietViPham() : '',
+      giay: giay, hetGio: hetGio
+    };
     if (!hienDiem()) {
-      $('diem').textContent = 'Đã nộp bài — bài đã gửi về bảng điểm của giáo viên.' + ghiChuaLam;
+      chung.ghiChuDiem = 'Bài đã gửi về bảng điểm của giáo viên.';
+      $('diem').innerHTML = bangKetQuaHTML(chung);
       veDe(true, false);
     } else if (kq) {
-      $('diem').textContent = 'Điểm phần tự chấm: ' + chuKetQuaDiem(kq.diem, kq.tong) +
-        (cfg.soTL && cfg.diemTL ? ' (tự luận ' + fmtDiem(cfg.diemTL) + ' điểm giáo viên chấm riêng)' : '') +
-        (hetGio ? ' · Hết giờ, bài tự nộp và tính điểm.' : ' · Đã nộp bài và tính điểm.') + ghiChuaLam;
+      chung.diem = kq.diem; chung.tong = kq.tong;
+      if (cfg.soTL && cfg.diemTL)
+        chung.ghiChuDiem = 'Tự luận ' + fmtDiem(cfg.diemTL) + ' điểm giáo viên chấm riêng.';
+      $('diem').innerHTML = bangKetQuaHTML(chung);
       veDe(true, true);
     } else {
-      $('diem').textContent = 'Đã nộp bài.' + ghiChuaLam;
+      chung.ghiChuDiem = 'Đã nộp bài.';
+      $('diem').innerHTML = bangKetQuaHTML(chung);
       veDe(true, false);
     }
     var conLuot = cfg.luot === 0 || luotLam < cfg.luot;
