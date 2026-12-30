@@ -162,7 +162,7 @@ footer a{color:var(--xanh2)}
 .hinh svg,figure svg{max-width:100%;height:auto}
 /* MathJax: khong ap quy tac svg hinh ve (gay ky tu khong lo tran man hinh) */
 mjx-container{font-size:1em!important;line-height:1.2;vertical-align:middle}
-mjx-container svg{max-width:none!important;width:auto;height:auto}
+mjx-container svg{max-width:none!important}
 body{overflow-x:hidden}
 .hang-loc-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .hang-loc-so select{width:100%}
@@ -647,20 +647,10 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
 <main class="khung">
 <div id="man-hinh-dau" class="the">
 <h2 id="tieu-de-buoi">Làm bài kiểm tra</h2>
-<p id="mo-ta-de">Đề gồm 10 câu trắc nghiệm (mỗi chương 2 câu, 5 điểm), 2 câu đúng/sai (4 điểm) và 1 câu tự luận (1 điểm), 30 phút.</p>
-<p id="ghi-che-do" style="font-weight:600;color:var(--vang2)"></p>
 <label>Họ và tên</label><input type="text" id="ho-ten" autocomplete="name">
 <label>Lớp</label><input type="text" id="lop">
-<div id="chon-che-do">
-<label>Chọn cách làm bài</label>
-<label class="thuong"><input type="radio" name="che-do" value="goc" checked> Đề mới / làm lại đề vừa làm (giữ nguyên thứ tự)</label>
-<label class="thuong"><input type="radio" name="che-do" value="dao"> Đảo thứ tự câu, phương án và ý đúng/sai</label>
-<label class="thuong"><input type="radio" name="che-do" value="ngau-nhien"> Đề mới chọn ngẫu nhiên từ ngân hàng câu hỏi</label>
-</div>
 <p id="thong-bao" hidden class="canh-bao-chu"></p>
 <button class="nut" id="nut-bat-dau" type="button">Bắt đầu làm bài</button>
-<p class="ghi-chu">Bấm <b>Nộp bài</b> khi chưa hết giờ sẽ hiện xác nhận kèm số câu chưa làm; hết giờ bài tự nộp và tính điểm. Câu nào không chọn (và ý đúng/sai không chọn) sẽ tính là sai, 0 điểm cho phần đó. Khi làm bài có thể xem <b>từng câu một</b> hoặc <b>toàn bộ đề</b>, kèm bảng số câu đã làm/chưa làm để nhảy tới câu cần xem.</p>
-<p id="ghi-giam-sat" hidden class="canh-bao-chu">⚠ Bài kiểm tra có giám sát: trong lúc làm bài, nếu chuyển tab, chuyển sang cửa sổ/ứng dụng khác, thoát toàn màn hình hoặc thu nhỏ/phóng to cửa sổ, trang sẽ hiện cảnh báo, ghi nhận số lần vi phạm và ghi vào kết quả tổng kết gửi giáo viên.</p>
 </div>
 <div id="canh-bao-vi-pham" class="lop-canh-bao-vi-pham" hidden role="alertdialog" aria-modal="true" aria-labelledby="tieu-de-canh-bao-vi-pham">
 <div class="hop-canh-bao-vi-pham">
@@ -687,17 +677,14 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
 </div>
 <div id="de"></div>
 <button class="nut" id="nut-nop-2" type="button">Nộp bài</button>
-<p class="ghi-chu">Bấm Nộp bài khi chưa hết giờ sẽ hiện xác nhận; câu không chọn tính là sai.</p>
 </div>
 <div id="ket-qua" class="the" hidden>
 <p class="ket-qua" id="diem"></p>
-<button class="nut phu" id="nut-lai" type="button">Làm lại đề vừa làm</button>
-<button class="nut phu" id="nut-dao" type="button">Đảo thứ tự đề vừa làm</button>
-<button class="nut phu" id="nut-moi" type="button">Đề mới ngẫu nhiên từ ngân hàng</button>
+<button class="nut phu" id="nut-moi" type="button">Làm bài mới</button>
 </div>
 </main>
 <footer><img class="logo-chan" src="../logo-ttg.png" alt="Logo TTG"><a href="../index.html">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
-<script>window.GAS_URL="";</script><script src="../ngan-hang.js"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
+<script>window.GAS_URL="https://script.google.com/macros/s/AKfycbwNWIqfZOTa2IUAXVwbb6g7i2-YDSIkefACzr88bBBzAtnAG3rCuetelNjAT4QH_iWz/exec";</script><script src="../ngan-hang-de.js"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
 function xao(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chon(a,n){return xao(a).slice(0,n);}
 var TEN_CHUONG={1:'Chương I · Mệnh đề và tập hợp',2:'Chương II · Bất phương trình hai ẩn',3:'Chương III · Hệ thức lượng',4:'Chương IV · Vectơ',5:'Chương V · Số đặc trưng'};
@@ -1183,7 +1170,7 @@ function tomTatTrangThai(de,traLois){
   return 'Đã làm '+tk.xong+'/'+de.length+' câu'+
     (tk.do?' · Làm dở '+tk.do+' câu':'')+
     (tk.trong?' · Chưa làm '+tk.trong+' câu':'')+
-    ' — bấm số câu để tới câu đó.';
+    '.';
 }
 function chamTaiMay(de,traLois){
   var diem=0,tong=0,sai=[],cau={},tk=thongKeLam(de,traLois);
@@ -1427,14 +1414,10 @@ function dangKyGiamSat() {
 }
 function hienDiem() { return cfg.loai !== 'kiem-tra' || cfg.hienDiem; }
 
-function chuanBiDe(cheDo) {
-  if (cheDo === 'ngau-nhien' || !de) {
-    de = sinhDeTheoCauHinh(bank, cfg); maDe = taoMaDe();
-    if (cheDo === 'dao') de = daoDe(de);
-  }
-  else if (cheDo === 'dao') { de = daoDe(de); }
-  else { de = lamLaiDe(de); }
-  cheDoHienTai = cheDo;
+function chuanBiDe() {
+  /* Mỗi lượt luôn chọn ngẫu nhiên từ ngân hàng, không cho chọn cách làm */
+  de = sinhDeTheoCauHinh(bank, cfg); maDe = taoMaDe();
+  cheDoHienTai = 'ngau-nhien';
   traLois = de.map(traLoiMoi);
 }
 function tieuDePhan(loai, ds) {
@@ -1507,7 +1490,7 @@ function veDongHo() {
   el.classList.toggle('canh-bao', giayCon <= 300 && giayCon > 60);
   el.classList.toggle('sap-het', giayCon <= 60);
 }
-function batDau(cheDo) {
+function batDau() {
   var ten = $('ho-ten').value.trim(), lop = $('lop').value.trim();
   if (!ten || !lop) { alert('Hãy nhập Họ và tên và Lớp trước khi làm bài.'); return; }
   if (cfg.luot > 0 && soLuotDaLam(ten, lop) >= cfg.luot) {
@@ -1516,7 +1499,7 @@ function batDau(cheDo) {
     return;
   }
   luotLam = soLuotDaLam(ten, lop) + 1;
-  chuanBiDe(cheDo);
+  chuanBiDe();
   cauHienTai = 0; kqCau = null; dsChuaLamKhiNop = [];
   dangLam = true; daNop = false; batDauLuc = Date.now();
   batDauGiamSat();
@@ -1587,9 +1570,7 @@ function nopBai(hetGio) {
       veDe(true, false);
     }
     var conLuot = cfg.luot === 0 || luotLam < cfg.luot;
-    $('nut-lai').hidden = !conLuot || cfg.cheDo !== 'tu-chon';
-    $('nut-dao').hidden = !conLuot || cfg.cheDo !== 'tu-chon';
-    $('nut-moi').hidden = !conLuot || cfg.cheDo !== 'tu-chon';
+    $('nut-moi').hidden = !conLuot;
     window.scrollTo(0, 0);
   }
   if (guiSheets()) {
@@ -1619,26 +1600,13 @@ function chuanBiNganHang(xong) {
 document.addEventListener('DOMContentLoaded', function () {
   if (cfg.lop) $('lop').value = cfg.lop;
   $('tieu-de-buoi').textContent = cfg.ten;
-  $('mo-ta-de').textContent = moTaDe(cfg) + '.';
-  var tenCheDo = { 'goc': 'đề gốc', 'dao': 'đảo thứ tự câu và phương án', 'ngau-nhien': 'đề ngẫu nhiên từ ngân hàng' };
-  if (cfg.cheDo !== 'tu-chon') {
-    $('chon-che-do').hidden = true;
-    $('ghi-che-do').textContent = 'Chế độ đã khóa: ' + tenCheDo[cfg.cheDo] + ' · ' + cfg.thoiGian + ' phút' +
-      (cfg.luot ? ' · tối đa ' + cfg.luot + ' lượt' : '') + (hienDiem() ? '' : ' · điểm không hiện tại đây');
-    $('nut-bat-dau').onclick = function () { batDau(cfg.cheDo); };
-  } else {
-    $('nut-bat-dau').onclick = function () {
-      var r = document.querySelector('input[name=che-do]:checked');
-      batDau(r ? r.value : 'goc');
-    };
-  }
+  $('nut-bat-dau').onclick = function () { batDau(); };
   $('nut-bat-dau').disabled = true;
   $('nut-bat-dau').textContent = 'Đang tải câu hỏi…';
   chuanBiNganHang(function () {
     $('nut-bat-dau').disabled = false;
     $('nut-bat-dau').textContent = 'Bắt đầu làm bài';
   });
-  if (cfg.loai === 'kiem-tra') $('ghi-giam-sat').hidden = false;
   dangKyGiamSat();
   $('nut-da-hieu-vi-pham').onclick = function () { $('canh-bao-vi-pham').hidden = true; };
   $('nut-nop').onclick = xacNhanNop;
@@ -1654,8 +1622,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.key === 'ArrowRight') nhayToiCau(cauHienTai + 1);
     if (e.key === 'ArrowLeft') nhayToiCau(cauHienTai - 1);
   });
-  $('nut-lai').onclick = function () { batDau('goc'); };
-  $('nut-dao').onclick = function () { batDau('dao'); };
-  $('nut-moi').onclick = function () { batDau('ngau-nhien'); };
+  $('nut-moi').onclick = function () { batDau(); };
 });
 </script></body></html>

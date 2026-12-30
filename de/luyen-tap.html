@@ -162,7 +162,7 @@ footer a{color:var(--xanh2)}
 .hinh svg,figure svg{max-width:100%;height:auto}
 /* MathJax: khong ap quy tac svg hinh ve (gay ky tu khong lo tran man hinh) */
 mjx-container{font-size:1em!important;line-height:1.2;vertical-align:middle}
-mjx-container svg{max-width:none!important;width:auto;height:auto}
+mjx-container svg{max-width:none!important}
 body{overflow-x:hidden}
 .hang-loc-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .hang-loc-so select{width:100%}
@@ -1136,7 +1136,7 @@ function tomTatTrangThai(de,traLois){
   return 'Đã làm '+tk.xong+'/'+de.length+' câu'+
     (tk.do?' · Làm dở '+tk.do+' câu':'')+
     (tk.trong?' · Chưa làm '+tk.trong+' câu':'')+
-    ' — bấm số câu để tới câu đó.';
+    '.';
 }
 function chamTaiMay(de,traLois){
   var diem=0,tong=0,sai=[],cau={},tk=thongKeLam(de,traLois);
@@ -1761,7 +1761,7 @@ function veDanhSach(mode) {
     tomTat.textContent = mode === 'luyen-tap'
       ? 'Đúng ' + dung + ' · Sai ' + sai + ' · Chưa xong ' + chua + '/' + htThe.length + ' câu' +
         (htLoc !== 'tat-ca' ? ' · Đang xem ' + hien + ' câu' : '')
-      : 'Bấm tiêu đề từng câu để sổ xuống, mở gợi ý → lời giải → đáp án theo bước.';
+      : '';
     if (bang) {
       /* Bảng số câu dùng chung veBangTrangThai: màu xong/do/trong,
          tô thêm đúng/sai; bấm số để mở và cuộn tới câu đó. */
