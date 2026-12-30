@@ -162,7 +162,7 @@ footer a{color:var(--xanh2)}
 .hinh svg,figure svg{max-width:100%;height:auto}
 /* MathJax: khong ap quy tac svg hinh ve (gay ky tu khong lo tran man hinh) */
 mjx-container{font-size:1em!important;line-height:1.2;vertical-align:middle}
-mjx-container svg{max-width:none!important;width:auto;height:auto}
+mjx-container svg{max-width:none!important}
 body{overflow-x:hidden}
 .hang-loc-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .hang-loc-so select{width:100%}
@@ -660,7 +660,6 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
 <option value="15">15 phút</option><option value="20">20 phút</option><option value="30">30 phút</option>
 <option value="0">Không giới hạn</option></select>
 <p id="ot-so-san" style="font-weight:600"></p>
-<p>Câu hỏi chọn ngẫu nhiên không trùng, đảo phương án/ý. Chấm: trắc nghiệm 0,5 điểm/câu, đúng/sai mỗi ý đúng 0,5 điểm, tự luận đối chiếu lời giải mẫu. Không gửi điểm về bảng tính.</p>
 <button class="nut" id="ot-bat-dau" type="button">Bắt đầu ôn tập</button>
 </div>
 <div id="ot-lam" hidden>
@@ -681,7 +680,6 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
 </div>
 <div id="ot-de"></div>
 <button class="nut" id="ot-nop-2" type="button">Nộp bài ôn tập</button>
-<p class="ghi-chu">Bấm Nộp bài khi chưa hết giờ sẽ hiện xác nhận; câu không chọn tính là sai.</p>
 </div>
 <div id="ot-ket-qua" class="the" hidden>
 <p class="ket-qua" id="ot-diem"></p>
@@ -1176,7 +1174,7 @@ function tomTatTrangThai(de,traLois){
   return 'Đã làm '+tk.xong+'/'+de.length+' câu'+
     (tk.do?' · Làm dở '+tk.do+' câu':'')+
     (tk.trong?' · Chưa làm '+tk.trong+' câu':'')+
-    ' — bấm số câu để tới câu đó.';
+    '.';
 }
 function chamTaiMay(de,traLois){
   var diem=0,tong=0,sai=[],cau={},tk=thongKeLam(de,traLois);
@@ -1478,7 +1476,7 @@ function veDanhSach(mode) {
     tomTat.textContent = mode === 'luyen-tap'
       ? 'Đúng ' + dung + ' · Sai ' + sai + ' · Chưa xong ' + chua + '/' + htThe.length + ' câu' +
         (htLoc !== 'tat-ca' ? ' · Đang xem ' + hien + ' câu' : '')
-      : 'Bấm tiêu đề từng câu để sổ xuống, mở gợi ý → lời giải → đáp án theo bước.';
+      : '';
     if (bang) {
       /* Bảng số câu dùng chung veBangTrangThai: màu xong/do/trong,
          tô thêm đúng/sai; bấm số để mở và cuộn tới câu đó. */
