@@ -160,9 +160,12 @@ label.thuong{font-weight:400;color:var(--chu)}
 footer{text-align:center;color:var(--mo);padding:20px 0;font-size:.93rem}
 footer a{color:var(--xanh2)}
 .hinh svg,figure svg{max-width:100%;height:auto}
-/* MathJax: khong ap quy tac svg hinh ve (gay ky tu khong lo tran man hinh) */
-mjx-container{font-size:1em!important;line-height:1.2;vertical-align:middle}
-mjx-container svg{max-width:none!important}
+/* MathJax CHTML (30/12/2026): khong dung SVG nua — ky tu cong thuc SVG tung
+   phinh khong lo tran man hinh tren trinh duyet cua su phu. Chot cung co chu:
+   cong thuc khong bao gio vuot 1em cua dong chu xung quanh, tran ngang thi cuon. */
+mjx-container{font-size:1em!important;line-height:1.2;vertical-align:middle;max-width:100%}
+mjx-container mjx-math{font-size:1em!important}
+mjx-container svg{max-width:none!important;max-height:6em!important}
 body{overflow-x:hidden}
 .hang-loc-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .hang-loc-so select{width:100%}
@@ -625,20 +628,20 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
 .bang-ket-qua th,.bang-ket-qua td{padding:.45rem .7rem;border-bottom:1px solid var(--vien);text-align:left}
 .bang-ket-qua th{color:var(--chu2);font-weight:600;width:45%}
 .bang-ket-qua td{font-weight:800}
-</style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script></head>
+</style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head>
 <body data-mode="">
 <nav class="thanh-tren" aria-label="Điều hướng chính">
-<a class="nut-trang-chinh" href="index.html">🏠 Trang chính</a>
+<a class="nut-trang-chinh" href="index.html?v=20261230c">🏠 Trang chính</a>
 <details class="menu-so"><summary>☰ Danh mục</summary>
 <div class="menu-so-than">
-<a href="index.html">🏠 Trang chính</a>
-<a href="ly-thuyet.html">📐 Lý thuyết &amp; công thức</a>
-<a href="de/bai-giang.html">📖 Bài giảng</a>
-<a href="de/luyen-tap.html">✍️ Luyện tập</a>
-<a href="de/lam-bai.html">📝 Làm bài kiểm tra</a>
-<a href="de/trinh-chieu.html">🖥️ Trình chiếu</a>
-<a href="on-tap-nhanh.html">⚡ Ôn tập nhanh</a>
-<a href="giao-vien.html">👩‍🏫 Giáo viên</a>
+<a href="index.html?v=20261230c">🏠 Trang chính</a>
+<a href="ly-thuyet.html?v=20261230c">📐 Lý thuyết &amp; công thức</a>
+<a href="de/bai-giang.html?v=20261230c">📖 Bài giảng</a>
+<a href="de/luyen-tap.html?v=20261230c">✍️ Luyện tập</a>
+<a href="de/lam-bai.html?v=20261230c">📝 Làm bài kiểm tra</a>
+<a href="de/trinh-chieu.html?v=20261230c">🖥️ Trình chiếu</a>
+<a href="on-tap-nhanh.html?v=20261230c">⚡ Ôn tập nhanh</a>
+<a href="giao-vien.html?v=20261230c">👩‍🏫 Giáo viên</a>
 </div></details>
 <button class="nut-toan-man-trang" id="nut-toan-man-trang" type="button" title="Mở toàn màn hình">⛶ Toàn màn hình</button>
 <div class="chon-mau"><label for="chon-chu-de-mau">🎨 Màu giao diện</label><select id="chon-chu-de-mau" aria-label="Chọn màu giao diện"><option value="navy">🌌 Navy vàng-cam</option><option value="sang">☀️ Sáng trắng-xanh</option><option value="tivi">📺 Trình chiếu TIVI</option><option value="bang-phan">🟩 Bảng phấn</option><option value="giay-am">📜 Giấy ấm</option><option value="tim-dem">🟪 Tím đêm</option></select></div>
@@ -649,7 +652,7 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
 <div id="thanh-hien-thi"></div>
 <div id="vung-ly-thuyet"><div id="ly-thuyet-danh-sach"></div></div>
 </main>
-<footer><img class="logo-chan" src="logo-ttg.png" alt="Logo TTG"><a href="index.html">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
+<footer><img class="logo-chan" src="logo-ttg.png" alt="Logo TTG"><a href="index.html?v=20261230c">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
 <script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
 function xao(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chon(a,n){return xao(a).slice(0,n);}
@@ -1168,7 +1171,16 @@ function payloadItems(de,traLois){
     return item;
   });
 }
-function typeset(el){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise(el?[el]:undefined).catch(function(){});}
+function typeset(el){
+  if(!(window.MathJax&&MathJax.typesetPromise))return;
+  MathJax.typesetPromise(el?[el]:undefined).then(function(){
+    /* Chot chan: cong thuc nao cao bat thuong thi ep co chu nho lai */
+    (el||document).querySelectorAll('mjx-container').forEach(function(m){
+      var fs=parseFloat(getComputedStyle(m).fontSize)||16;
+      if(m.getBoundingClientRect().height>fs*8)m.style.fontSize='0.6em';
+    });
+  }).catch(function(){});
+}
 function fmtDiem(d){return String(Math.round(d*100)/100).replace('.',',');}
 /* Kết quả luôn hiển thị cả thang 10 và tỉ lệ phần trăm đạt (theo tổng điểm phần tự chấm) */
 function quyDoiDiem(diem,tong){
@@ -1963,7 +1975,7 @@ function veLyThuyet(st){
         m.viDu.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
       html+='<h4>5. ⚠️ Bẫy thường gặp</h4><ul class="bay">'+
         m.bay.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
-      html+='<p><a href="de/bai-giang.html">Luyện câu hỏi Bài '+m.bai+' trong Bài giảng →</a></p>';
+      html+='<p><a href="de/bai-giang.html?v=20261230c">Luyện câu hỏi Bài '+m.bai+' trong Bài giảng →</a></p>';
       thanBai.innerHTML=html;
       dauBai.onclick=function(){
         var mo=dauBai.getAttribute('aria-expanded')!=='true';
