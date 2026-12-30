@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luyện tập — Ôn thi học kỳ môn Toán 10</title>
 <link rel="icon" href="../logo-ttg.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<script>try{var m=localStorage.getItem('chu-de-mau');if(['navy','sang','tivi','bang-phan','giay-am','tim-dem'].indexOf(m)>=0)document.documentElement.dataset.theme=m;}catch(e){}</script><style>/* ===== Chủ đề màu giao diện (đổi ở đầu trang, nhớ trên trình duyệt) =====
+<script>try{var m=localStorage.getItem('chu-de-mau');if(['sang','navy','tivi','bang-phan','giay-am','tim-dem'].indexOf(m)>=0)document.documentElement.dataset.theme=m;else document.documentElement.dataset.theme='sang';if(false)document.documentElement.dataset.theme=m;}catch(e){}</script><style>/* ===== Chủ đề màu giao diện (đổi ở đầu trang, nhớ trên trình duyệt) =====
    Mỗi chủ đề đủ biến: nền/thẻ/viền/chữ/nút chính-phụ/đúng-sai/hình/cỡ chữ gốc.
    1 navy: mặc định navy vàng-cam · 2 sang: trắng xanh dương, màn hình sáng/in ấn
    3 tivi: đen tương phản cao, chữ lớn trình chiếu từ xa · 4 bang-phan: bảng xanh lớp học
    5 giay-am: kem nâu dịu mắt buổi tối · 6 tim-dem: tím đêm */
-:root,html[data-theme="navy"]{
+html[data-theme="navy"]{
   --nen:#060d24;--nen2:#08122e;--the:#0b1736;--the2:#0d1b3e;--vien:#1e2c52;
   --chu:#e8eefc;--chu-nhat:#dbeafe;--mo:#93a4c4;--tieu-de:#ffffff;
   --vang:#f5a623;--vang2:#fbbf24;--xanh:#5b8cff;--xanh2:#6d9bff;--navy-nut:#12245c;
@@ -16,13 +16,13 @@
   --chu-nut-chinh:#1a1205;--chu-nut-xanh:#ffffff;--logo-nen:transparent;
   --co-goc:16px;--rong:920px;color-scheme:dark;
 }
-html[data-theme="sang"]{
-  --nen:#eef2f9;--nen2:#ffffff;--the:#ffffff;--the2:#f7faff;--vien:#c3d2ea;
-  --chu:#16233f;--chu-nhat:#0b2a5b;--mo:#4b5d7d;--tieu-de:#0b2a5b;
-  --vang:#b45309;--vang2:#92400e;--xanh:#2563eb;--xanh2:#1d4ed8;--navy-nut:#e2ebfc;
-  --xanh-la:#15803d;--do:#dc2626;--bay:#991b1b;--hinh-nen:#f4f8ff;
-  --chu-nut-chinh:#ffffff;--chu-nut-xanh:#ffffff;--logo-nen:#0b1736;
-  --co-goc:16px;--rong:920px;color-scheme:light;
+:root,html[data-theme="sang"]{
+  --nen:#f2f6fc;--nen2:#ffffff;--the:#ffffff;--the2:#ffffff;--vien:#d7e2f2;
+  --chu:#14213d;--chu-nhat:#14213d;--mo:#64748b;--tieu-de:#0f1c33;
+  --vang:#d97706;--vang2:#b45309;--xanh:#2563eb;--xanh2:#1d4ed8;--navy-nut:#eaf1fe;
+  --xanh-la:#16a34a;--do:#dc2626;--bay:#991b1b;--hinh-nen:#f4f8ff;
+  --chu-nut-chinh:#ffffff;--chu-nut-xanh:#ffffff;--logo-nen:transparent;
+  --co-goc:16px;--rong:1240px;color-scheme:light;
 }
 html[data-theme="tivi"]{
   --nen:#000000;--nen2:#000000;--the:#0d0d0d;--the2:#161616;--vien:#8a8a8a;
@@ -628,32 +628,190 @@ input.o-ky-tu:focus,.o-ky-tu:focus{outline:none;border-color:var(--vang);
 .bang-ket-qua th,.bang-ket-qua td{padding:.45rem .7rem;border-bottom:1px solid var(--vien);text-align:left}
 .bang-ket-qua th{color:var(--chu2);font-weight:600;width:45%}
 .bang-ket-qua td{font-weight:800}
+
+/* ===== 30/12/2026: giao diện trắng/xanh dương kiểu Azota (mô phỏng sư phụ duyệt) =====
+   Mặc định trắng xanh dương; 5 chủ đề còn lại giữ bảng màu riêng, cùng bố cục/thẻ bo góc. */
+body{background:var(--nen)}
+.khung{max-width:1240px}
+html[data-theme="tivi"] .khung{max-width:1320px}
+.thanh-tren{top:0;gap:14px;padding:8px 22px;background:var(--the);border-bottom:1px solid var(--vien);
+  box-shadow:0 1px 8px rgba(15,40,90,.06);backdrop-filter:none;flex-wrap:nowrap}
+.thuong-hieu{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tieu-de);
+  font-weight:800;font-size:1.08rem;white-space:nowrap}
+.logo-tren{width:42px;height:42px;object-fit:contain;background:var(--logo-nen);border-radius:50%}
+.dieu-huong-tren{display:flex;align-items:center;gap:4px;margin:0 auto}
+.dieu-huong-tren>a{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border-radius:999px;
+  color:var(--mo);text-decoration:none;font-weight:600;white-space:nowrap}
+.dieu-huong-tren>a:hover{color:var(--xanh2);background:color-mix(in srgb,var(--xanh) 9%,transparent)}
+body[data-mode="trang-chu"] .dieu-huong-tren>a[data-nav="trang-chu"],
+body[data-mode="ly-thuyet"] .dieu-huong-tren>a[data-nav="ly-thuyet"],
+body[data-mode="bai-giang"] .dieu-huong-tren>a[data-nav="bai-giang"],
+body[data-mode="luyen-tap"] .dieu-huong-tren>a[data-nav="luyen-tap"],
+body[data-mode="lam-bai"] .dieu-huong-tren>a[data-nav="lam-bai"],
+body[data-mode="giao-vien"] .dieu-huong-tren>a[data-nav="giao-vien"]{
+  color:var(--xanh2);background:color-mix(in srgb,var(--xanh) 14%,transparent);font-weight:800}
+.nut-trang-chinh{background:none;box-shadow:none;color:var(--mo)}
+.menu-so>summary{padding:8px 13px;min-height:44px;border:0;background:transparent;color:var(--mo)}
+.menu-so>summary:hover{color:var(--xanh2);background:color-mix(in srgb,var(--xanh) 9%,transparent)}
+.nut-toan-man-trang{background:var(--xanh);color:var(--chu-nut-xanh);border:0;padding:10px 22px;white-space:nowrap}
+.nut-toan-man-trang:hover{filter:brightness(1.08);color:var(--chu-nut-xanh)}
+.thanh-tren .chon-mau{margin-left:0}
+.chon-mau select{min-height:44px;border-radius:999px;padding:7px 10px}
+.dau{padding:26px 0 2px;margin-bottom:0}
+.dau h1{font-size:1.65rem;letter-spacing:0}
+body[data-mode="trang-chu"] .dau{display:none}
+body[data-mode="trang-chu"] main.khung{padding-top:26px}
+.the,.cau,.the-de,.lt-chuong,.the-cau-so,.khoi-menu{background:var(--the);border-radius:18px;
+  box-shadow:0 2px 10px rgba(15,40,90,.06)}
+.cau{padding:22px 24px}
+.nut{background:var(--xanh);color:var(--chu-nut-xanh);border-radius:12px;box-shadow:none;padding:12px 28px}
+.nut:hover{filter:brightness(1.08)}
+.nut.phu{background:var(--the);color:var(--xanh2);border:1px solid var(--vien)}
+.nut.phu:hover{border-color:var(--xanh)}
+.nut.xanh{background:var(--xanh);color:var(--chu-nut-xanh)}
+.nut.do{background:var(--the);color:var(--do);border:1px solid color-mix(in srgb,var(--do) 55%,transparent)}
+.nut-nop-do{background:#dc2626!important;color:#fff!important;text-transform:uppercase;letter-spacing:.03em}
+input[type=text],input[type=password],input[type=number],select,textarea{background:var(--the);border-radius:10px}
+textarea:focus,input[type=text]:focus,input[type=password]:focus,input[type=number]:focus,select:focus{
+  border-color:var(--xanh);box-shadow:0 0 0 3px color-mix(in srgb,var(--xanh) 22%,transparent)}
+input[type=checkbox],input[type=radio]{accent-color:var(--xanh)}
+.pa{background:var(--the);border-radius:12px;padding:13px 16px}
+.pa:hover:not(:disabled){border-color:var(--xanh);transform:none}
+.pa.chon{background:color-mix(in srgb,var(--xanh) 11%,transparent);border-color:var(--xanh);
+  box-shadow:0 0 0 1px var(--xanh) inset}
+.nhan{background:color-mix(in srgb,var(--xanh) 13%,transparent);color:var(--xanh2);border:0;margin-left:0;margin-right:6px}
+.nhan.vang{background:color-mix(in srgb,var(--vang) 16%,transparent);color:var(--vang2)}
+.chip:has(input:checked){border-color:var(--xanh);background:color-mix(in srgb,var(--xanh) 12%,transparent)}
+.thanh-hien-thi input[type=range]{accent-color:var(--xanh)}
+/* Trang chính */
+.bo-cuc-chu{display:block}
+.tieu-de-muc{font-size:1.55rem;color:var(--tieu-de);margin:26px 0 14px}
+.tieu-de-muc:first-child{margin-top:0}
+.luoi-de{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.the-de{padding:24px;gap:8px}
+.the-de h3{font-size:1.22rem}
+.the-de .nut{align-self:flex-start;border-radius:10px;padding:11px 34px}
+.o-mau{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;background:var(--xanh);color:#fff;margin-bottom:8px}
+.o-mau.xanh-la{background:#16a34a}.o-mau.cam{background:#ea580c}
+.luoi-hoc-tap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.luoi-hoc-tap a{display:flex;align-items:center;gap:16px;background:var(--the);border:1px solid var(--vien);
+  border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--chu);
+  box-shadow:0 2px 10px rgba(15,40,90,.05);transition:border-color .15s ease}
+.luoi-hoc-tap a:hover{border-color:var(--xanh)}
+.luoi-hoc-tap b{color:var(--tieu-de);font-size:1.08rem}
+.luoi-hoc-tap small{display:block;color:var(--mo);margin-top:2px}
+.so-tron{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1.15rem;color:var(--xanh2);background:color-mix(in srgb,var(--xanh) 13%,transparent)}
+.mui-ten{margin-left:auto;color:var(--mo);font-size:1.6rem}
+.hang-chip-loc{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 6px}
+.hang-chip-loc a{padding:9px 17px;border:1px solid var(--vien);border-radius:999px;background:var(--the);
+  color:var(--chu);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.hang-chip-loc a:hover{border-color:var(--xanh);color:var(--xanh2)}
+/* Làm bài / ôn nhanh: câu trái, bảng phải */
+.bo-cuc-lam{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start;margin-top:14px}
+.cot-cau{min-width:0}
+.cot-cau .cau{margin-top:0}
+.cot-cau h2{margin:18px 0 10px}
+.bang-lam{position:sticky;top:78px;background:var(--the);border:1px solid var(--vien);border-radius:18px;
+  padding:22px;box-shadow:0 2px 10px rgba(15,40,90,.06);text-align:center}
+#dong-ho,#ot-dong-ho{font-size:2.35rem;font-weight:800;color:#dc2626;line-height:1.1}
+#dong-ho.canh-bao,#ot-dong-ho.canh-bao{color:var(--vang2)}
+.nhan-dong-ho{margin:2px 0 14px;color:var(--mo)}
+.bang-lam .tien-do-bar{margin:0 0 10px}
+#tien-do,#ot-tien-do{color:var(--mo);margin:0 0 8px;font-weight:600}
+.tieu-de-bang-cau{text-align:left;color:var(--tieu-de);margin:16px 0 10px}
+.bang-lam .bang-trang-thai{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:0}
+.bang-lam .o-cau{min-width:0;width:100%;height:48px;border-radius:10px;background:var(--the);color:var(--chu)}
+.bang-lam .o-cau.xong{background:var(--xanh-la);color:#fff;border-color:var(--xanh-la)}
+.bang-lam .o-cau.do{background:color-mix(in srgb,var(--vang) 78%,transparent);color:#fff;border-color:var(--vang)}
+.bang-lam .o-cau.dang-xem{background:var(--xanh);color:#fff;border-color:var(--xanh);box-shadow:none;transform:none}
+.bang-lam .o-cau.kq-dung{background:var(--xanh-la);color:#fff}
+.bang-lam .o-cau.kq-sai{background:var(--do);color:#fff}
+.bang-lam .tom-tat-trang-thai{text-align:left;margin:12px 0 0}
+.bang-lam .chon-hien-thi{margin-top:14px}
+.bang-lam .chon-hien-thi .nut{flex:1;padding:9px 6px}
+.chon-hien-thi .nut.dang-chon{background:var(--xanh);color:var(--chu-nut-xanh);border-color:var(--xanh);box-shadow:none}
+.bang-lam .nut-nop-do{width:100%;margin:16px 0 0;padding:15px}
+.bang-lam .huy-hieu-vi-pham{display:inline-block;margin-top:4px}
+.dieu-huong-cau{background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:14px 18px;margin-top:14px}
+.nut-nop-duoi{display:none}
+#man-hinh-dau{max-width:560px;margin:24px auto;padding:28px}
+#man-hinh-dau .nut{width:100%;margin:18px 0 0}
+#ot-cai-dat{max-width:680px;margin:18px auto;padding:26px}
+#ot-cai-dat .nut{width:100%;margin:18px 0 0}
+/* Giáo viên: menu trái, nội dung phải */
+.bo-cuc-gv{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.menu-gv{position:sticky;top:78px;background:var(--the);border:1px solid var(--vien);border-radius:18px;
+  padding:20px 14px;box-shadow:0 2px 10px rgba(15,40,90,.06)}
+.menu-gv h2{margin:0 8px 12px;color:var(--tieu-de)}
+.menu-gv a{display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:12px;
+  color:var(--chu);text-decoration:none;font-weight:600}
+.menu-gv a:hover{background:color-mix(in srgb,var(--xanh) 12%,transparent);color:var(--xanh2)}
+.cot-gv{min-width:0}
+.cot-gv>.the:first-child{margin-top:0}
+#gv-dang-nhap{max-width:560px;margin:24px auto;padding:28px}
+.thanh{top:74px;background:var(--the);border-radius:16px;box-shadow:0 2px 10px rgba(15,40,90,.06)}
+.thanh-hien-thi{top:74px}
+.bo-loc{background:var(--the)}
+footer{padding:28px 0}
+@media(max-width:1100px){
+  .dieu-huong-tren>a{padding:8px 9px}
+  .thuong-hieu span{display:none}
+}
+@media(max-width:900px){
+  .bo-cuc-lam{grid-template-columns:1fr}
+  .bang-lam{position:static;order:-1}
+  .bo-cuc-gv{grid-template-columns:1fr}
+  .menu-gv{position:static;display:flex;flex-wrap:wrap;gap:6px}
+  .menu-gv h2{flex:1 1 100%}
+  .luoi-hoc-tap{grid-template-columns:1fr}
+  .nut-nop-duoi{display:block;width:100%;margin:14px 0 0;padding:15px}
+}
+@media(max-width:760px){
+  .thanh-tren{flex-wrap:wrap;padding:8px 12px;gap:8px}
+  .dieu-huong-tren{order:3;flex:1 1 100%;overflow-x:auto;margin:0}
+  .thanh-tren .chon-mau{margin-left:auto;width:auto}
+  .chon-mau label{display:none}
+  .nut-toan-man-trang{padding:9px 14px}
+  .dau{padding-top:18px}
+  .cau{padding:16px}
+  .bang-lam .bang-trang-thai{grid-template-columns:repeat(5,1fr)}
+}
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head>
 <body data-mode="luyen-tap">
 <nav class="thanh-tren" aria-label="Điều hướng chính">
-<a class="nut-trang-chinh" href="../index.html?v=20261230c">🏠 Trang chính</a>
-<details class="menu-so"><summary>☰ Danh mục</summary>
+<a class="thuong-hieu" href="../index.html?v=20261230d"><img class="logo-tren logo-ttg" src="../logo-ttg.png" alt="Logo TTG"><span>Ôn thi Toán 10</span></a>
+<div class="dieu-huong-tren">
+<a class="nut-trang-chinh" data-nav="trang-chu" href="../index.html?v=20261230d">Trang chính</a>
+<a data-nav="ly-thuyet" href="../ly-thuyet.html?v=20261230d">Lý thuyết</a>
+<a data-nav="bai-giang" href="../de/bai-giang.html?v=20261230d">Bài giảng</a>
+<a data-nav="luyen-tap" href="../de/luyen-tap.html?v=20261230d">Luyện tập</a>
+<a data-nav="lam-bai" href="../de/lam-bai.html?v=20261230d">Làm bài</a>
+<a data-nav="giao-vien" href="../giao-vien.html?v=20261230d">Giáo viên</a>
+<details class="menu-so"><summary>☰</summary>
 <div class="menu-so-than">
-<a href="../index.html?v=20261230c">🏠 Trang chính</a>
-<a href="../ly-thuyet.html?v=20261230c">📐 Lý thuyết &amp; công thức</a>
-<a href="../de/bai-giang.html?v=20261230c">📖 Bài giảng</a>
-<a href="../de/luyen-tap.html?v=20261230c">✍️ Luyện tập</a>
-<a href="../de/lam-bai.html?v=20261230c">📝 Làm bài kiểm tra</a>
-<a href="../de/trinh-chieu.html?v=20261230c">🖥️ Trình chiếu</a>
-<a href="../on-tap-nhanh.html?v=20261230c">⚡ Ôn tập nhanh</a>
-<a href="../giao-vien.html?v=20261230c">👩‍🏫 Giáo viên</a>
+<a href="../index.html?v=20261230d">Trang chính</a>
+<a href="../ly-thuyet.html?v=20261230d">Lý thuyết &amp; công thức</a>
+<a href="../de/bai-giang.html?v=20261230d">Bài giảng</a>
+<a href="../de/luyen-tap.html?v=20261230d">Luyện tập</a>
+<a href="../de/lam-bai.html?v=20261230d">Làm bài kiểm tra</a>
+<a href="../de/trinh-chieu.html?v=20261230d">Trình chiếu</a>
+<a href="../on-tap-nhanh.html?v=20261230d">Ôn tập nhanh</a>
+<a href="../giao-vien.html?v=20261230d">Giáo viên</a>
 </div></details>
-<button class="nut-toan-man-trang" id="nut-toan-man-trang" type="button" title="Mở toàn màn hình">⛶ Toàn màn hình</button>
-<div class="chon-mau"><label for="chon-chu-de-mau">🎨 Màu giao diện</label><select id="chon-chu-de-mau" aria-label="Chọn màu giao diện"><option value="navy">🌌 Navy vàng-cam</option><option value="sang">☀️ Sáng trắng-xanh</option><option value="tivi">📺 Trình chiếu TIVI</option><option value="bang-phan">🟩 Bảng phấn</option><option value="giay-am">📜 Giấy ấm</option><option value="tim-dem">🟪 Tím đêm</option></select></div>
+</div>
+<button class="nut-toan-man-trang" id="nut-toan-man-trang" type="button" title="Mở toàn màn hình">Toàn màn hình</button>
+<div class="chon-mau"><label for="chon-chu-de-mau">Màu</label><select id="chon-chu-de-mau" aria-label="Chọn màu giao diện"><option value="sang">Trắng xanh dương</option><option value="navy">Navy vàng-cam</option><option value="tivi">Trình chiếu TIVI</option><option value="bang-phan">Bảng phấn</option><option value="giay-am">Giấy ấm</option><option value="tim-dem">Tím đêm</option></select></div>
 </nav>
-<header class="dau"><div class="khung"><div class="dau-hang"><img class="logo-ttg" src="../logo-ttg.png" alt="Logo TTG"><div><h1>Luyện tập</h1><p>Làm từng câu, kiểm tra ngay</p></div></div><div class="gach"></div></div></header>
+<header class="dau"><div class="khung"><h1>Luyện tập</h1></div></header>
 <main class="khung">
 <div id="bo-loc"></div>
 <div id="thanh-hien-thi"></div>
 <div id="vung-noi-dung"><div id="danh-sach"></div></div>
 </main>
-<footer><img class="logo-chan" src="../logo-ttg.png" alt="Logo TTG"><a href="../index.html?v=20261230c">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
-<script src="../ngan-hang.js?v=20261230c"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
+<footer><img class="logo-chan" src="../logo-ttg.png" alt="Logo TTG"><a href="../index.html?v=20261230d">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
+<script src="../ngan-hang.js?v=20261230d"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
 function xao(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chon(a,n){return xao(a).slice(0,n);}
 var TEN_CHUONG={1:'Chương I · Mệnh đề và tập hợp',2:'Chương II · Bất phương trình hai ẩn',3:'Chương III · Hệ thức lượng',4:'Chương IV · Vectơ',5:'Chương V · Số đặc trưng'};
@@ -689,7 +847,7 @@ function chuanHoaDe(c){
 }
 function moTaDe(c){
   c=chuanHoaDe(c);var phan=[];
-  if(c.soMC)phan.push(c.soMC+' trắc nghiệm ('+fmtDiem(c.diemMC)+' điểm'+(c.chiaChuong?', mỗi chương 2 câu':'')+')');
+  if(c.soMC)phan.push(c.soMC+' trắc nghiệm ('+fmtDiem(c.diemMC)+' điểm)');
   if(c.soTF)phan.push(c.soTF+' đúng/sai ('+fmtDiem(c.diemTF)+' điểm)');
   if(c.soSA)phan.push(c.soSA+' trả lời ngắn ('+fmtDiem(c.diemSA)+' điểm)');
   if(c.soTL)phan.push(c.soTL+' tự luận ('+fmtDiem(c.diemTL)+' điểm)');
@@ -1195,7 +1353,7 @@ function chuKetQuaDiem(diem,tong){
 /* Chủ đề màu giao diện: nhớ lựa chọn, áp dụng ngay, đồng bộ mọi trang */
 var CAC_CHU_DE_MAU=['navy','sang','tivi','bang-phan','giay-am','tim-dem'];
 function apDungMau(mau){
-  if(CAC_CHU_DE_MAU.indexOf(mau)<0)mau='navy';
+  if(CAC_CHU_DE_MAU.indexOf(mau)<0)mau='sang';
   document.documentElement.dataset.theme=mau;
   try{localStorage.setItem('chu-de-mau',mau);}catch(e){}
   var sel=document.getElementById('chon-chu-de-mau');
@@ -1203,8 +1361,8 @@ function apDungMau(mau){
   return mau;
 }
 (function(){
-  var mau='navy';
-  try{mau=localStorage.getItem('chu-de-mau')||'navy';}catch(e){}
+  var mau='sang';
+  try{mau=localStorage.getItem('chu-de-mau')||'sang';}catch(e){}
   apDungMau(mau);
   var sel=document.getElementById('chon-chu-de-mau');
   if(sel)sel.addEventListener('change',function(){apDungMau(sel.value);});
@@ -1605,8 +1763,8 @@ function locCau(loai, chuong) {
 /* ---- Ôn tập nhanh ---- */
 var otDe = [], otTra = [], otHen = null, otGiay = 0, otDang = false, otCoGio = false, otBatDauLuc = 0;
 /* Hiển thị từng câu/toàn bộ dùng chung lựa chọn với trang Làm bài */
-var otHienThi = 'toan-bo';
-try { if (localStorage.getItem('hien-thi-lam-bai') === 'tung-cau') otHienThi = 'tung-cau'; } catch (e) {}
+var otHienThi = 'tung-cau';
+try { if (localStorage.getItem('hien-thi-lam-bai') === 'toan-bo') otHienThi = 'toan-bo'; } catch (e) {}
 var otCauHienTai = 0, otKqCau = null;
 function otCapNhatSo() {
   var n = locCau($('ot-loai').value, $('ot-chuong').value).length;
