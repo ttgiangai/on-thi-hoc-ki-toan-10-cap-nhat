@@ -800,24 +800,24 @@ footer{padding:28px 0}
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head>
 <body data-mode="ly-thuyet">
 <nav class="thanh-tren" aria-label="Điều hướng chính">
-<a class="thuong-hieu" href="index.html?v=20261231a"><img class="logo-tren logo-ttg" src="logo-ttg.png" alt="Logo TTG"><span>Ôn thi Toán 10</span></a>
+<a class="thuong-hieu" href="index.html?v=20261231b"><img class="logo-tren logo-ttg" src="logo-ttg.png" alt="Logo TTG"><span>Ôn thi Toán 10</span></a>
 <div class="dieu-huong-tren">
-<a class="nut-trang-chinh" data-nav="trang-chu" href="index.html?v=20261231a">Trang chính</a>
-<a data-nav="ly-thuyet" href="ly-thuyet.html?v=20261231a">Lý thuyết</a>
-<a data-nav="bai-giang" href="de/bai-giang.html?v=20261231a">Bài giảng</a>
-<a data-nav="luyen-tap" href="de/luyen-tap.html?v=20261231a">Luyện tập</a>
-<a data-nav="lam-bai" href="de/lam-bai.html?v=20261231a">Làm bài</a>
-<a data-nav="giao-vien" href="giao-vien.html?v=20261231a">Giáo viên</a>
+<a class="nut-trang-chinh" data-nav="trang-chu" href="index.html?v=20261231b">Trang chính</a>
+<a data-nav="ly-thuyet" href="ly-thuyet.html?v=20261231b">Lý thuyết</a>
+<a data-nav="bai-giang" href="de/bai-giang.html?v=20261231b">Bài giảng</a>
+<a data-nav="luyen-tap" href="de/luyen-tap.html?v=20261231b">Luyện tập</a>
+<a data-nav="lam-bai" href="de/lam-bai.html?v=20261231b">Làm bài</a>
+<a data-nav="giao-vien" href="giao-vien.html?v=20261231b">Giáo viên</a>
 <details class="menu-so"><summary>☰</summary>
 <div class="menu-so-than">
-<a href="index.html?v=20261231a">Trang chính</a>
-<a href="ly-thuyet.html?v=20261231a">Lý thuyết &amp; công thức</a>
-<a href="de/bai-giang.html?v=20261231a">Bài giảng</a>
-<a href="de/luyen-tap.html?v=20261231a">Luyện tập</a>
-<a href="de/lam-bai.html?v=20261231a">Làm bài kiểm tra</a>
-<a href="de/trinh-chieu.html?v=20261231a">Trình chiếu</a>
-<a href="on-tap-nhanh.html?v=20261231a">Ôn tập nhanh</a>
-<a href="giao-vien.html?v=20261231a">Giáo viên</a>
+<a href="index.html?v=20261231b">Trang chính</a>
+<a href="ly-thuyet.html?v=20261231b">Lý thuyết &amp; công thức</a>
+<a href="de/bai-giang.html?v=20261231b">Bài giảng</a>
+<a href="de/luyen-tap.html?v=20261231b">Luyện tập</a>
+<a href="de/lam-bai.html?v=20261231b">Làm bài kiểm tra</a>
+<a href="de/trinh-chieu.html?v=20261231b">Trình chiếu</a>
+<a href="on-tap-nhanh.html?v=20261231b">Ôn tập nhanh</a>
+<a href="giao-vien.html?v=20261231b">Giáo viên</a>
 </div></details>
 </div>
 <button class="nut-toan-man-trang" id="nut-toan-man-trang" type="button" title="Mở toàn màn hình">Toàn màn hình</button>
@@ -829,7 +829,7 @@ footer{padding:28px 0}
 <div id="thanh-hien-thi"></div>
 <div id="vung-ly-thuyet"><div id="ly-thuyet-danh-sach"></div></div>
 </main>
-<footer><img class="logo-chan" src="logo-ttg.png" alt="Logo TTG"><a href="index.html?v=20261231a">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
+<footer><img class="logo-chan" src="logo-ttg.png" alt="Logo TTG"><a href="index.html?v=20261231b">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
 <script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
 function xao(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chon(a,n){return xao(a).slice(0,n);}
@@ -861,7 +861,17 @@ function chuanHoaDe(c){
     cheDo:['goc','dao','ngau-nhien','tu-chon'].indexOf(c.cheDo)>=0?c.cheDo:'tu-chon',
     luot:Math.round(so(c.luot,0,0,99)),
     hienDiem:c.hienDiem!==false&&c.hienDiem!=='0',
-    lop:String(c.lop||'').slice(0,40)
+    lop:String(c.lop||'').slice(0,40),
+    /* Phòng thi + khoảng thời gian: trống/0 = không giới hạn */
+    phongThi:!!c.phongThi,
+    matKhauDe:String(c.matKhauDe||'').slice(0,80),
+    matKhauDeBam:String(c.matKhauDeBam||'').slice(0,40),
+    saiToiDa:Math.round(so(c.saiToiDa,0,0,99)),
+    gioMo:String(c.gioMo||'').slice(0,30),gioDong:String(c.gioDong||'').slice(0,30),
+    dsThi:Array.isArray(c.dsThi)?c.dsThi.slice(0,500).map(function(x){return{
+      ten:String((x&&x.ten)||'').slice(0,80),lop:String((x&&x.lop)||'').slice(0,40),
+      ma:String((x&&x.ma)||'').slice(0,40)};}):[],
+    dsThiBam:Array.isArray(c.dsThiBam)?c.dsThiBam.slice(0,500).map(String):[]
   };
 }
 function moTaDe(c){
@@ -913,8 +923,19 @@ function lamLaiDe(de){
   return de.map(function(x){return {q:x.q,paThuTu:x.paThuTu.slice(),yThuTu:x.yThuTu.slice(),diem:x.diem};});
 }
 /* Mã hóa cấu hình đề vào link chia sẻ (base64url, an toàn tiếng Việt) */
+function bamChuoi(s){var h1=5381,h2=52711;s=String(s);for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h1=((h1<<5)+h1+c)>>>0;h2=((h2<<5)-h2+c)>>>0;}return 'h'+h1.toString(36)+'-'+h2.toString(36);}
+function chuanTenThi(s){return String(s||'').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();}
+function bamNguoiThi(ten,ma){return bamChuoi(chuanTenThi(ten)+'|'+String(ma||'').trim().toUpperCase());}
+function maChoLamLai(cfg,ma){return bamChuoi('lam-lai|'+cfg.id+'|'+String(ma||'').trim().toUpperCase()+'|'+(cfg.matKhauDeBam||bamChuoi(cfg.matKhauDe||''))).slice(1,9).toUpperCase();}
 function maHoaDe(cfg){
-  var s=JSON.stringify(chuanHoaDe(cfg));
+  cfg=chuanHoaDe(cfg);
+  /* Link gửi học sinh chỉ mang mã băm danh sách + mật khẩu đề, không mang tên/mã/mật khẩu rõ */
+  if(cfg.phongThi){
+    cfg.dsThiBam=cfg.dsThi.length?cfg.dsThi.map(function(x){return bamNguoiThi(x.ten,x.ma);}):cfg.dsThiBam;
+    if(cfg.matKhauDe)cfg.matKhauDeBam=bamChuoi(cfg.matKhauDe);
+  }
+  cfg.dsThi=[];cfg.matKhauDe='';
+  var s=JSON.stringify(cfg);
   return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 function giaiMaDe(s){
@@ -2173,7 +2194,7 @@ function veLyThuyet(st){
         m.viDu.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
       html+='<h4>5. ⚠️ Bẫy thường gặp</h4><ul class="bay">'+
         m.bay.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
-      html+='<p><a href="de/bai-giang.html?v=20261231a">Luyện câu hỏi Bài '+m.bai+' trong Bài giảng →</a></p>';
+      html+='<p><a href="de/bai-giang.html?v=20261231b">Luyện câu hỏi Bài '+m.bai+' trong Bài giảng →</a></p>';
       thanBai.innerHTML=html;
       dauBai.onclick=function(){
         var mo=dauBai.getAttribute('aria-expanded')!=='true';

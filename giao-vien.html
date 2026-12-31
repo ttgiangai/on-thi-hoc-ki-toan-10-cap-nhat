@@ -800,24 +800,24 @@ footer{padding:28px 0}
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head>
 <body data-mode="giao-vien">
 <nav class="thanh-tren" aria-label="Điều hướng chính">
-<a class="thuong-hieu" href="index.html?v=20261231a"><img class="logo-tren logo-ttg" src="logo-ttg.png" alt="Logo TTG"><span>Ôn thi Toán 10</span></a>
+<a class="thuong-hieu" href="index.html?v=20261231b"><img class="logo-tren logo-ttg" src="logo-ttg.png" alt="Logo TTG"><span>Ôn thi Toán 10</span></a>
 <div class="dieu-huong-tren">
-<a class="nut-trang-chinh" data-nav="trang-chu" href="index.html?v=20261231a">Trang chính</a>
-<a data-nav="ly-thuyet" href="ly-thuyet.html?v=20261231a">Lý thuyết</a>
-<a data-nav="bai-giang" href="de/bai-giang.html?v=20261231a">Bài giảng</a>
-<a data-nav="luyen-tap" href="de/luyen-tap.html?v=20261231a">Luyện tập</a>
-<a data-nav="lam-bai" href="de/lam-bai.html?v=20261231a">Làm bài</a>
-<a data-nav="giao-vien" href="giao-vien.html?v=20261231a">Giáo viên</a>
+<a class="nut-trang-chinh" data-nav="trang-chu" href="index.html?v=20261231b">Trang chính</a>
+<a data-nav="ly-thuyet" href="ly-thuyet.html?v=20261231b">Lý thuyết</a>
+<a data-nav="bai-giang" href="de/bai-giang.html?v=20261231b">Bài giảng</a>
+<a data-nav="luyen-tap" href="de/luyen-tap.html?v=20261231b">Luyện tập</a>
+<a data-nav="lam-bai" href="de/lam-bai.html?v=20261231b">Làm bài</a>
+<a data-nav="giao-vien" href="giao-vien.html?v=20261231b">Giáo viên</a>
 <details class="menu-so"><summary>☰</summary>
 <div class="menu-so-than">
-<a href="index.html?v=20261231a">Trang chính</a>
-<a href="ly-thuyet.html?v=20261231a">Lý thuyết &amp; công thức</a>
-<a href="de/bai-giang.html?v=20261231a">Bài giảng</a>
-<a href="de/luyen-tap.html?v=20261231a">Luyện tập</a>
-<a href="de/lam-bai.html?v=20261231a">Làm bài kiểm tra</a>
-<a href="de/trinh-chieu.html?v=20261231a">Trình chiếu</a>
-<a href="on-tap-nhanh.html?v=20261231a">Ôn tập nhanh</a>
-<a href="giao-vien.html?v=20261231a">Giáo viên</a>
+<a href="index.html?v=20261231b">Trang chính</a>
+<a href="ly-thuyet.html?v=20261231b">Lý thuyết &amp; công thức</a>
+<a href="de/bai-giang.html?v=20261231b">Bài giảng</a>
+<a href="de/luyen-tap.html?v=20261231b">Luyện tập</a>
+<a href="de/lam-bai.html?v=20261231b">Làm bài kiểm tra</a>
+<a href="de/trinh-chieu.html?v=20261231b">Trình chiếu</a>
+<a href="on-tap-nhanh.html?v=20261231b">Ôn tập nhanh</a>
+<a href="giao-vien.html?v=20261231b">Giáo viên</a>
 </div></details>
 </div>
 <button class="nut-toan-man-trang" id="nut-toan-man-trang" type="button" title="Mở toàn màn hình">Toàn màn hình</button>
@@ -842,6 +842,9 @@ footer{padding:28px 0}
 <a href="#gv-de-da-tao">Đề đã tạo</a>
 <a href="#gv-bo-sung">Bổ sung câu hỏi</a>
 <a href="#gv-thong-tin">Thông tin ngân hàng</a>
+<a href="#gv-ket-qua-quan-ly">Kết quả</a>
+<a href="#gv-ra-soat">Rà soát &amp; sao lưu</a>
+<a href="#gv-huong-dan">Hướng dẫn</a>
 <a href="#gv-doi-mk">Đổi mật khẩu</a>
 </aside>
 <div class="cot-gv">
@@ -959,6 +962,28 @@ footer{padding:28px 0}
 <div><label>Điểm sau khi nộp</label>
 <select id="gv-diem"><option value="0" selected>Ẩn điểm (chỉ báo đã nộp)</option><option value="1">Hiện điểm ngay</option></select></div>
 </div>
+<h3>Khoảng thời gian &amp; phòng thi</h3>
+<p class="ghi-chu">Để trống giờ mở/đóng, số lượt hoặc số lần nhập sai = không giới hạn.</p>
+<div class="hang-2">
+<div><label>Giờ mở đề</label><input type="datetime-local" id="gv-gio-mo"></div>
+<div><label>Giờ đóng đề</label><input type="datetime-local" id="gv-gio-dong"></div>
+</div>
+<label class="thuong"><input type="checkbox" id="gv-phong-thi"> Bật phòng thi (đúng họ tên + mã dự thi + mật khẩu đề mới bắt đầu)</label>
+<div class="hang-2">
+<div><label>Mật khẩu đề (chung cả lớp)</label><input type="text" id="gv-mat-khau-de" placeholder="Giáo viên cung cấp khi thi"></div>
+<div><label>Số lần nhập sai tối đa (0 = không giới hạn)</label><input type="number" id="gv-sai-toi-da" value="0" min="0" max="99"></div>
+</div>
+<label>Danh sách người thi — mỗi dòng: Họ và tên | Lớp | Mã dự thi (mã để trống sẽ tự sinh)</label>
+<textarea id="gv-ds-thi" rows="6" placeholder="Nguyễn Văn An | 10A1 | HS001"></textarea>
+<label>Nạp danh sách Excel/CSV theo mẫu</label>
+<input class="o-chon-file" type="file" id="gv-file-ds-thi" accept=".csv,.xlsx,.xls,.txt">
+<div class="hang-nut-bo-sung">
+<button class="nut phu nho" id="gv-doc-ds-thi" type="button">Đọc file danh sách</button>
+<button class="nut phu nho" id="gv-sinh-ma" type="button">Tự sinh mã còn trống</button>
+<a class="nut phu nho nut-tai-mau" href="mau/mau-danh-sach-du-thi.csv" download>⬇ Mẫu CSV</a>
+<a class="nut phu nho nut-tai-mau" href="mau/mau-danh-sach-du-thi.xlsx" download>⬇ Mẫu Excel</a>
+</div>
+<p id="gv-ds-thi-thong-bao" hidden style="font-weight:600"></p>
 <button class="nut" id="gv-luu" type="button">Tạo đề kiểm tra</button>
 <button class="nut phu" id="gv-tao-moi" type="button">Tạo mới (xóa biểu mẫu)</button>
 <p id="gv-thong-bao" hidden style="font-weight:600;color:var(--vang2)"></p>
@@ -973,6 +998,39 @@ footer{padding:28px 0}
 </div>
 <h2 id="gv-de-da-tao">Đề đã tạo</h2>
 <div class="luoi-de" id="gv-danh-sach"></div>
+<div class="the" id="gv-ket-qua-quan-ly">
+<h2>📊 Quản lý kết quả</h2>
+<p class="ghi-chu">Tải file CSV từ Google Sheets (tab KetQua → Tệp → Tải xuống → CSV) rồi nạp vào đây để lọc/thống kê. Trang tĩnh không tự đọc Sheets riêng tư.</p>
+<input class="o-chon-file" type="file" id="gv-file-ket-qua" accept=".csv,.txt">
+<button class="nut phu" id="gv-doc-ket-qua" type="button">Nạp kết quả</button>
+<div class="hang-3">
+<div><label>Lọc lớp</label><input type="text" id="gv-loc-lop" placeholder="Tất cả"></div>
+<div><label>Lọc đề</label><input type="text" id="gv-loc-de" placeholder="Tất cả"></div>
+<div><label>Lọc ngày (yyyy-mm-dd)</label><input type="text" id="gv-loc-ngay" placeholder="Tất cả"></div>
+</div>
+<button class="nut phu nho" id="gv-ap-loc" type="button">Áp dụng lọc</button>
+<button class="nut phu nho" id="gv-xuat-ket-qua" type="button">Xuất CSV (mở bằng Excel)</button>
+<div id="gv-thong-ke-ket-qua"></div>
+<div id="gv-bang-ket-qua" class="bang-cuon"></div>
+</div>
+<div class="the" id="gv-ra-soat">
+<h2>🧹 Rà soát ngân hàng &amp; sao lưu</h2>
+<button class="nut phu" id="gv-ra-soat-ngan-hang" type="button">Rà soát ngân hàng</button>
+<button class="nut phu" id="gv-xuat-sao-luu-tong" type="button">Xuất sao lưu toàn bộ</button>
+<label>Nhập sao lưu toàn bộ</label>
+<input class="o-chon-file" type="file" id="gv-nhap-sao-luu-tong" accept=".json,application/json">
+<div id="gv-ket-qua-ra-soat"></div>
+</div>
+<div class="the" id="gv-huong-dan">
+<h2>📘 Hướng dẫn giáo viên</h2>
+<ol>
+<li>Tạo đề, đặt giờ mở/đóng và thời lượng; để trống = không giới hạn.</li>
+<li>Muốn kiểm soát người thi: bật phòng thi, nạp danh sách theo mẫu, đặt mật khẩu đề và chỉ cung cấp khi thi.</li>
+<li>Gửi link/QR đề cho học sinh; không gửi trang Bài giảng/Luyện tập khi kiểm tra lấy điểm.</li>
+<li>Điểm về Google Sheets; tải CSV tab KetQua nạp vào mục Quản lý kết quả để lọc, thống kê, xuất Excel.</li>
+<li>Xuất sao lưu toàn bộ định kỳ; dữ liệu đề/danh sách lưu trên thiết bị giáo viên.</li>
+</ol>
+</div>
 <div class="the" id="gv-doi-mk">
 <h2>Đổi mật khẩu</h2>
 <label>Mật khẩu hiện tại</label><input type="password" id="gv-mk-cu" autocomplete="current-password">
@@ -985,8 +1043,8 @@ footer{padding:28px 0}
 </div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 </main>
-<footer><img class="logo-chan" src="logo-ttg.png" alt="Logo TTG"><a href="index.html?v=20261231a">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
-<script src="ngan-hang-de.js?v=20261231a"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
+<footer><img class="logo-chan" src="logo-ttg.png" alt="Logo TTG"><a href="index.html?v=20261231b">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
+<script src="ngan-hang-de.js?v=20261231b"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
 function xao(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chon(a,n){return xao(a).slice(0,n);}
 var TEN_CHUONG={1:'Chương I · Mệnh đề và tập hợp',2:'Chương II · Bất phương trình hai ẩn',3:'Chương III · Hệ thức lượng',4:'Chương IV · Vectơ',5:'Chương V · Số đặc trưng'};
@@ -1017,7 +1075,17 @@ function chuanHoaDe(c){
     cheDo:['goc','dao','ngau-nhien','tu-chon'].indexOf(c.cheDo)>=0?c.cheDo:'tu-chon',
     luot:Math.round(so(c.luot,0,0,99)),
     hienDiem:c.hienDiem!==false&&c.hienDiem!=='0',
-    lop:String(c.lop||'').slice(0,40)
+    lop:String(c.lop||'').slice(0,40),
+    /* Phòng thi + khoảng thời gian: trống/0 = không giới hạn */
+    phongThi:!!c.phongThi,
+    matKhauDe:String(c.matKhauDe||'').slice(0,80),
+    matKhauDeBam:String(c.matKhauDeBam||'').slice(0,40),
+    saiToiDa:Math.round(so(c.saiToiDa,0,0,99)),
+    gioMo:String(c.gioMo||'').slice(0,30),gioDong:String(c.gioDong||'').slice(0,30),
+    dsThi:Array.isArray(c.dsThi)?c.dsThi.slice(0,500).map(function(x){return{
+      ten:String((x&&x.ten)||'').slice(0,80),lop:String((x&&x.lop)||'').slice(0,40),
+      ma:String((x&&x.ma)||'').slice(0,40)};}):[],
+    dsThiBam:Array.isArray(c.dsThiBam)?c.dsThiBam.slice(0,500).map(String):[]
   };
 }
 function moTaDe(c){
@@ -1069,8 +1137,19 @@ function lamLaiDe(de){
   return de.map(function(x){return {q:x.q,paThuTu:x.paThuTu.slice(),yThuTu:x.yThuTu.slice(),diem:x.diem};});
 }
 /* Mã hóa cấu hình đề vào link chia sẻ (base64url, an toàn tiếng Việt) */
+function bamChuoi(s){var h1=5381,h2=52711;s=String(s);for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h1=((h1<<5)+h1+c)>>>0;h2=((h2<<5)-h2+c)>>>0;}return 'h'+h1.toString(36)+'-'+h2.toString(36);}
+function chuanTenThi(s){return String(s||'').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();}
+function bamNguoiThi(ten,ma){return bamChuoi(chuanTenThi(ten)+'|'+String(ma||'').trim().toUpperCase());}
+function maChoLamLai(cfg,ma){return bamChuoi('lam-lai|'+cfg.id+'|'+String(ma||'').trim().toUpperCase()+'|'+(cfg.matKhauDeBam||bamChuoi(cfg.matKhauDe||''))).slice(1,9).toUpperCase();}
 function maHoaDe(cfg){
-  var s=JSON.stringify(chuanHoaDe(cfg));
+  cfg=chuanHoaDe(cfg);
+  /* Link gửi học sinh chỉ mang mã băm danh sách + mật khẩu đề, không mang tên/mã/mật khẩu rõ */
+  if(cfg.phongThi){
+    cfg.dsThiBam=cfg.dsThi.length?cfg.dsThi.map(function(x){return bamNguoiThi(x.ten,x.ma);}):cfg.dsThiBam;
+    if(cfg.matKhauDe)cfg.matKhauDeBam=bamChuoi(cfg.matKhauDe);
+  }
+  cfg.dsThi=[];cfg.matKhauDe='';
+  var s=JSON.stringify(cfg);
   return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 function giaiMaDe(s){
@@ -1706,7 +1785,13 @@ function docForm() {
     diemMC: $('gv-diem-mc').value, diemTF: $('gv-diem-tf').value, diemSA: ($('gv-diem-sa')||{}).value || 0, diemTL: $('gv-diem-tl').value,
     thoiGian: $('gv-thoi-gian').value, loai: $('gv-loai').value,
     cheDo: $('gv-che-do').value, luot: $('gv-luot').value,
-    hienDiem: $('gv-diem').value === '1', lop: $('gv-lop').value.trim()
+    hienDiem: $('gv-diem').value === '1', lop: $('gv-lop').value.trim(),
+    phongThi: $('gv-phong-thi') ? $('gv-phong-thi').checked : false,
+    matKhauDe: $('gv-mat-khau-de') ? $('gv-mat-khau-de').value.trim() : '',
+    saiToiDa: $('gv-sai-toi-da') ? $('gv-sai-toi-da').value : 0,
+    gioMo: $('gv-gio-mo') ? $('gv-gio-mo').value : '',
+    gioDong: $('gv-gio-dong') ? $('gv-gio-dong').value : '',
+    dsThi: docDsThiTuO()
   });
 }
 function dienForm(c) {
@@ -1720,6 +1805,12 @@ function dienForm(c) {
   $('gv-thoi-gian').value = c.thoiGian; $('gv-loai').value = c.loai;
   $('gv-che-do').value = c.cheDo; $('gv-luot').value = String(c.luot);
   $('gv-diem').value = c.hienDiem ? '1' : '0';
+  if ($('gv-phong-thi')) $('gv-phong-thi').checked = !!c.phongThi;
+  if ($('gv-mat-khau-de')) $('gv-mat-khau-de').value = c.matKhauDe || '';
+  if ($('gv-sai-toi-da')) $('gv-sai-toi-da').value = c.saiToiDa || 0;
+  if ($('gv-gio-mo')) $('gv-gio-mo').value = c.gioMo || '';
+  if ($('gv-gio-dong')) $('gv-gio-dong').value = c.gioDong || '';
+  if ($('gv-ds-thi')) $('gv-ds-thi').value = (c.dsThi || []).map(function(x){return x.ten+' | '+x.lop+' | '+x.ma;}).join('\n');
   $('gv-luu').textContent = 'Lưu thay đổi đề';
   capNhatSoSan(); capNhatTongDiem();
   window.scrollTo(0, 0);
@@ -1731,7 +1822,13 @@ function lamMoiForm() {
   $('gv-so-mc').value = 10; $('gv-so-tf').value = 2; if ($('gv-so-sa')) $('gv-so-sa').value = 0; $('gv-so-tl').value = 1;
   $('gv-diem-mc').value = 5; $('gv-diem-tf').value = 4; if ($('gv-diem-sa')) $('gv-diem-sa').value = 0; $('gv-diem-tl').value = 1;
   $('gv-thoi-gian').value = 30; $('gv-loai').value = 'kiem-tra';
-  $('gv-che-do').value = 'dao'; $('gv-luot').value = '1'; $('gv-diem').value = '0';
+  $('gv-che-do').value = 'dao'; $('gv-luot').value = '0'; $('gv-diem').value = '0';
+  if ($('gv-phong-thi')) $('gv-phong-thi').checked = false;
+  if ($('gv-mat-khau-de')) $('gv-mat-khau-de').value = '';
+  if ($('gv-sai-toi-da')) $('gv-sai-toi-da').value = 0;
+  if ($('gv-gio-mo')) $('gv-gio-mo').value = '';
+  if ($('gv-gio-dong')) $('gv-gio-dong').value = '';
+  if ($('gv-ds-thi')) $('gv-ds-thi').value = '';
   $('gv-luu').textContent = 'Tạo đề kiểm tra';
   capNhatSoSan(); capNhatTongDiem();
 }
@@ -1766,6 +1863,10 @@ function veDanhSachDe() {
     }
     nut('Lấy link / QR', 'xanh', function () { hienLink(c); });
     nut('Sửa', 'phu', function () { dienForm(c); });
+    if (c.phongThi) nut('Cho làm lại', 'phu', function () {
+      var ma = prompt('Nhập mã dự thi của học sinh được xác nhận làm lại:');
+      if (ma) alert('Mã cho làm lại: ' + maChoLamLai(c, ma) + '\nCung cấp mã này cho học sinh nhập ở màn hình bắt đầu.');
+    });
     nut('Xóa đề', 'do', function () {
       if (!confirm('Xóa đề "' + c.ten + '"?')) return;
       luuDeGiaoVien(layDeGiaoVien().filter(function (x) { return x.id !== c.id; }));
@@ -1823,6 +1924,8 @@ document.addEventListener('DOMContentLoaded', function () {
   capNhatTongDiem();
   $('gv-luu').onclick = function () {
     var c = docForm();
+    if (c.phongThi && (!c.dsThi.length || !c.matKhauDe)) { alert('Phòng thi cần danh sách người thi và mật khẩu đề.'); return; }
+    if (c.gioMo && c.gioDong && c.gioDong <= c.gioMo) { alert('Giờ đóng phải sau giờ mở.'); return; }
     if (c.soMC + c.soTF + (c.soSA||0) + c.soTL === 0) { alert('Đề cần ít nhất 1 câu hỏi.'); return; }
     var dem = demSan(c.chuong), thieu = [];
     if (c.soMC > dem.mc) thieu.push('trắc nghiệm (chỉ có ' + dem.mc + ')');
@@ -2568,4 +2671,120 @@ if (document.readyState === 'loading') {
 } else {
   khoiTaoBoSungBS();
 }
+
+/* ===== Phòng thi: danh sách, kết quả, rà soát, sao lưu ===== */
+function docDsThiTuO(){var el=$('gv-ds-thi');if(!el)return[];
+ return el.value.split(/\n/).map(function(d){var p=d.split('|').map(function(x){return x.trim();});
+  return p[0]?{ten:p[0],lop:p[1]||'',ma:p[2]||''}:null;}).filter(Boolean);}
+function ghiDsThiVaoO(ds){$('gv-ds-thi').value=ds.map(function(x){return x.ten+' | '+x.lop+' | '+x.ma;}).join('\n');
+ var tb=$('gv-ds-thi-thong-bao');tb.hidden=false;tb.textContent='Đã nạp '+ds.length+' người thi.';}
+function sinhMaConTrong(){var ds=docDsThiTuO(),da={};ds.forEach(function(x){if(x.ma)da[x.ma.toUpperCase()]=1;});
+ var n=1;ds.forEach(function(x){if(!x.ma){while(da['HS'+String(n).padStart(3,'0')])n++;x.ma='HS'+String(n).padStart(3,'0');da[x.ma]=1;}});
+ ghiDsThiVaoO(ds);}
+function tachCSV(text){var rows=[],row=[],cur='',q=false;text=String(text).replace(/^\uFEFF/,'');
+ for(var i=0;i<text.length;i++){var c=text[i];
+  if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+  else if(c==='"')q=true;else if(c===','||c===';'){row.push(cur);cur='';}
+  else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur='';}
+  else if(c!=='\r')cur+=c;}
+ if(cur||row.length){row.push(cur);rows.push(row);}return rows;}
+function dsThiTuBang(rows){var start=0;
+ if(rows.length&&/họ|ten|tên/i.test(rows[0].join(' ')))start=1;
+ return rows.slice(start).filter(function(r){return r[0]&&r[0].trim();})
+  .map(function(r){return{ten:String(r[0]).trim(),lop:String(r[1]||'').trim(),ma:String(r[2]||'').trim()};});}
+function docXlsx(buf){ /* xlsx = zip chứa xl/sharedStrings.xml + xl/worksheets/sheet1.xml */
+ return giaiNenZipBS(buf).then(function(files){
+  var dec=function(b){return b?new TextDecoder().decode(b):'';};
+  var ss=[];var sxml=dec(files['xl/sharedStrings.xml']);
+  if(sxml){var doc=new DOMParser().parseFromString(sxml,'text/xml');
+   Array.prototype.forEach.call(doc.getElementsByTagName('si'),function(si){
+    ss.push(Array.prototype.map.call(si.getElementsByTagName('t'),function(t){return t.textContent;}).join(''));});}
+  var sheet=Object.keys(files).filter(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);}).sort()[0];
+  var doc2=new DOMParser().parseFromString(dec(files[sheet]),'text/xml');var rows=[];
+  Array.prototype.forEach.call(doc2.getElementsByTagName('row'),function(r){var row=[];
+   Array.prototype.forEach.call(r.getElementsByTagName('c'),function(c){
+    var ref=c.getAttribute('r')||'';var col=ref.replace(/\d+/g,'');var idx=0;
+    for(var i=0;i<col.length;i++)idx=idx*26+(col.charCodeAt(i)-64);idx--;
+    var v=c.getElementsByTagName('v')[0];var is=c.getElementsByTagName('is')[0];
+    row[idx]=c.getAttribute('t')==='s'?(ss[+(v?v.textContent:0)]||''):
+      is?Array.prototype.map.call(is.getElementsByTagName('t'),function(t){return t.textContent;}).join(''):(v?v.textContent:'');});
+   rows.push(row);});
+  return rows;});}
+function giaiNenZipBS(buf){var dv=new DataView(buf),u8=new Uint8Array(buf),files={},jobs=[];
+ /* tìm End of Central Directory */
+ var eocd=-1;for(var i=buf.byteLength-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+ if(eocd<0)return Promise.reject(new Error('File không phải xlsx'));
+ var count=dv.getUint16(eocd+10,true),off=dv.getUint32(eocd+16,true);
+ for(var n=0;n<count;n++){var nameLen=dv.getUint16(off+28,true),extra=dv.getUint16(off+30,true),comment=dv.getUint16(off+32,true);
+  var method=dv.getUint16(off+10,true),size=dv.getUint32(off+20,true),lho=dv.getUint32(off+42,true);
+  var name=new TextDecoder().decode(u8.slice(off+46,off+46+nameLen));
+  (function(name,method,size,lho){var nl=dv.getUint16(lho+26,true),el=dv.getUint16(lho+28,true);
+   var data=u8.slice(lho+30+nl+el,lho+30+nl+el+size);
+   jobs.push((method===0?Promise.resolve(data):giaiNenBS(data,'deflate-raw')).then(function(b){files[name]=b;}));})(name,method,size,lho);
+  off+=46+nameLen+extra+comment;}
+ return Promise.all(jobs).then(function(){return files;});}
+var ketQuaDaNap=[];
+function veKetQua(){var lop=($('gv-loc-lop').value||'').trim().toLowerCase(),
+ de=($('gv-loc-de').value||'').trim().toLowerCase(),ngay=($('gv-loc-ngay').value||'').trim();
+ var ds=ketQuaDaNap.filter(function(r){var t=r.join(' ').toLowerCase();
+  return(!lop||t.indexOf(lop)>=0)&&(!de||t.indexOf(de)>=0)&&(!ngay||t.indexOf(ngay)>=0);});
+ window._ketQuaLoc=ds;
+ if(!ds.length){$('gv-thong-ke-ket-qua').innerHTML='<p class="ghi-chu">Chưa có kết quả phù hợp.</p>';$('gv-bang-ket-qua').innerHTML='';return;}
+ var head=ds[0],body=ds.slice(1);
+ var idx=function(re){return head.findIndex(function(h){return re.test(h);});};
+ var iSai=idx(/câu sai/i),iPhut=idx(/thời gian/i),iVp=idx(/số lần vi phạm/i),iDiem=idx(/quy thang 10/i);
+ var demSai={},nhanh=0,vp=0,tongDiem=0,demDiem=0;
+ body.forEach(function(r){if(iSai>=0)String(r[iSai]||'').split(/\s+/).filter(Boolean).forEach(function(m){demSai[m]=(demSai[m]||0)+1;});
+  if(iPhut>=0&&parseFloat(String(r[iPhut]).replace(',','.'))>0&&parseFloat(String(r[iPhut]).replace(',','.'))<3)nhanh++;
+  if(iVp>=0&&(+r[iVp]>0))vp++;
+  if(iDiem>=0&&!isNaN(parseFloat(String(r[iDiem]).replace(',','.')))){tongDiem+=parseFloat(String(r[iDiem]).replace(',','.'));demDiem++;}});
+ var top=Object.keys(demSai).sort(function(a,b){return demSai[b]-demSai[a];}).slice(0,10)
+  .map(function(m){return m+' ('+demSai[m]+')';}).join(', ');
+ $('gv-thong-ke-ket-qua').innerHTML='<p><b>'+body.length+' bài</b>'+(demDiem?' · điểm thang 10 trung bình '+(Math.round(tongDiem/demDiem*100)/100):'')+
+  ' · bài dưới 3 phút: '+nhanh+' · bài có vi phạm: '+vp+'</p><p>Câu sai nhiều: '+(top||'—')+'</p>';
+ $('gv-bang-ket-qua').innerHTML='<table class="bang-ket-qua"><thead><tr>'+head.map(function(h){return '<th>'+escHtml(h)+'</th>';}).join('')+
+  '</tr></thead><tbody>'+body.slice(0,200).map(function(r){return '<tr>'+head.map(function(_,i){return '<td>'+escHtml(r[i]||'')+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';}
+function taiFile(ten,noiDung,loai){var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([noiDung],{type:loai}));a.download=ten;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},1000);}
+function raSoatNganHang(){var box=$('gv-ket-qua-ra-soat');box.innerHTML='Đang tải ngân hàng đầy đủ…';
+ var s=document.createElement('script');s.src='ngan-hang.js?v=20261231b';
+ s.onload=function(){var bank=window.NGAN_HANG||[],loi=[],da={};
+  bank.forEach(function(q){if(da[q.id])loi.push(q.id+': trùng mã');da[q.id]=1;
+   if(!q.de)loi.push(q.id+': thiếu đề');
+   if(q.loai==='mc'&&(!q.phuongAn||q.phuongAn.length!==4||'ABCD'.indexOf(q.dapAn)<0))loi.push(q.id+': phương án/đáp án trắc nghiệm chưa đúng');
+   if(q.loai==='tf'&&(!q.y||q.y.length!==4||!/^[DS]{4}$/.test(q.dapAn||'')))loi.push(q.id+': ý/đáp án đúng-sai chưa đúng');
+   if(q.loai!=='tl'&&!q.dapAn)loi.push(q.id+': thiếu đáp án');
+   if(!q.loiGiai)loi.push(q.id+': thiếu lời giải');
+   var txt=String(q.de||'')+String(q.loiGiai||'');
+   if((txt.match(/\\\(/g)||[]).length!==(txt.match(/\\\)/g)||[]).length)loi.push(q.id+': công thức chưa đóng ngoặc');
+   if(/√(?!\{)/.test(txt)&&/√[A-Za-z0-9]/.test(txt))loi.push(q.id+': kiểm tra dấu căn/vinculum');
+   if(q.hinh&&q.hinh.indexOf('<svg')>=0&&q.hinh.indexOf('</svg>')<0)loi.push(q.id+': hình SVG chưa đóng');});
+  box.innerHTML='<p><b>Rà soát '+bank.length+' câu: '+(loi.length?loi.length+' điểm cần xem':'không phát hiện lỗi cấu trúc/đáp án/công thức/hình')+'.</b></p>'+
+   (loi.length?'<ul>'+loi.slice(0,100).map(function(x){return '<li>'+escHtml(x)+'</li>';}).join('')+'</ul>':'');};
+ s.onerror=function(){box.textContent='Không tải được ngân hàng để rà soát.';};
+ document.head.appendChild(s);}
+document.addEventListener('DOMContentLoaded',function(){
+ var pt=$('gv-phong-thi');if(pt)pt.onchange=function(){if(pt.checked&&$('gv-luot').value==='0')$('gv-luot').value='1';};
+ if($('gv-sinh-ma'))$('gv-sinh-ma').onclick=sinhMaConTrong;
+ if($('gv-doc-ds-thi'))$('gv-doc-ds-thi').onclick=function(){var f=$('gv-file-ds-thi').files[0];
+  if(!f){alert('Hãy chọn file danh sách.');return;}
+  var xong=function(rows){var ds=dsThiTuBang(rows);ghiDsThiVaoO(ds);};
+  if(/\.xlsx$/i.test(f.name))f.arrayBuffer().then(docXlsx).then(xong).catch(function(e){alert('Không đọc được Excel: '+e.message);});
+  else f.text().then(function(t){xong(tachCSV(t));});};
+ if($('gv-doc-ket-qua'))$('gv-doc-ket-qua').onclick=function(){var f=$('gv-file-ket-qua').files[0];
+  if(!f){alert('Hãy chọn file CSV kết quả.');return;}
+  f.text().then(function(t){ketQuaDaNap=tachCSV(t).filter(function(r){return r.join('').trim();});veKetQua();});};
+ if($('gv-ap-loc'))$('gv-ap-loc').onclick=veKetQua;
+ if($('gv-xuat-ket-qua'))$('gv-xuat-ket-qua').onclick=function(){var ds=window._ketQuaLoc||ketQuaDaNap;
+  taiFile('ket-qua-loc.csv','\uFEFF'+ds.map(function(r){return r.map(function(c){return '"'+String(c||'').replace(/"/g,'""')+'"';}).join(',');}).join('\n'),'text/csv');};
+ if($('gv-ra-soat-ngan-hang'))$('gv-ra-soat-ngan-hang').onclick=raSoatNganHang;
+ if($('gv-xuat-sao-luu-tong'))$('gv-xuat-sao-luu-tong').onclick=function(){
+  taiFile('sao-luu-giao-vien.json',JSON.stringify({phienBan:1,de:layDeGiaoVien(),cauBoSung:layCauBoSung()},null,2),'application/json');};
+ var nhap=$('gv-nhap-sao-luu-tong');if(nhap)nhap.onchange=function(){var f=nhap.files[0];if(!f)return;
+  f.text().then(function(t){var o=JSON.parse(t);
+   if(Array.isArray(o.de))luuDeGiaoVien(o.de);
+   if(Array.isArray(o.cauBoSung))luuCauBoSung(o.cauBoSung);
+   veDanhSachDe();alert('Đã nhập sao lưu.');}).catch(function(){alert('File sao lưu không hợp lệ.');});};
+});
 </script></body></html>
