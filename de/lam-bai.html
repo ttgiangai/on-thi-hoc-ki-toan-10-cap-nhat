@@ -800,24 +800,24 @@ footer{padding:28px 0}
 </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","style","textarea"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head>
 <body data-mode="lam-bai">
 <nav class="thanh-tren" aria-label="Điều hướng chính">
-<a class="thuong-hieu" href="../index.html?v=20261231a"><img class="logo-tren logo-ttg" src="../logo-ttg.png" alt="Logo TTG"><span>Ôn thi Toán 10</span></a>
+<a class="thuong-hieu" href="../index.html?v=20261231b"><img class="logo-tren logo-ttg" src="../logo-ttg.png" alt="Logo TTG"><span>Ôn thi Toán 10</span></a>
 <div class="dieu-huong-tren">
-<a class="nut-trang-chinh" data-nav="trang-chu" href="../index.html?v=20261231a">Trang chính</a>
-<a data-nav="ly-thuyet" href="../ly-thuyet.html?v=20261231a">Lý thuyết</a>
-<a data-nav="bai-giang" href="../de/bai-giang.html?v=20261231a">Bài giảng</a>
-<a data-nav="luyen-tap" href="../de/luyen-tap.html?v=20261231a">Luyện tập</a>
-<a data-nav="lam-bai" href="../de/lam-bai.html?v=20261231a">Làm bài</a>
-<a data-nav="giao-vien" href="../giao-vien.html?v=20261231a">Giáo viên</a>
+<a class="nut-trang-chinh" data-nav="trang-chu" href="../index.html?v=20261231b">Trang chính</a>
+<a data-nav="ly-thuyet" href="../ly-thuyet.html?v=20261231b">Lý thuyết</a>
+<a data-nav="bai-giang" href="../de/bai-giang.html?v=20261231b">Bài giảng</a>
+<a data-nav="luyen-tap" href="../de/luyen-tap.html?v=20261231b">Luyện tập</a>
+<a data-nav="lam-bai" href="../de/lam-bai.html?v=20261231b">Làm bài</a>
+<a data-nav="giao-vien" href="../giao-vien.html?v=20261231b">Giáo viên</a>
 <details class="menu-so"><summary>☰</summary>
 <div class="menu-so-than">
-<a href="../index.html?v=20261231a">Trang chính</a>
-<a href="../ly-thuyet.html?v=20261231a">Lý thuyết &amp; công thức</a>
-<a href="../de/bai-giang.html?v=20261231a">Bài giảng</a>
-<a href="../de/luyen-tap.html?v=20261231a">Luyện tập</a>
-<a href="../de/lam-bai.html?v=20261231a">Làm bài kiểm tra</a>
-<a href="../de/trinh-chieu.html?v=20261231a">Trình chiếu</a>
-<a href="../on-tap-nhanh.html?v=20261231a">Ôn tập nhanh</a>
-<a href="../giao-vien.html?v=20261231a">Giáo viên</a>
+<a href="../index.html?v=20261231b">Trang chính</a>
+<a href="../ly-thuyet.html?v=20261231b">Lý thuyết &amp; công thức</a>
+<a href="../de/bai-giang.html?v=20261231b">Bài giảng</a>
+<a href="../de/luyen-tap.html?v=20261231b">Luyện tập</a>
+<a href="../de/lam-bai.html?v=20261231b">Làm bài kiểm tra</a>
+<a href="../de/trinh-chieu.html?v=20261231b">Trình chiếu</a>
+<a href="../on-tap-nhanh.html?v=20261231b">Ôn tập nhanh</a>
+<a href="../giao-vien.html?v=20261231b">Giáo viên</a>
 </div></details>
 </div>
 <button class="nut-toan-man-trang" id="nut-toan-man-trang" type="button" title="Mở toàn màn hình">Toàn màn hình</button>
@@ -829,7 +829,15 @@ footer{padding:28px 0}
 <h2 id="tieu-de-buoi">Làm bài kiểm tra</h2>
 <label>Họ và tên</label><input type="text" id="ho-ten" autocomplete="name">
 <label>Lớp</label><input type="text" id="lop">
+<div id="phong-thi-o" hidden>
+<label>Mã dự thi</label><input type="text" id="ma-du-thi" autocomplete="off">
+<label>Mật khẩu đề thi</label><input type="password" id="mat-khau-de" autocomplete="off">
+</div>
+<div id="lam-lai-o" hidden>
+<label>Mã giáo viên cho làm lại (nếu được xác nhận)</label><input type="text" id="ma-lam-lai" autocomplete="off">
+</div>
 <p id="thong-bao" hidden class="canh-bao-chu"></p>
+<p id="trang-thai-gui" hidden style="font-weight:600"></p>
 <button class="nut" id="nut-bat-dau" type="button">Bắt đầu làm bài</button>
 </div>
 <div id="canh-bao-vi-pham" class="lop-canh-bao-vi-pham" hidden role="alertdialog" aria-modal="true" aria-labelledby="tieu-de-canh-bao-vi-pham">
@@ -872,8 +880,8 @@ footer{padding:28px 0}
 </div>
 </div>
 </main>
-<footer><img class="logo-chan" src="../logo-ttg.png" alt="Logo TTG"><a href="../index.html?v=20261231a">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
-<script>window.GAS_URL="https://script.google.com/macros/s/AKfycbwNWIqfZOTa2IUAXVwbb6g7i2-YDSIkefACzr88bBBzAtnAG3rCuetelNjAT4QH_iWz/exec";</script><script src="../ngan-hang-de.js?v=20261231a"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
+<footer><img class="logo-chan" src="../logo-ttg.png" alt="Logo TTG"><a href="../index.html?v=20261231b">← Trang chính</a> · Ôn thi học kỳ môn Toán 10</footer>
+<script>window.GAS_URL="https://script.google.com/macros/s/AKfycbwNWIqfZOTa2IUAXVwbb6g7i2-YDSIkefACzr88bBBzAtnAG3rCuetelNjAT4QH_iWz/exec";</script><script src="../ngan-hang-de.js?v=20261231b"></script><script>/* Hàm chung: xáo trộn, sinh đề theo cấu hình, chấm điểm, đề giáo viên */
 function xao(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function chon(a,n){return xao(a).slice(0,n);}
 var TEN_CHUONG={1:'Chương I · Mệnh đề và tập hợp',2:'Chương II · Bất phương trình hai ẩn',3:'Chương III · Hệ thức lượng',4:'Chương IV · Vectơ',5:'Chương V · Số đặc trưng'};
@@ -904,7 +912,17 @@ function chuanHoaDe(c){
     cheDo:['goc','dao','ngau-nhien','tu-chon'].indexOf(c.cheDo)>=0?c.cheDo:'tu-chon',
     luot:Math.round(so(c.luot,0,0,99)),
     hienDiem:c.hienDiem!==false&&c.hienDiem!=='0',
-    lop:String(c.lop||'').slice(0,40)
+    lop:String(c.lop||'').slice(0,40),
+    /* Phòng thi + khoảng thời gian: trống/0 = không giới hạn */
+    phongThi:!!c.phongThi,
+    matKhauDe:String(c.matKhauDe||'').slice(0,80),
+    matKhauDeBam:String(c.matKhauDeBam||'').slice(0,40),
+    saiToiDa:Math.round(so(c.saiToiDa,0,0,99)),
+    gioMo:String(c.gioMo||'').slice(0,30),gioDong:String(c.gioDong||'').slice(0,30),
+    dsThi:Array.isArray(c.dsThi)?c.dsThi.slice(0,500).map(function(x){return{
+      ten:String((x&&x.ten)||'').slice(0,80),lop:String((x&&x.lop)||'').slice(0,40),
+      ma:String((x&&x.ma)||'').slice(0,40)};}):[],
+    dsThiBam:Array.isArray(c.dsThiBam)?c.dsThiBam.slice(0,500).map(String):[]
   };
 }
 function moTaDe(c){
@@ -956,8 +974,19 @@ function lamLaiDe(de){
   return de.map(function(x){return {q:x.q,paThuTu:x.paThuTu.slice(),yThuTu:x.yThuTu.slice(),diem:x.diem};});
 }
 /* Mã hóa cấu hình đề vào link chia sẻ (base64url, an toàn tiếng Việt) */
+function bamChuoi(s){var h1=5381,h2=52711;s=String(s);for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h1=((h1<<5)+h1+c)>>>0;h2=((h2<<5)-h2+c)>>>0;}return 'h'+h1.toString(36)+'-'+h2.toString(36);}
+function chuanTenThi(s){return String(s||'').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();}
+function bamNguoiThi(ten,ma){return bamChuoi(chuanTenThi(ten)+'|'+String(ma||'').trim().toUpperCase());}
+function maChoLamLai(cfg,ma){return bamChuoi('lam-lai|'+cfg.id+'|'+String(ma||'').trim().toUpperCase()+'|'+(cfg.matKhauDeBam||bamChuoi(cfg.matKhauDe||''))).slice(1,9).toUpperCase();}
 function maHoaDe(cfg){
-  var s=JSON.stringify(chuanHoaDe(cfg));
+  cfg=chuanHoaDe(cfg);
+  /* Link gửi học sinh chỉ mang mã băm danh sách + mật khẩu đề, không mang tên/mã/mật khẩu rõ */
+  if(cfg.phongThi){
+    cfg.dsThiBam=cfg.dsThi.length?cfg.dsThi.map(function(x){return bamNguoiThi(x.ten,x.ma);}):cfg.dsThiBam;
+    if(cfg.matKhauDe)cfg.matKhauDeBam=bamChuoi(cfg.matKhauDe);
+  }
+  cfg.dsThi=[];cfg.matKhauDe='';
+  var s=JSON.stringify(cfg);
   return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 function giaiMaDe(s){
@@ -1536,7 +1565,7 @@ if (!cfgDe) { /* tham số cũ của cài đặt giáo viên */
    không có đáp án — xem ghi chú ở gopCauBoSung trong chung.js. */
 var bank = gopCauBoSung(window.NGAN_HANG);
 var de = null, traLois = [], cheDoHienTai = 'goc', luotLam = 0, maDe = '';
-var dangLam = false, daNop = false, giayCon = 0, hen = null, batDauLuc = 0;
+var dangLam = false, daNop = false, giayCon = 0, hen = null, batDauLuc = 0, hanNopLuc = 0, maLuotNop = '', maDuThiHienTai = '';
 /* Hiển thị từng câu một / toàn bộ đề (nhớ lựa chọn), câu đang xem, kết quả từng câu */
 var hienThi = 'tung-cau';
 try { if (localStorage.getItem('hien-thi-lam-bai') === 'toan-bo') hienThi = 'toan-bo'; } catch (e) {}
@@ -1556,6 +1585,28 @@ function khoaLuot(ten, lop) {
 }
 function soLuotDaLam(ten, lop) { return parseInt(localStorage.getItem(khoaLuot(ten, lop)) || '0', 10) || 0; }
 function guiSheets() { return !!GAS_URL && cfg.loai === 'kiem-tra'; }
+function khoaBaiDangLam(){return 'bai-dang-lam:'+cfg.id+':'+cfg.ten;}
+function luuBaiDangLam(){if(!dangLam||daNop)return;try{localStorage.setItem(khoaBaiDangLam(),JSON.stringify({
+ ten:$('ho-ten').value,lop:$('lop').value,maDuThi:maDuThiHienTai,maDe:maDe,luotLam:luotLam,
+ batDauLuc:batDauLuc,hanNopLuc:hanNopLuc,maLuotNop:maLuotNop,viPhams:viPhams,cauHienTai:cauHienTai,
+ de:de.map(function(x){return{id:x.q.id,paThuTu:x.paThuTu,yThuTu:x.yThuTu,diem:x.diem};}),traLois:traLois}));}catch(e){}}
+function xoaBaiDangLam(){try{localStorage.removeItem(khoaBaiDangLam());}catch(e){}}
+function hangDoGui(){try{return JSON.parse(localStorage.getItem('hang-doi-nop')||'[]');}catch(e){return[];}}
+function luuHangDoGui(ds){try{localStorage.setItem('hang-doi-nop',JSON.stringify(ds));}catch(e){}}
+function guiPayload(payload){return fetch(GAS_URL,{method:'POST',body:JSON.stringify(payload)})
+ .then(function(r){return r.json();}).then(function(kq){if(kq&&kq.loi)throw new Error(kq.loi);return kq;});}
+function guiLaiHangDoi(){if(!GAS_URL)return;var ds=hangDoGui();if(!ds.length)return;
+ var con=[];var chuoi=Promise.resolve();
+ ds.forEach(function(pl){chuoi=chuoi.then(function(){return guiPayload(pl).catch(function(){con.push(pl);});});});
+ chuoi.then(function(){luuHangDoGui(con);var el=$('trang-thai-gui');
+  if(el&&con.length){el.hidden=false;el.textContent='Còn '+con.length+' bài chờ gửi lại khi có mạng.';}});}
+function thoiGianHopLe(){var now=Date.now();
+ if(cfg.gioMo&&now<new Date(cfg.gioMo).getTime())return 'Đề chưa mở. Giờ mở: '+new Date(cfg.gioMo).toLocaleString('vi-VN')+'.';
+ if(cfg.gioDong&&now>new Date(cfg.gioDong).getTime())return 'Đề đã đóng lúc '+new Date(cfg.gioDong).toLocaleString('vi-VN')+'.';
+ return '';}
+function khoaSai(){return 'nhap-sai:'+cfg.id+':'+cfg.ten;}
+function soLanSai(){return parseInt(localStorage.getItem(khoaSai())||'0',10)||0;}
+function ghiNhapSai(){var n=soLanSai()+1;try{localStorage.setItem(khoaSai(),String(n));}catch(e){}return n;}
 function dinhDangThoiDiemViPham(ms) {
   var s = Math.max(0, Math.round(ms / 1000));
   var p = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -1701,7 +1752,7 @@ function capNhatTienDo() {
   $('tien-do').textContent = 'Đã làm ' + tk.xong + '/' + de.length + ' câu · Mã đề ' + maDe + ' · Lượt ' + luotLam;
   var bar = $('tien-do-bar');
   if (bar) bar.style.width = (de.length ? Math.round(tk.xong / de.length * 100) : 0) + '%';
-  capNhatDieuHuong();
+  capNhatDieuHuong(); luuBaiDangLam();
 }
 function veDongHo() {
   var m = Math.floor(Math.max(0, giayCon) / 60), s = Math.max(0, giayCon) % 60;
@@ -1710,25 +1761,78 @@ function veDongHo() {
   el.classList.toggle('canh-bao', giayCon <= 300 && giayCon > 60);
   el.classList.toggle('sap-het', giayCon <= 60);
 }
-function batDau() {
+function batDau(khoiPhuc) {
   var ten = $('ho-ten').value.trim(), lop = $('lop').value.trim();
   if (!ten || !lop) { alert('Hãy nhập Họ và tên và Lớp trước khi làm bài.'); return; }
-  if (cfg.luot > 0 && soLuotDaLam(ten, lop) >= cfg.luot) {
-    $('thong-bao').hidden = false;
-    $('thong-bao').textContent = 'Đã hết lượt làm bài (' + cfg.luot + ' lượt) cho buổi kiểm tra này.';
-    return;
+  if (!khoiPhuc) {
+    var loiGio = thoiGianHopLe();
+    if (loiGio) { $('thong-bao').hidden = false; $('thong-bao').textContent = loiGio; return; }
+    if (cfg.phongThi) {
+      if (cfg.saiToiDa > 0 && soLanSai() >= cfg.saiToiDa) {
+        $('thong-bao').hidden = false;
+        $('thong-bao').textContent = 'Đã vượt số lần nhập sai cho phép. Hãy liên hệ giáo viên.';
+        return;
+      }
+      var ma = $('ma-du-thi').value.trim(), mk = $('mat-khau-de').value;
+      var dungDs = cfg.dsThiBam.indexOf(bamNguoiThi(ten, ma)) >= 0 ||
+        cfg.dsThi.some(function(x){return bamNguoiThi(x.ten,x.ma)===bamNguoiThi(ten,ma);});
+      var dungMk = !cfg.matKhauDeBam || bamChuoi(mk) === cfg.matKhauDeBam;
+      if (!dungDs || !dungMk) {
+        var n = ghiNhapSai();
+        $('thong-bao').hidden = false;
+        $('thong-bao').textContent = 'Họ tên, mã dự thi hoặc mật khẩu đề chưa đúng.' +
+          (cfg.saiToiDa > 0 ? ' Đã nhập sai ' + n + '/' + cfg.saiToiDa + ' lần.' : '');
+        return;
+      }
+      maDuThiHienTai = ma.toUpperCase();
+    }
+    if (cfg.luot > 0 && soLuotDaLam(ten, lop) >= cfg.luot) {
+      var maLamLai = $('ma-lam-lai') ? $('ma-lam-lai').value.trim().toUpperCase() : '';
+      if (!maLamLai || maLamLai !== maChoLamLai(cfg, maDuThiHienTai || $('ma-du-thi').value)) {
+        $('thong-bao').hidden = false;
+        $('thong-bao').textContent = 'Đã hết lượt làm bài (' + cfg.luot + ' lượt). Giáo viên xác nhận cho làm lại sẽ cấp mã cho làm lại.';
+        if ($('lam-lai-o')) $('lam-lai-o').hidden = false;
+        return;
+      }
+    }
+    luotLam = soLuotDaLam(ten, lop) + 1;
+    chuanBiDe();
+    batDauLuc = Date.now();
+    hanNopLuc = batDauLuc + cfg.thoiGian * 60000;
+    if (cfg.gioDong) hanNopLuc = Math.min(hanNopLuc, new Date(cfg.gioDong).getTime());
+    maLuotNop = maDe + '-' + batDauLuc + '-' + Math.random().toString(36).slice(2, 10);
+    viPhams = [];
   }
-  luotLam = soLuotDaLam(ten, lop) + 1;
-  chuanBiDe();
-  cauHienTai = 0; kqCau = null; dsChuaLamKhiNop = []; dangXemLai = false;
-  dangLam = true; daNop = false; batDauLuc = Date.now();
-  batDauGiamSat();
-  giayCon = cfg.thoiGian * 60; veDongHo();
+  cauHienTai = khoiPhuc ? Math.min(cauHienTai, de.length - 1) : 0;
+  kqCau = null; dsChuaLamKhiNop = []; dangXemLai = false;
+  dangLam = true; daNop = false;
+  if (!khoiPhuc) batDauGiamSat(); else { giamSat = cfg.loai === 'kiem-tra'; capNhatHuyHieuViPham(); }
+  function tichTac() {
+    giayCon = Math.max(0, Math.ceil((hanNopLuc - Date.now()) / 1000));
+    veDongHo();
+    if (giayCon <= 0) nopBai(true);
+  }
+  tichTac();
   clearInterval(hen);
-  hen = setInterval(function () { giayCon--; veDongHo(); if (giayCon <= 0) nopBai(true); }, 1000);
+  hen = setInterval(tichTac, 500);
   $('man-hinh-dau').hidden = true; $('man-hinh-lam').hidden = false; $('ket-qua').hidden = true;
-  veDe(false, false);
+  veDe(false, false); luuBaiDangLam();
   window.scrollTo(0, 0);
+  if (giayCon <= 0) nopBai(true);
+}
+function khoiPhucBaiDangLam() {
+  var raw; try { raw = JSON.parse(localStorage.getItem(khoaBaiDangLam()) || 'null'); } catch(e) {}
+  if (!raw || !raw.de || !raw.de.length) return false;
+  var theoId = {}; bank.forEach(function(q){ theoId[q.id] = q; });
+  if (raw.de.some(function(x){ return !theoId[x.id]; })) return false;
+  $('ho-ten').value = raw.ten || ''; $('lop').value = raw.lop || '';
+  maDuThiHienTai = raw.maDuThi || ''; maDe = raw.maDe; luotLam = raw.luotLam || 1;
+  batDauLuc = raw.batDauLuc; hanNopLuc = raw.hanNopLuc; maLuotNop = raw.maLuotNop;
+  viPhams = raw.viPhams || []; cauHienTai = raw.cauHienTai || 0;
+  de = raw.de.map(function(x){ return {q: theoId[x.id], paThuTu: x.paThuTu, yThuTu: x.yThuTu, diem: x.diem}; });
+  traLois = raw.traLois; cheDoHienTai = 'ngau-nhien';
+  batDau(true);
+  return true;
 }
 /* Nộp bài khi chưa hết giờ: hộp xác nhận tùy chỉnh (không confirm()) báo
    câu chưa làm + thời gian còn lại, nút Nộp bài/Làm tiếp; hết giờ tự nộp
@@ -1747,7 +1851,7 @@ function napDapAnXemLai(xong) {
     daNapDapAnXemLai = true; xong(); return;
   }
   var s = document.createElement('script');
-  s.src = '../ngan-hang.js?v=20261231a';
+  s.src = '../ngan-hang.js?v=20261231b';
   s.onload = function () {
     var theoId = {};
     (window.NGAN_HANG || []).forEach(function (q) { theoId[q.id] = q; });
@@ -1793,7 +1897,7 @@ function nopBai(hetGio) {
     loaiBai: cfg.loai, deId: cfg.id,
     luotLam: luotLam, giay: giay, tongDiemToanBai: (cfg.soMC?cfg.diemMC:0)+(cfg.soTF?cfg.diemTF:0)+(cfg.soSA?cfg.diemSA:0)+(cfg.soTL?cfg.diemTL:0),
     soLanViPham: viPhams.length, chiTietViPham: chiTietViPham(), viPhams: viPhams,
-    luot: maDe + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+    luot: maLuotNop, maDuThi: maDuThiHienTai, batDauLuc: new Date(batDauLuc).toISOString(),
     items: payloadItems(de, traLois)
   };
   function hienKetQua(kq) {
@@ -1834,11 +1938,18 @@ function nopBai(hetGio) {
     /* Bảng kết quả ở phần trên: cuộn ngay tới đầu bảng */
     if ($('ket-qua').scrollIntoView) $('ket-qua').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  xoaBaiDangLam();
   if (guiSheets()) {
-    fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) })
-      .then(function (r) { return r.json(); })
-      .then(function (kq) { hienKetQua(kq && !kq.loi ? kq : null); })
-      .catch(function () { hienKetQua(null); });
+    guiPayload(payload)
+      .then(function (kq) { hienKetQua(kq); })
+      .catch(function () {
+        var ds = hangDoGui();
+        if (!ds.some(function(x){return x.luot===payload.luot;})) ds.push(payload);
+        luuHangDoGui(ds);
+        hienKetQua(null);
+        var el = $('trang-thai-gui');
+        if (el) { el.hidden = false; el.textContent = 'Chưa gửi được do mạng; bài đã lưu và sẽ tự gửi lại khi có mạng. Không nộp lại.'; }
+      });
   } else {
     hienKetQua(chamTaiMay(de, traLois));
   }
@@ -1861,12 +1972,21 @@ function chuanBiNganHang(xong) {
 document.addEventListener('DOMContentLoaded', function () {
   if (cfg.lop) $('lop').value = cfg.lop;
   $('tieu-de-buoi').textContent = cfg.ten;
+  if (cfg.phongThi && $('phong-thi-o')) $('phong-thi-o').hidden = false;
+  var loiGioDau = thoiGianHopLe();
+  if (loiGioDau) { $('thong-bao').hidden = false; $('thong-bao').textContent = loiGioDau; }
+  guiLaiHangDoi();
+  window.addEventListener('online', guiLaiHangDoi);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && dangLam) {
+    giayCon = Math.max(0, Math.ceil((hanNopLuc - Date.now()) / 1000)); veDongHo();
+    if (giayCon <= 0) nopBai(true); } });
   $('nut-bat-dau').onclick = function () { batDau(); };
   $('nut-bat-dau').disabled = true;
   $('nut-bat-dau').textContent = 'Đang tải câu hỏi…';
   chuanBiNganHang(function () {
     $('nut-bat-dau').disabled = false;
     $('nut-bat-dau').textContent = 'Bắt đầu làm bài';
+    khoiPhucBaiDangLam();
   });
   dangKyGiamSat();
   $('nut-da-hieu-vi-pham').onclick = function () { $('canh-bao-vi-pham').hidden = true; };
